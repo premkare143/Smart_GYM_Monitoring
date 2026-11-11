@@ -162,20 +162,29 @@ exports.approvePlan = asyncHandler(async (req, res) => {
   const plan = await WorkoutPlan.findOne(filter);
   if (!plan) throw httpError(404, "Plan not found");
 
-  // 1. Archive the previous active plan for this member
+  // 1. Archive any previous active plan for this member atomically
   const prevActive = await WorkoutPlan.findOne({
     member: plan.member,
     isActive: true,
     _id: { $ne: plan._id },
   });
-
   if (prevActive) {
-    prevActive.status = "Archived";
-    prevActive.isActive = false;
-    prevActive.archivedAt = new Date();
-    await prevActive.save();
     plan.previousPlanRef = prevActive._id;
   }
+  await WorkoutPlan.updateMany(
+    {
+      member: plan.member,
+      _id: { $ne: plan._id },
+      isActive: true,
+    },
+    {
+      $set: {
+        status: "Archived",
+        isActive: false,
+        archivedAt: new Date(),
+      },
+    }
+  );
 
   // 2. Set this plan as Approved & Active
   plan.status = "Approved";
@@ -187,7 +196,7 @@ exports.approvePlan = asyncHandler(async (req, res) => {
   await plan.save();
 
   // 3. Record PlanFeedback if draft was modified
-  if (req.body.diffSummary) {
+  if (req.body && req.body.diffSummary) {
     await PlanFeedback.create({
       planId: plan._id,
       memberId: plan.member,
@@ -225,8 +234,8 @@ exports.getMyPlanHistory = asyncHandler(async (req, res) => {
     member: req.user._id,
     status: { $in: ["Approved", "approved", "Archived", "archived"] },
   })
-    .populate("trainer", "name surname")
-    .sort({ createdAt: -1 });
+    .populate("trainer", "name surname specialization")
+    .sort({ isActive: -1, approvedAt: -1, createdAt: -1 });
 
   res.json({ count: plans.length, plans });
 });

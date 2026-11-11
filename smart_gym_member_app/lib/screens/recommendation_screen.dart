@@ -176,7 +176,9 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
         ? '${trainer['name']} ${trainer['surname']}'
         : 'Assigned Trainer';
     final notes = suggestion['trainerNotes'] as String? ?? '';
-    final schedule = (suggestion['reviewedSchedule'] as List<dynamic>?) ?? [];
+    final schedule = (suggestion['weeklyPlan'] as List<dynamic>?) ??
+        (suggestion['reviewedSchedule'] as List<dynamic>?) ??
+        [];
     final contraindications =
         (suggestion['contraindicationsApplied'] as List<dynamic>?) ?? [];
 
@@ -288,7 +290,26 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
                     ],
                   ),
                   const Divider(),
-                  ...exercises.map((ex) {
+                  if (exercises.isEmpty)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 8),
+                      child: Row(
+                        children: [
+                          Icon(Icons.hotel, size: 18, color: Colors.blueGrey.shade600),
+                          const SizedBox(width: 8),
+                          Text(
+                            'Rest & Recovery Day',
+                            style: TextStyle(
+                              color: Colors.blueGrey.shade700,
+                              fontStyle: FontStyle.italic,
+                              fontSize: 13,
+                            ),
+                          ),
+                        ],
+                      ),
+                    )
+                  else
+                    ...exercises.map((ex) {
                     final name = ex['name'] ?? '';
                     final eq = ex['equipment'];
                     final equip = eq is List ? eq.join(', ') : (eq?.toString() ?? 'Standard Gym Equipment');

@@ -304,8 +304,34 @@ exports.reviewWorkoutSuggestion = asyncHandler(async (req, res) => {
 });
 
 // GET /api/recommendations/member/my-suggestions
-// Member gets their trainer-approved workout suggestions
+// Member gets their trainer-approved active workout plan / suggestions
 exports.getMemberApprovedSuggestion = asyncHandler(async (req, res) => {
+  // 1. Check for active Approved WorkoutPlan first (source of truth)
+  const activePlan = await WorkoutPlan.findOne({
+    member: req.user._id,
+    isActive: true,
+    status: { $in: ["Approved", "approved"] },
+  }).populate("trainer", "name surname specialization");
+
+  if (activePlan) {
+    return res.json({
+      available: true,
+      suggestion: {
+        _id: activePlan._id,
+        planId: activePlan._id,
+        version: activePlan.version,
+        trainer: activePlan.trainer,
+        trainerNotes: activePlan.notes,
+        splitType: activePlan.splitType,
+        weeklyPlan: activePlan.weeklyPlan,
+        reviewedSchedule: activePlan.weeklyPlan,
+        contraindicationsApplied: activePlan.inputSnapshot?.contraindicationsApplied || [],
+        reviewedAt: activePlan.approvedAt || activePlan.createdAt,
+      },
+    });
+  }
+
+  // 2. Fallback to legacy WorkoutSuggestion if any
   const suggestion = await WorkoutSuggestion.findOne({
     member: req.user._id,
     status: "approved",
@@ -316,7 +342,7 @@ exports.getMemberApprovedSuggestion = asyncHandler(async (req, res) => {
   if (!suggestion) {
     return res.json({
       available: false,
-      message: "No approved workout suggestions available yet. Your trainer is reviewing your recommendations.",
+      message: "No approved workout plan available yet. Your trainer is reviewing your recommendations.",
     });
   }
 

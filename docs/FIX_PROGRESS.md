@@ -184,3 +184,19 @@ Ran master verification script `scripts/verify_all.ps1`. All 8 automated test su
   - Tested on Android emulator `emulator-5554` via `adb`: member Arjun Verma logged in directly to `DashboardScreen` without errors.
   - Screenshot captured at `docs/dashboard_success.png`.
   - Ran `scripts/verify_all.ps1`: all 8 test suites passed 100% green.
+
+
+## E8 Approved plan shows in history but not in member's schedule   [status: done]   2026-11-11 13:29 IST
+Root cause:
+1. `recommendationController.getMemberApprovedSuggestion` queried the legacy `WorkoutSuggestion` collection rather than the active `WorkoutPlan` document.
+2. In `recommendation_screen.dart`, the schedule parsing checked only `suggestion['reviewedSchedule']` rather than `weeklyPlan`.
+3. In `dashboard_screen.dart`, there was no `WidgetsBindingObserver` to reload the active plan on app resume or after viewing the weekly routine.
+4. When approving a plan, previous active plans were not comprehensively archived with `updateMany`.
+Files changed:
+- `backend/controllers/workoutPlanController.js`: Atomically archived previous active plans via `updateMany`; sorted plan history with active plan first; safe body checking in `approvePlan`.
+- `backend/controllers/recommendationController.js`: `getMemberApprovedSuggestion` now returns the active `WorkoutPlan` first.
+- `smart_gym_member_app/lib/screens/recommendation_screen.dart`: Reads both `weeklyPlan` and `reviewedSchedule`; shows rest day card if no exercises.
+- `smart_gym_member_app/lib/screens/dashboard_screen.dart`: Added `WidgetsBindingObserver` to refresh on resume; refreshed after returning from weekly routine; labeled active plan as "Current Plan (Active)" and older ones as "Archived".
+How tested:
+- Executed `scripts/test_e8_schedule.js`: Plan A approved -> verified active plan, today's workout, and weekly routine; Plan B approved -> verified Plan A moved to history as Archived (isActive=false) and Plan B became active.
+Evidence: All assertions passed in `scripts/test_e8_schedule.js`.

@@ -12,7 +12,7 @@ class DashboardScreen extends StatefulWidget {
   State<DashboardScreen> createState() => _DashboardScreenState();
 }
 
-class _DashboardScreenState extends State<DashboardScreen> {
+class _DashboardScreenState extends State<DashboardScreen> with WidgetsBindingObserver {
   Map<String, dynamic>? _todayWorkout;
   bool _loadingToday = false;
   bool _markingDone = false;
@@ -30,10 +30,29 @@ class _DashboardScreenState extends State<DashboardScreen> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      context.read<MemberProvider>().fetchDashboard();
-      _fetchTodayWorkout();
+      _refreshAll();
     });
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      _refreshAll();
+    }
+  }
+
+  Future<void> _refreshAll() async {
+    if (!mounted) return;
+    context.read<MemberProvider>().fetchDashboard();
+    await _fetchTodayWorkout();
   }
 
   Future<void> _fetchTodayWorkout() async {
@@ -134,7 +153,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         style: const TextStyle(fontWeight: FontWeight.bold),
                       ),
                       subtitle: Text(
-                        '${isActive ? 'Active Plan' : status} • $dateStr',
+                        '${isActive ? 'Current Plan (Active)' : 'Archived'} • $dateStr',
                         style: TextStyle(
                           color: isActive ? Colors.green.shade700 : Colors.grey.shade700,
                           fontWeight: isActive ? FontWeight.bold : FontWeight.normal,
@@ -601,8 +620,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
                               Text('Trainer: ${_name(member?['assignedTrainer'] as Map<String, dynamic>?)}'),
                               const SizedBox(height: 10),
                               ElevatedButton.icon(
-                                onPressed: () => Navigator.pushNamed(
-                                    context, AppRoutes.recommendations),
+                                onPressed: () async {
+                                  await Navigator.pushNamed(
+                                      context, AppRoutes.recommendations);
+                                  _refreshAll();
+                                },
                                 icon: const Icon(Icons.calendar_month, size: 18),
                                 label: const Text('View Weekly Routine (Mon – Sat)'),
                               ),
