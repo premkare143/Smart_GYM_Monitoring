@@ -1,0 +1,164 @@
+[
+  {
+    "name": "Flat Dumbbell Bench Press",
+    "primary_muscle": "Chest",
+    "secondary_muscles": "Triceps, Anterior Deltoids",
+    "equipment": "Dumbbells, Flat Bench",
+    "movement_type": "Push",
+    "level": "Beginner",
+    "contraindications": "Shoulder Impingement"
+  },
+  {
+    "name": "Incline Dumbbell Press",
+    "primary_muscle": "Upper Chest",
+    "secondary_muscles": "Triceps",
+    "equipment": "Dumbbells, Incline Bench",
+    "movement_type": "Push",
+    "level": "Intermediate",
+    "contraindications": "Shoulder Impingement"
+  },
+  {
+    "name": "Cable Chest Fly",
+    "primary_muscle": "Chest",
+    "secondary_muscles": "None",
+    "equipment": "Cable Tower",
+    "movement_type": "Push",
+    "level": "Beginner",
+    "contraindications": "None"
+  },
+  {
+    "name": "Tricep Rope Pushdown",
+    "primary_muscle": "Triceps",
+    "secondary_muscles": "Forearms",
+    "equipment": "Cable Tower",
+    "movement_type": "Push",
+    "level": "Beginner",
+    "contraindications": "Elbow Tendonitis"
+  },
+  {
+    "name": "Lat Pulldown",
+    "primary_muscle": "Lats",
+    "secondary_muscles": "Biceps, Mid Back",
+    "equipment": "Cable Machine",
+    "movement_type": "Pull",
+    "level": "Beginner",
+    "contraindications": "None"
+  },
+  {
+    "name": "Chest-Supported Dumbbell Row",
+    "primary_muscle": "Upper Back",
+    "secondary_muscles": "Biceps, Rear Delts",
+    "equipment": "Dumbbells, Incline Bench",
+    "movement_type": "Pull",
+    "level": "Beginner",
+    "contraindications": "None (Safe for Lower Back)"
+  },
+  {
+    "name": "Seated Cable Row",
+    "primary_muscle": "Mid Back",
+    "secondary_muscles": "Lats, Biceps",
+    "equipment": "Cable Machine",
+    "movement_type": "Pull",
+    "level": "Beginner",
+    "contraindications": "Severe Lower Back Pain"
+  },
+  {
+    "name": "Dumbbell Bicep Curl",
+    "primary_muscle": "Biceps",
+    "secondary_muscles": "Brachialis",
+    "equipment": "Dumbbells",
+    "movement_type": "Pull",
+    "level": "Beginner",
+    "contraindications": "None"
+  },
+  {
+    "name": "Leg Press",
+    "primary_muscle": "Quadriceps",
+    "secondary_muscles": "Glutes, Hamstrings",
+    "equipment": "45-Degree Leg Press Machine",
+    "movement_type": "Legs",
+    "level": "Beginner",
+    "contraindications": "None (Lumbar Protected)"
+  },
+  {
+    "name": "Lying Leg Curl",
+    "primary_muscle": "Hamstrings",
+    "secondary_muscles": "Calves",
+    "equipment": "Leg Curl Machine",
+    "movement_type": "Legs",
+    "level": "Beginner",
+    "contraindications": "None"
+  },
+  {
+    "name": "Standing Calf Raise",
+    "primary_muscle": "Calves",
+    "secondary_muscles": "Ankle Stabilizers",
+    "equipment": "Calf Machine / Step",
+    "movement_type": "Legs",
+    "level": "Beginner",
+    "contraindications": "Achilles Tendonitis"
+  },
+  {
+    "name": "Plank Hold",
+    "primary_muscle": "Core (Transverse Abdominis)",
+    "secondary_muscles": "Glutes, Shoulders",
+    "equipment": "Bodyweight, Mat",
+    "movement_type": "Core",
+    "level": "Beginner",
+    "contraindications": "Hernia"
+  },
+  {
+    "name": "Dumbbell Lateral Raise",
+    "primary_muscle": "Lateral Deltoids",
+    "secondary_muscles": "Trapezius",
+    "equipment": "Dumbbells",
+    "movement_type": "Push",
+    "level": "Beginner",
+    "contraindications": "Severe Shoulder Bursitis"
+  },
+  {
+    "name": "Cable Face Pulls",
+    "primary_muscle": "Rear Deltoids",
+    "secondary_muscles": "Rotator Cuff, Rhomboids",
+    "equipment": "Cable Machine",
+    "movement_type": "Pull",
+    "level": "Beginner",
+    "contraindications": "None (Corrective Posture Drill)"
+  },
+  {
+    "name": "Neutral-Grip Dumbbell Press",
+    "primary_muscle": "Shoulders",
+    "secondary_muscles": "Triceps",
+    "equipment": "Dumbbells",
+    "movement_type": "Push",
+    "level": "Intermediate",
+    "contraindications": "None (Safer for Impingement)"
+  },
+  {
+    "name": "Goblet Squat",
+    "primary_muscle": "Quadriceps",
+    "secondary_muscles": "Core, Glutes",
+    "equipment": "Kettlebell / Dumbbell",
+    "movement_type": "Legs",
+    "level": "Intermediate",
+    "contraindications": "Severe Knee Ligament Tears"
+  },
+  {
+    "name": "Push Ups",
+    "primary_muscle": "Chest",
+    "secondary_muscles": "Triceps, Core",
+    "equipment": "Bodyweight",
+    "movement_type": "Push",
+    "level": "Beginner",
+    "contraindications": "Wrist Pain"
+  },
+  {
+    "name": "Zone 2 Low-Intensity Walk",
+    "primary_muscle": "Cardiovascular",
+    "secondary_muscles": "Full Body Aerobic",
+    "equipment": "Treadmill / Track",
+    "movement_type": "Cardio",
+    "level": "Beginner",
+    "contraindications": "None"
+  }
+]

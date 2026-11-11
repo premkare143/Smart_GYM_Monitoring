@@ -1,0 +1,11 @@
+.env
+node_modules/
+build/
+.dart_tool/
+.venv/
+backups/
+*.joblib
+__pycache__/
+*.pyc
+.gradle/
+.idea/

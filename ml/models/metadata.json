@@ -1,0 +1,53 @@
+{
+  "model_version": "2.1.0",
+  "training_date": "2026-11-10T16:18:49.858277",
+  "exercise_dataset": {
+    "path": "C:\\Users\\PREM\\OneDrive\\Desktop\\Smart_Gym_Management_System\\ml\\data\\processed\\clean_exercises.csv",
+    "sha256": "cdf97e47d59a5e82207019e246a11cec2f7b8c71c5bc66570659c3a40bf4bfad",
+    "exercise_count": 36
+  },
+  "features": [
+    "age",
+    "bmi",
+    "gender_enc",
+    "level_enc",
+    "exp_enc",
+    "goal_enc",
+    "days_per_week",
+    "weight_trend_slope",
+    "completion_rate",
+    "health_change_count"
+  ],
+  "metrics": {
+    "volume_regressor": {
+      "mae_sets": 0.3607,
+      "mae_reps": 0.673,
+      "mae_rest_seconds": 5.4732,
+      "rmse": 2.842,
+      "r2": 0.6008,
+      "test_sample_count": 100
+    },
+    "split_classifier": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "classes": [
+        "Full Body Routine",
+        "Upper / Lower Split",
+        "Push / Pull / Legs"
+      ],
+      "test_sample_count": 100
+    }
+  },
+  "hyperparameters": {
+    "volume_regressor": {
+      "n_estimators": 100,
+      "max_depth": 8,
+      "random_state": 42
+    },
+    "split_classifier": {
+      "n_estimators": 100,
+      "max_depth": 6,
+      "random_state": 42
+    }
+  }
+}

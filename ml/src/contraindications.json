@@ -1,0 +1,105 @@
+{
+  "lower back": {
+    "prohibited_movements": [
+      "Barbell Deadlift",
+      "Romanian Deadlift",
+      "Barbell Back Squat",
+      "Bent-Over Barbell Row",
+      "Good Morning",
+      "Standing Overhead Press"
+    ],
+    "keywords": ["spinal loading", "lumbar shear", "axial compression", "deadlift", "back squat", "lower back"],
+    "rationale": "High axial spinal compression and shear force exacerbate lumbar disc herniation and erector spinae spasms.",
+    "source": "NSCA Essentials of Strength Training & Conditioning (4th Ed), Chapter 4 - Biomechanics of Resistance Exercise"
+  },
+  "upper back": {
+    "prohibited_movements": [
+      "Heavy Barbell Shrugs",
+      "Behind-the-Neck Pulldowns",
+      "Heavy Bent-Over Row"
+    ],
+    "keywords": ["cervical extension", "scapular compression", "upper back"],
+    "rationale": "Excessive upper thoracic and cervical loading can aggravate rhomboid strains and thoracic outlet sensitivity.",
+    "source": "American College of Sports Medicine (ACSM) Guidelines for Exercise Testing and Prescription"
+  },
+  "neck": {
+    "prohibited_movements": [
+      "Behind-the-Neck Barbell Shoulder Press",
+      "Behind-the-Neck Lat Pulldown",
+      "Barbell Back Squat (high bar pressure)"
+    ],
+    "keywords": ["cervical spine compression", "neck flexion", "neck"],
+    "rationale": "Behind-the-neck positions force extreme cervical flexion and anterior translation, risking nerve impingement.",
+    "source": "National Academy of Sports Medicine (NASM) Corrective Exercise Training"
+  },
+  "shoulder": {
+    "prohibited_movements": [
+      "Flat Dumbbell Bench Press",
+      "Barbell Bench Press",
+      "Incline Dumbbell Press",
+      "Standing Overhead Press",
+      "Barbell Military Press",
+      "Dumbbell Arnold Press",
+      "Dips",
+      "Upright Rows"
+    ],
+    "keywords": ["impingement", "subacromial", "overhead press", "shoulder", "glenohumeral"],
+    "rationale": "Repetitive overhead elevation and extreme horizontal abduction compress the supraspinatus tendon in the subacromial space.",
+    "source": "Journal of Orthopaedic & Sports Physical Therapy: Rotator Cuff Pathology Guidelines"
+  },
+  "knee": {
+    "prohibited_movements": [
+      "Barbell Back Squat",
+      "Leg Extension Machine",
+      "Walking Lunges",
+      "Bulgarian Split Squat",
+      "Jump Squats",
+      "High Impact Box Jumps"
+    ],
+    "keywords": ["patellofemoral shear", "deep knee flexion", "knee", "tibiofemoral"],
+    "rationale": "Deep open-kinetic knee extensions and heavy ballistic landings place high shear stress across the patellar tendon and cruciate ligaments.",
+    "source": "American Academy of Orthopaedic Surgeons (AAOS): Patellofemoral Pain Syndrome Clinical Guidelines"
+  },
+  "elbow": {
+    "prohibited_movements": [
+      "Skull Crushers (EZ Bar Lying Triceps Extension)",
+      "Heavy Barbell Preacher Curl",
+      "Dips"
+    ],
+    "keywords": ["medial epicondylitis", "lateral epicondylitis", "elbow flexion strain", "elbow"],
+    "rationale": "Repetitive full extension with heavy distal loading induces high shear at the triceps tendon insertion and epicondyles.",
+    "source": "Mayo Clinic Sports Medicine Review - Upper Extremity Overuse Tendinopathies"
+  },
+  "wrist": {
+    "prohibited_movements": [
+      "Straight Barbell Bicep Curl",
+      "Front Squat (clean grip)",
+      "Standard Push-ups on Flat Ground",
+      "Dips"
+    ],
+    "keywords": ["wrist hyperextension", "carpal compression", "wrist"],
+    "rationale": "Forced wrist extension under load increases carpal tunnel pressure and aggravates TFCC tears.",
+    "source": "Journal of Hand Surgery - Gym-related wrist injuries and modification strategies"
+  },
+  "hip": {
+    "prohibited_movements": [
+      "Deep Barbell Back Squat",
+      "Sumo Deadlift",
+      "Leg Press (deep knee-to-chest angle)"
+    ],
+    "keywords": ["femoroacetabular impingement", "hip flexion", "hip"],
+    "rationale": "Extreme hip flexion under load risks anterior labral abutment and adductor magnus strain.",
+    "source": "Warwick Agreement on Femoroacetabular Impingement (FAI) Syndrome: An International Consensus Statement"
+  },
+  "ankle": {
+    "prohibited_movements": [
+      "Jump Squats",
+      "Box Jumps",
+      "Heavy Standing Calf Raises (deep deficit)"
+    ],
+    "keywords": ["dorsiflexion shear", "ballistic impact", "ankle", "achilles"],
+    "rationale": "High-impact ballistic cycles stress injured talocrural ligaments and inflamed Achilles insertions.",
+    "source": "Journal of Athletic Training - Ankle Sprain Rehabilitation & Return to Sport Consensus"
+  }
+}
+

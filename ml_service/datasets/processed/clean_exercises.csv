@@ -1,0 +1,37 @@
+name,primary_muscle,secondary_muscles,equipment,movement_type,level,mechanics,contraindications
+Flat Dumbbell Bench Press,Chest,"Triceps, Anterior Deltoids","Dumbbells, Flat Bench",Push,Beginner,Compound,Shoulder Impingement
+Incline Dumbbell Press,Upper Chest,Triceps,"Dumbbells, Incline Bench",Push,Intermediate,Compound,Shoulder Impingement
+Cable Chest Fly,Chest,None,Cable Machine,Push,Beginner,Isolation,None
+Tricep Rope Pushdown,Triceps,Forearms,Cable Machine,Push,Beginner,Isolation,Elbow Tendonitis
+Lat Pulldown,Lats,"Biceps, Mid Back",Cable Machine,Pull,Beginner,Compound,None
+Chest-Supported Dumbbell Row,Upper Back,"Biceps, Rear Delts","Dumbbells, Incline Bench",Pull,Beginner,Compound,None
+Seated Cable Row,Mid Back,"Lats, Biceps",Cable Machine,Pull,Beginner,Compound,Severe Lower Back Pain
+Dumbbell Bicep Curl,Biceps,Brachialis,Dumbbells,Pull,Beginner,Isolation,None
+Leg Press,Quadriceps,"Glutes, Hamstrings",Leg Press Machine,Legs,Beginner,Compound,None
+Lying Leg Curl,Hamstrings,Calves,Leg Curl Machine,Legs,Beginner,Isolation,None
+Standing Calf Raise,Calves,Ankle Stabilizers,Calf Raise Machine,Legs,Beginner,Isolation,Achilles Tendonitis
+Plank Hold,Core (Transverse Abdominis),"Glutes, Shoulders",No equipment,Core,Beginner,Isolation,Hernia
+Dumbbell Lateral Raise,Lateral Deltoids,Trapezius,Dumbbells,Push,Beginner,Isolation,Severe Shoulder Bursitis
+Cable Face Pulls,Rear Deltoids,"Rotator Cuff, Rhomboids",Cable Machine,Pull,Beginner,Isolation,None
+Neutral-Grip Dumbbell Press,Shoulders,Triceps,Dumbbells,Push,Intermediate,Compound,None
+Goblet Squat,Quadriceps,"Core, Glutes","Kettlebell, Dumbbells",Legs,Intermediate,Compound,Severe Knee Ligament Tears
+Push Ups,Chest,"Triceps, Core",No equipment,Push,Beginner,Compound,Wrist Pain
+Zone 2 Low-Intensity Walk,Cardiovascular,Full Body Aerobic,Treadmill,Cardio,Beginner,Isolation,None
+Machine Chest Press,Chest,Triceps,Cable Machine,Push,Beginner,Compound,None
+Dumbbell Overhead Tricep Extension,Triceps,None,Dumbbells,Push,Intermediate,Isolation,Elbow Tendonitis
+Decline Dumbbell Press,Lower Chest,Triceps,"Dumbbells, Flat Bench",Push,Intermediate,Compound,Shoulder Impingement
+Single-Arm Dumbbell Row,Lats,"Upper Back, Biceps",Dumbbells,Pull,Beginner,Compound,Severe Lower Back Pain
+Hammer Curls,Brachioradialis,"Biceps, Forearms",Dumbbells,Pull,Beginner,Isolation,None
+Straight-Arm Cable Pulldown,Lats,Core,Cable Machine,Pull,Beginner,Isolation,None
+Incline Dumbbell Curl,Biceps,Forearms,"Dumbbells, Incline Bench",Pull,Intermediate,Isolation,None
+Romanian Deadlift,Hamstrings,"Glutes, Lower Back",Dumbbells,Legs,Intermediate,Compound,Severe Lower Back Pain
+Leg Extension Machine,Quadriceps,None,Leg Press Machine,Legs,Beginner,Isolation,Severe Knee Ligament Tears
+Seated Calf Raise,Calves,Ankles,Calf Raise Machine,Legs,Beginner,Isolation,Achilles Tendonitis
+Bulgarian Split Squat,Quadriceps,"Glutes, Hamstrings","Dumbbells, Flat Bench",Legs,Intermediate,Compound,Severe Knee Ligament Tears
+Dumbbell Arnold Press,Deltoids,Triceps,Dumbbells,Push,Intermediate,Compound,Shoulder Impingement
+Cable Lateral Raise,Lateral Deltoids,Trapezius,Cable Machine,Push,Beginner,Isolation,Severe Shoulder Bursitis
+Rear Delt Fly Machine,Rear Deltoids,Upper Back,Cable Machine,Pull,Beginner,Isolation,None
+Russian Twists,Obliques,Core,No equipment,Core,Beginner,Isolation,Severe Lower Back Pain
+Hanging Knee Raises,Lower Abs,Hip Flexors,Pull-up Bar,Core,Intermediate,Isolation,Hernia
+Stationary Cycling,Cardiovascular,Legs,Treadmill,Cardio,Beginner,Isolation,None
+Bodyweight Lunges,Quadriceps,Glutes,No equipment,Legs,Beginner,Compound,Severe Knee Ligament Tears

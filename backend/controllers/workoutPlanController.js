@@ -1,0 +1,332 @@
+const WorkoutPlan = require("../models/WorkoutPlan");
+const User = require("../models/User");
+const HealthRecord = require("../models/HealthRecord");
+const Progress = require("../models/Progress");
+const PlanFeedback = require("../models/PlanFeedback");
+const { asyncHandler, httpError } = require("../helper/utils");
+const { callMLService } = require("../helper/mlClient");
+const { DEFAULT_GYM_EQUIPMENT } = require("../config/equipment");
+
+// ── Trainer / Staff Plan Management ──────────────────────────────────────────
+
+// POST /api/workout-plans/generate/:memberId — Trainer clicks "Generate New Plan"
+exports.generatePlan = asyncHandler(async (req, res) => {
+  const { memberId } = req.params;
+  const member = await User.findById(memberId);
+  if (!member || member.role !== "member") {
+    throw httpError(404, "Member not found");
+  }
+
+  // Verify access: must be assigned trainer or owner
+  if (req.user.role === "trainer" && (!member.assignedTrainer || !member.assignedTrainer.equals(req.user._id))) {
+    throw httpError(403, "Access denied. You can only generate plans for your assigned members.");
+  }
+
+  // 1. Fetch current health record & full history
+  const currentHealth = await HealthRecord.findOne({ memberId: member._id, isCurrent: true });
+  const healthHistory = await HealthRecord.find({ memberId: member._id }).sort({ version: 1 });
+
+  // Compute weight trend slope (kg/month) across health records
+  let weightTrendSlope = 0.0;
+  if (healthHistory.length >= 2) {
+    const firstRec = healthHistory[0];
+    const lastRec = healthHistory[healthHistory.length - 1];
+    const months = Math.max(1, (new Date(lastRec.createdAt) - new Date(firstRec.createdAt)) / (30 * 24 * 3600 * 1000));
+    weightTrendSlope = (lastRec.weightKg - firstRec.weightKg) / months;
+  }
+
+  // Earlier plan completion rate from Progress records
+  const totalProgressCount = await Progress.countDocuments({ member: member._id });
+  const completedProgressCount = await Progress.countDocuments({ member: member._id, done: true });
+  const completionRate = totalProgressCount > 0 ? (completedProgressCount / totalProgressCount) : 0.85;
+
+  // Calculate age & BMI
+  let age = 28;
+  if (member.dob) {
+    const diff = Date.now() - new Date(member.dob).getTime();
+    age = Math.floor(diff / (365.25 * 24 * 60 * 60 * 1000));
+  }
+  const height = currentHealth ? currentHealth.heightCm : (member.height || 175);
+  const weight = currentHealth ? currentHealth.weightKg : (member.weight || 70);
+  const bmi = height > 0 ? Number((weight / ((height / 100) ** 2)).toFixed(1)) : 22.8;
+
+  // Build full inputSnapshot per §B4
+  const memberSnapshot = {
+    age,
+    gender: member.gender || "male",
+    height,
+    weight,
+    bmi,
+    bodyFat: currentHealth?.bodyFatPct ?? member.bodyFat,
+    fitnessGoal: currentHealth?.goal ?? member.fitnessGoal ?? "general_fitness",
+    fitnessLevel: currentHealth?.fitnessLevel ?? member.fitnessLevel ?? "beginner",
+    workoutExperience: currentHealth?.experienceLevel ?? member.workoutExperience ?? "none",
+    daysPerWeek: currentHealth?.daysPerWeek ?? 4,
+    healthRecordVersion: currentHealth?.version ?? 1,
+    weightTrendSlope: Number(weightTrendSlope.toFixed(2)),
+    healthChangeCount: healthHistory.length,
+    completionRate: Number(completionRate.toFixed(2)),
+    injuries: currentHealth?.injuries ?? member.injuries ?? [],
+    conditions: currentHealth?.conditions ?? member.medicalConditions ?? [],
+    allergies: currentHealth?.allergies ?? member.allergies ?? [],
+  };
+
+  // 2. Fetch all earlier plans of this member for Jaccard non-repetition
+  const earlierPlans = await WorkoutPlan.find({ member: member._id });
+
+  // 3. Call Python ML Microservice with timeout and error handling
+  const mlPayload = {
+    memberSnapshot,
+    previousPlans: earlierPlans.map(p => ({
+      version: p.version,
+      weeklyPlan: p.weeklyPlan,
+    })),
+    gymEquipment: DEFAULT_GYM_EQUIPMENT,
+    seed: Math.floor(Math.random() * 1000000),
+  };
+
+  const mlResponse = await callMLService("/generate-workout", mlPayload);
+  if (!mlResponse || !mlResponse.weeklyPlan) {
+    throw httpError(503, "Recommendation service is not running. Please start the ML microservice on port 8000.");
+  }
+
+  // 4. Compute next version number
+  const nextVersion = earlierPlans.length > 0 ? (Math.max(...earlierPlans.map(p => p.version || 1)) + 1) : 1;
+
+  // 5. Create NEW WorkoutPlan document (status = "Draft", isActive = false)
+  const newPlan = await WorkoutPlan.create({
+    member: member._id,
+    trainer: req.user._id,
+    version: nextVersion,
+    generationId: mlResponse.generationId,
+    generatedAt: new Date(mlResponse.generatedAt || Date.now()),
+    status: "Draft",
+    source: "ml",
+    modelVersion: mlResponse.modelVersion || "2.1.0",
+    inputSnapshot: memberSnapshot,
+    healthRecordVersion: memberSnapshot.healthRecordVersion,
+    fingerprint: mlResponse.fingerprint || [],
+    similarityToPrevious: mlResponse.similarityToPrevious || 0.0,
+    varietyNote: mlResponse.varietyNote || null,
+    isActive: false,
+    splitType: mlResponse.splitType || "Push / Pull / Legs",
+    weeklyPlan: mlResponse.weeklyPlan,
+    notes: mlResponse.varietyNote || "",
+  });
+
+  const populated = await WorkoutPlan.findById(newPlan._id)
+    .populate("trainer", "name surname specialization")
+    .populate("member", "name surname userId");
+
+  res.status(201).json({ plan: populated });
+});
+
+// GET /api/workout-plans/member/:memberId — Trainer/Owner views all drafts and plans for a member
+exports.getPlansForMember = asyncHandler(async (req, res) => {
+  const member = await User.findById(req.params.memberId);
+  if (!member) throw httpError(404, "Member not found");
+
+  if (req.user.role === "trainer" && (!member.assignedTrainer || !member.assignedTrainer.equals(req.user._id))) {
+    throw httpError(403, "Access denied. You can only view plans for your assigned members.");
+  }
+
+  const plans = await WorkoutPlan.find({ member: req.params.memberId })
+    .populate("trainer", "name surname")
+    .sort({ createdAt: -1 });
+
+  res.json({ count: plans.length, plans });
+});
+
+// PUT /api/workout-plans/:id — Trainer edits a draft plan
+exports.updatePlan = asyncHandler(async (req, res) => {
+  const filter = req.user.role === "owner" ? { _id: req.params.id } : { _id: req.params.id, trainer: req.user._id };
+  const plan = await WorkoutPlan.findOne(filter);
+  if (!plan) throw httpError(404, "Plan not found");
+
+  if (plan.status === "Approved" && req.user.role !== "owner") {
+    throw httpError(400, "Approved plans cannot be modified directly. Generate a new draft instead.");
+  }
+
+  const { weeklyPlan, notes, splitType } = req.body;
+  if (weeklyPlan !== undefined) plan.weeklyPlan = weeklyPlan;
+  if (notes !== undefined) plan.notes = notes;
+  if (splitType !== undefined) plan.splitType = splitType;
+
+  await plan.save();
+  res.json({ plan });
+});
+
+// POST /api/workout-plans/:id/approve — Trainer approves exactly one plan (archives previous active)
+exports.approvePlan = asyncHandler(async (req, res) => {
+  const filter = req.user.role === "owner" ? { _id: req.params.id } : { _id: req.params.id, trainer: req.user._id };
+  const plan = await WorkoutPlan.findOne(filter);
+  if (!plan) throw httpError(404, "Plan not found");
+
+  // 1. Archive the previous active plan for this member
+  const prevActive = await WorkoutPlan.findOne({
+    member: plan.member,
+    isActive: true,
+    _id: { $ne: plan._id },
+  });
+
+  if (prevActive) {
+    prevActive.status = "Archived";
+    prevActive.isActive = false;
+    prevActive.archivedAt = new Date();
+    await prevActive.save();
+    plan.previousPlanRef = prevActive._id;
+  }
+
+  // 2. Set this plan as Approved & Active
+  plan.status = "Approved";
+  plan.isActive = true;
+  plan.approvedAt = new Date();
+  plan.approvedBy = req.user._id;
+  plan.finalizedAt = new Date();
+
+  await plan.save();
+
+  // 3. Record PlanFeedback if draft was modified
+  if (req.body.diffSummary) {
+    await PlanFeedback.create({
+      planId: plan._id,
+      memberId: plan.member,
+      trainerId: req.user._id,
+      draftContent: req.body.draftContent || plan.weeklyPlan,
+      finalContent: plan.weeklyPlan,
+      diffSummary: req.body.diffSummary,
+      trainerNotes: req.body.trainerNotes || plan.notes,
+    });
+  }
+
+  const populated = await WorkoutPlan.findById(plan._id)
+    .populate("trainer", "name surname specialization")
+    .populate("member", "name surname userId");
+
+  res.json({ message: "Workout plan approved and activated successfully", plan: populated });
+});
+
+// ── Member Plan Endpoints ────────────────────────────────────────────────────
+
+// GET /api/workout-plans/my/active (or /my/approved) — Member views single active approved plan
+exports.getMyApprovedPlan = asyncHandler(async (req, res) => {
+  const plan = await WorkoutPlan.findOne({
+    member: req.user._id,
+    isActive: true,
+    status: { $in: ["Approved", "approved"] },
+  }).populate("trainer", "name surname specialization");
+
+  res.json({ plan: plan || null });
+});
+
+// GET /api/workout-plans/my/history — Member views past approved/archived plans
+exports.getMyPlanHistory = asyncHandler(async (req, res) => {
+  const plans = await WorkoutPlan.find({
+    member: req.user._id,
+    status: { $in: ["Approved", "approved", "Archived", "archived"] },
+  })
+    .populate("trainer", "name surname")
+    .sort({ createdAt: -1 });
+
+  res.json({ count: plans.length, plans });
+});
+
+// GET /api/workout-plans/my/today — Reminder-style view for today's workout
+exports.getTodayWorkout = asyncHandler(async (req, res) => {
+  const plan = await WorkoutPlan.findOne({
+    member: req.user._id,
+    isActive: true,
+    status: { $in: ["Approved", "approved"] },
+  }).populate("trainer", "name surname");
+
+  const weekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  const localDay = req.query.day || weekdays[new Date().getDay()];
+
+  // Today's date string "YYYY-MM-DD"
+  const now = new Date();
+  const dateString = req.query.date || now.toISOString().split("T")[0];
+
+  const progressRecord = await Progress.findOne({
+    member: req.user._id,
+    dateString,
+  });
+
+  if (!plan) {
+    return res.json({
+      plan: null,
+      day: localDay,
+      dateString,
+      isRestDay: true,
+      isDone: Boolean(progressRecord?.done),
+      focus: "No active approved workout plan",
+      exercises: [],
+    });
+  }
+
+  // Find exercises for today's weekday
+  const dayPlan = (plan.weeklyPlan || []).find(d => d.day.toLowerCase() === localDay.toLowerCase());
+  const exercises = dayPlan ? dayPlan.exercises : [];
+  const isRestDay = localDay === "Sunday" || exercises.length === 0;
+
+  res.json({
+    planId: plan._id,
+    trainerName: plan.trainer ? `${plan.trainer.name} ${plan.trainer.surname || ""}`.trim() : "Trainer",
+    day: localDay,
+    dateString,
+    focus: dayPlan?.focus || (isRestDay ? "Rest & Recovery" : "Workout"),
+    isRestDay,
+    isDone: Boolean(progressRecord?.done),
+    exercises,
+  });
+});
+
+// POST /api/workout-plans/my/progress — Member marks today's workout done
+exports.markProgress = asyncHandler(async (req, res) => {
+  const { planId, dateString, note, weightKg } = req.body;
+  const todayStr = dateString || new Date().toISOString().split("T")[0];
+
+  const progress = await Progress.findOneAndUpdate(
+    { member: req.user._id, dateString: todayStr },
+    {
+      $set: {
+        member: req.user._id,
+        planId: planId || null,
+        date: new Date(),
+        dateString: todayStr,
+        done: true,
+        followedWorkoutPlan: true,
+        note: note || "",
+        ...(weightKg ? { weightKg: Number(weightKg) } : {}),
+      },
+    },
+    { new: true, upsert: true }
+  );
+
+  res.json({ message: "Workout marked as completed successfully", progress });
+});
+
+// GET /api/workout-plans — Owner views all plans
+exports.getAllPlans = asyncHandler(async (_req, res) => {
+  const plans = await WorkoutPlan.find({})
+    .populate("member", "name surname userId")
+    .populate("trainer", "name surname userId")
+    .sort({ createdAt: -1 });
+  res.json({ count: plans.length, plans });
+});
+
+// Fallback legacy methods for existing tests
+exports.getMyPlan = exports.getMyApprovedPlan;
+exports.createPlan = asyncHandler(async (req, res) => {
+  const { memberId, weeklyPlan, notes } = req.body;
+  if (!memberId) throw httpError(400, "memberId is required");
+  const plan = await WorkoutPlan.create({
+    member: memberId,
+    trainer: req.user._id,
+    weeklyPlan: weeklyPlan || [],
+    notes,
+    status: "Draft",
+    source: "manual",
+    isActive: false,
+  });
+  res.status(201).json({ plan });
+});

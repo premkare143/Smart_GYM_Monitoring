@@ -1,0 +1,4691 @@
+[
+  {
+    "product_name": "Super K with Advanced K2 Complex",
+    "ingredient": "Vitamin C",
+    "category": "vitamin",
+    "serving_amount_mg": 10.0,
+    "upper_limit_mg": 2000.0,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Super K with Advanced K2 Complex",
+    "ingredient": "Vitamin K",
+    "category": "vitamin",
+    "serving_amount_mg": 2.2,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Chromium Picolinate 500 mcg",
+    "ingredient": "Chromium",
+    "category": "mineral",
+    "serving_amount_mg": 0.5,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Two-Per-Day Multivitamin",
+    "ingredient": "Alpha Lipoic Acid",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 25.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Two-Per-Day Multivitamin",
+    "ingredient": "Apigenin",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 5.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Two-Per-Day Multivitamin",
+    "ingredient": "Biotin",
+    "category": "vitamin",
+    "serving_amount_mg": 0.3,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Two-Per-Day Multivitamin",
+    "ingredient": "Boron",
+    "category": "mineral",
+    "serving_amount_mg": 3.0,
+    "upper_limit_mg": 20.0,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Two-Per-Day Multivitamin",
+    "ingredient": "Inositol",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 50.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Two-Per-Day Multivitamin",
+    "ingredient": "Iodine",
+    "category": "mineral",
+    "serving_amount_mg": 0.1,
+    "upper_limit_mg": 1.1,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Two-Per-Day Multivitamin",
+    "ingredient": "Lycopene",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 1.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Two-Per-Day Multivitamin",
+    "ingredient": "Magnesium",
+    "category": "mineral",
+    "serving_amount_mg": 100.0,
+    "upper_limit_mg": 350.0,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Two-Per-Day Multivitamin",
+    "ingredient": "Manganese",
+    "category": "mineral",
+    "serving_amount_mg": 2.0,
+    "upper_limit_mg": 11.0,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Two-Per-Day Multivitamin",
+    "ingredient": "Marigold (unspecified)",
+    "category": "botanical",
+    "serving_amount_mg": 11.1,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Two-Per-Day Multivitamin",
+    "ingredient": "Molybdenum",
+    "category": "mineral",
+    "serving_amount_mg": 0.1,
+    "upper_limit_mg": 2.0,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Two-Per-Day Multivitamin",
+    "ingredient": "Quercetin",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 15.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Two-Per-Day Multivitamin",
+    "ingredient": "Riboflavin",
+    "category": "vitamin",
+    "serving_amount_mg": 50.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Two-Per-Day Multivitamin",
+    "ingredient": "Selenium",
+    "category": "mineral",
+    "serving_amount_mg": 0.2,
+    "upper_limit_mg": 0.4,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Two-Per-Day Multivitamin",
+    "ingredient": "Thiamin",
+    "category": "vitamin",
+    "serving_amount_mg": 75.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Two-Per-Day Multivitamin",
+    "ingredient": "Vitamin B12 (methylcobalamin)",
+    "category": "vitamin",
+    "serving_amount_mg": 0.3,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Two-Per-Day Multivitamin",
+    "ingredient": "Vitamin B5 (Pantothenic Acid)",
+    "category": "vitamin",
+    "serving_amount_mg": 50.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Two-Per-Day Multivitamin",
+    "ingredient": "Vitamin B6",
+    "category": "vitamin",
+    "serving_amount_mg": 75.0,
+    "upper_limit_mg": 100.0,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Two-Per-Day Multivitamin",
+    "ingredient": "Vitamin D",
+    "category": "vitamin",
+    "serving_amount_mg": 0.1,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Two-Per-Day Multivitamin",
+    "ingredient": "Vitamin E",
+    "category": "vitamin",
+    "serving_amount_mg": 67.0,
+    "upper_limit_mg": 1000.0,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Two-Per-Day Multivitamin",
+    "ingredient": "Zinc",
+    "category": "mineral",
+    "serving_amount_mg": 25.0,
+    "upper_limit_mg": 40.0,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Immuse Capsules 50 mg",
+    "ingredient": "Lactococcus lactis",
+    "category": "bacteria",
+    "serving_amount_mg": 50.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Thyro-T",
+    "ingredient": "Ashwagandha",
+    "category": "botanical",
+    "serving_amount_mg": 300.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Thyro-T",
+    "ingredient": "Burdock",
+    "category": "botanical",
+    "serving_amount_mg": 25.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Thyro-T",
+    "ingredient": "Coleus",
+    "category": "botanical",
+    "serving_amount_mg": 100.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Thyro-T",
+    "ingredient": "Guggul",
+    "category": "botanical",
+    "serving_amount_mg": 100.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Thyro-T",
+    "ingredient": "Kelp",
+    "category": "botanical",
+    "serving_amount_mg": 0.2,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Thyro-T",
+    "ingredient": "Mullein",
+    "category": "botanical",
+    "serving_amount_mg": 50.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Thyro-T",
+    "ingredient": "Thyroid",
+    "category": "animal part or source",
+    "serving_amount_mg": 50.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Thyro-T",
+    "ingredient": "Tyrosine",
+    "category": "amino acid",
+    "serving_amount_mg": 200.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Once Daily Ultra",
+    "ingredient": "Acacia fiber",
+    "category": "fiber",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Once Daily Ultra",
+    "ingredient": "Bifidobacterium animalis lactis",
+    "category": "bacteria",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Once Daily Ultra",
+    "ingredient": "Bifidobacterium bifidum",
+    "category": "bacteria",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Once Daily Ultra",
+    "ingredient": "Bifidobacterium breve",
+    "category": "bacteria",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Once Daily Ultra",
+    "ingredient": "Bifidobacterium infantis",
+    "category": "bacteria",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Once Daily Ultra",
+    "ingredient": "Bifidobacterium longum",
+    "category": "bacteria",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Once Daily Ultra",
+    "ingredient": "Lactobacillus acidophilus",
+    "category": "bacteria",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Once Daily Ultra",
+    "ingredient": "Lactobacillus brevis",
+    "category": "bacteria",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Once Daily Ultra",
+    "ingredient": "Lactobacillus casei",
+    "category": "bacteria",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Once Daily Ultra",
+    "ingredient": "Lactobacillus delbrueckii bulgaricus",
+    "category": "bacteria",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Once Daily Ultra",
+    "ingredient": "Lactobacillus gasseri",
+    "category": "bacteria",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Once Daily Ultra",
+    "ingredient": "Lactobacillus paracasei",
+    "category": "bacteria",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Once Daily Ultra",
+    "ingredient": "Lactobacillus plantarum",
+    "category": "bacteria",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Once Daily Ultra",
+    "ingredient": "Lactobacillus rhamnosus",
+    "category": "bacteria",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Once Daily Ultra",
+    "ingredient": "Lactobacillus salivarius",
+    "category": "bacteria",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Once Daily Ultra",
+    "ingredient": "Potato",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Baby & Me 2 Prenatal Multi",
+    "ingredient": "Choline",
+    "category": "vitamin",
+    "serving_amount_mg": 300.0,
+    "upper_limit_mg": 3500.0,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Baby & Me 2 Prenatal Multi",
+    "ingredient": "Iron",
+    "category": "mineral",
+    "serving_amount_mg": 18.0,
+    "upper_limit_mg": 45.0,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Baby & Me 2 Prenatal Multi",
+    "ingredient": "Vitamin B1 (thiamine HCl)",
+    "category": "vitamin",
+    "serving_amount_mg": 1.5,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Baby & Me 2 Prenatal Multi",
+    "ingredient": "Vitamin B2 (mixed)",
+    "category": "vitamin",
+    "serving_amount_mg": 1.7,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Baby & Me 2 Prenatal Multi",
+    "ingredient": "Vitamin B3 (mixed)",
+    "category": "vitamin",
+    "serving_amount_mg": 20.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Baby & Me 2 Prenatal Multi",
+    "ingredient": "Vitamin B5 (mixed)",
+    "category": "vitamin",
+    "serving_amount_mg": 10.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Baby & Me 2 Prenatal Multi",
+    "ingredient": "Vitamin B6 (pyridoxal 5-phosphate)",
+    "category": "vitamin",
+    "serving_amount_mg": 8.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Baby & Me 2 Prenatal Multi",
+    "ingredient": "Vitamin B7 (biotin)",
+    "category": "vitamin",
+    "serving_amount_mg": 0.3,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Baby & Me 2 Prenatal Multi",
+    "ingredient": "Vitamin C (ascorbic acid)",
+    "category": "vitamin",
+    "serving_amount_mg": 100.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Baby & Me 2 Prenatal Multi",
+    "ingredient": "Vitamin D (cholecalciferol)",
+    "category": "vitamin",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Baby & Me 2 Prenatal Multi",
+    "ingredient": "Vitamin E (alpha tocopherol)",
+    "category": "vitamin",
+    "serving_amount_mg": 20.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Baby & Me 2 Prenatal Multi",
+    "ingredient": "Vitamin K (Phylloquinone)",
+    "category": "vitamin",
+    "serving_amount_mg": 0.1,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Baby & Me 2 Prenatal Multi",
+    "ingredient": "Vitamin K (menaquinone)",
+    "category": "vitamin",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Echinacea Supreme",
+    "ingredient": "Echinacea angustifolia",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Echinacea Supreme",
+    "ingredient": "Echinacea purpurea",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Nanogreens10 Natural Green Apple",
+    "ingredient": "Acerola",
+    "category": "botanical",
+    "serving_amount_mg": 175.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Nanogreens10 Natural Green Apple",
+    "ingredient": "Aloe",
+    "category": "botanical",
+    "serving_amount_mg": 30.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Nanogreens10 Natural Green Apple",
+    "ingredient": "Amylase",
+    "category": "enzyme",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Nanogreens10 Natural Green Apple",
+    "ingredient": "Apple",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Nanogreens10 Natural Green Apple",
+    "ingredient": "Artichoke",
+    "category": "botanical",
+    "serving_amount_mg": 20.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Nanogreens10 Natural Green Apple",
+    "ingredient": "Barley",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Nanogreens10 Natural Green Apple",
+    "ingredient": "Beet",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Nanogreens10 Natural Green Apple",
+    "ingredient": "Beta-Glucans",
+    "category": "fiber",
+    "serving_amount_mg": 2500.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Nanogreens10 Natural Green Apple",
+    "ingredient": "Blackberry",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Nanogreens10 Natural Green Apple",
+    "ingredient": "Blue Green Algae",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Nanogreens10 Natural Green Apple",
+    "ingredient": "Blueberry",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Nanogreens10 Natural Green Apple",
+    "ingredient": "Broccoli",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Nanogreens10 Natural Green Apple",
+    "ingredient": "Bromelain",
+    "category": "enzyme",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Nanogreens10 Natural Green Apple",
+    "ingredient": "Cabbage",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Nanogreens10 Natural Green Apple",
+    "ingredient": "Carrot",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Nanogreens10 Natural Green Apple",
+    "ingredient": "Cellulase",
+    "category": "enzyme",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Nanogreens10 Natural Green Apple",
+    "ingredient": "Chlorella",
+    "category": "other",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Nanogreens10 Natural Green Apple",
+    "ingredient": "Cinnamon",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Nanogreens10 Natural Green Apple",
+    "ingredient": "Dunaliella salina",
+    "category": "other",
+    "serving_amount_mg": 100.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Nanogreens10 Natural Green Apple",
+    "ingredient": "European Elder",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Nanogreens10 Natural Green Apple",
+    "ingredient": "Galactosidase",
+    "category": "enzyme",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Nanogreens10 Natural Green Apple",
+    "ingredient": "Glucoamylase",
+    "category": "enzyme",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Nanogreens10 Natural Green Apple",
+    "ingredient": "Grape",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Nanogreens10 Natural Green Apple",
+    "ingredient": "Green Tea",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Nanogreens10 Natural Green Apple",
+    "ingredient": "Hemicellulase",
+    "category": "enzyme",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Nanogreens10 Natural Green Apple",
+    "ingredient": "Hu Zhang",
+    "category": "botanical",
+    "serving_amount_mg": 70.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Nanogreens10 Natural Green Apple",
+    "ingredient": "Kale",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Nanogreens10 Natural Green Apple",
+    "ingredient": "Leek",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Nanogreens10 Natural Green Apple",
+    "ingredient": "Lemon",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Nanogreens10 Natural Green Apple",
+    "ingredient": "Lipase",
+    "category": "enzyme",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Nanogreens10 Natural Green Apple",
+    "ingredient": "Milk Thistle",
+    "category": "botanical",
+    "serving_amount_mg": 50.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Nanogreens10 Natural Green Apple",
+    "ingredient": "Papain",
+    "category": "enzyme",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Nanogreens10 Natural Green Apple",
+    "ingredient": "Parsley",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Nanogreens10 Natural Green Apple",
+    "ingredient": "Peach",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Nanogreens10 Natural Green Apple",
+    "ingredient": "Pine (unspecified)",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Nanogreens10 Natural Green Apple",
+    "ingredient": "Pomegranate",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Nanogreens10 Natural Green Apple",
+    "ingredient": "Potassium",
+    "category": "mineral",
+    "serving_amount_mg": 152.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Nanogreens10 Natural Green Apple",
+    "ingredient": "Proteolytic Enzymes (Proteases)",
+    "category": "enzyme",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Nanogreens10 Natural Green Apple",
+    "ingredient": "Quinoa",
+    "category": "botanical",
+    "serving_amount_mg": 90.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Nanogreens10 Natural Green Apple",
+    "ingredient": "Raspberry (unspecified)",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Nanogreens10 Natural Green Apple",
+    "ingredient": "Rice Bran",
+    "category": "fiber",
+    "serving_amount_mg": 2715.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Nanogreens10 Natural Green Apple",
+    "ingredient": "Rutin",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Nanogreens10 Natural Green Apple",
+    "ingredient": "Silybin",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Nanogreens10 Natural Green Apple",
+    "ingredient": "Sodium",
+    "category": "mineral",
+    "serving_amount_mg": 24.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Nanogreens10 Natural Green Apple",
+    "ingredient": "Sour Cherry",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Nanogreens10 Natural Green Apple",
+    "ingredient": "Spinach",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Nanogreens10 Natural Green Apple",
+    "ingredient": "Stevia",
+    "category": "botanical",
+    "serving_amount_mg": 200.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Nanogreens10 Natural Green Apple",
+    "ingredient": "Sweet Potato",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Nanogreens10 Natural Green Apple",
+    "ingredient": "Tea (mixed)",
+    "category": "botanical",
+    "serving_amount_mg": 100.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Nanogreens10 Natural Green Apple",
+    "ingredient": "Tomato",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Nanogreens10 Natural Green Apple",
+    "ingredient": "Vitamin A",
+    "category": "vitamin",
+    "serving_amount_mg": 0.8,
+    "upper_limit_mg": 3.0,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Nanogreens10 Natural Green Apple",
+    "ingredient": "bilberry",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Nanogreens10 Natural Green Apple",
+    "ingredient": "cranberry",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Nanogreens10 Natural Green Apple",
+    "ingredient": "lecithin",
+    "category": "fat",
+    "serving_amount_mg": 1250.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Nanogreens10 Natural Green Apple",
+    "ingredient": "mango",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Prostate Health",
+    "ingredient": "Copper",
+    "category": "mineral",
+    "serving_amount_mg": 0.5,
+    "upper_limit_mg": 10.0,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Prostate Health",
+    "ingredient": "Pygeum",
+    "category": "botanical",
+    "serving_amount_mg": 50.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Prostate Health",
+    "ingredient": "Saw Palmetto",
+    "category": "botanical",
+    "serving_amount_mg": 800.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Prenatal DHA Smart Essentials",
+    "ingredient": "Fish Oil",
+    "category": "fat",
+    "serving_amount_mg": 416.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Prenatal DHA Smart Essentials",
+    "ingredient": "Omega-3",
+    "category": "fatty acid",
+    "serving_amount_mg": 308.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Prenatal DHA Smart Essentials",
+    "ingredient": "Orange (unspecified)",
+    "category": "botanical",
+    "serving_amount_mg": 15.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Prenatal DHA Smart Essentials",
+    "ingredient": "Vitamin E (mixed tocopherols)",
+    "category": "vitamin",
+    "serving_amount_mg": 20.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Mega-Polyzyme",
+    "ingredient": "TBD",
+    "category": "tbd",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Children's Sleep with Melatonin Natural Berry Flavor",
+    "ingredient": "Melatonin",
+    "category": "hormone",
+    "serving_amount_mg": 1.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "BioSteel Sports Hydration Mix Blue Raspberry",
+    "ingredient": "Calcium",
+    "category": "mineral",
+    "serving_amount_mg": 12.5,
+    "upper_limit_mg": 2500.0,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "BioSteel Sports Hydration Mix Blue Raspberry",
+    "ingredient": "Glutamine",
+    "category": "amino acid",
+    "serving_amount_mg": 970.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "BioSteel Sports Hydration Mix Blue Raspberry",
+    "ingredient": "Glycine",
+    "category": "amino acid",
+    "serving_amount_mg": 458.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "BioSteel Sports Hydration Mix Blue Raspberry",
+    "ingredient": "Isoleucine",
+    "category": "amino acid",
+    "serving_amount_mg": 536.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "BioSteel Sports Hydration Mix Blue Raspberry",
+    "ingredient": "Leucine",
+    "category": "amino acid",
+    "serving_amount_mg": 1184.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "BioSteel Sports Hydration Mix Blue Raspberry",
+    "ingredient": "Niacin",
+    "category": "vitamin",
+    "serving_amount_mg": 0.3,
+    "upper_limit_mg": 35.0,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "BioSteel Sports Hydration Mix Blue Raspberry",
+    "ingredient": "Pantothenic Acid (Vitamin B5)",
+    "category": "vitamin",
+    "serving_amount_mg": 0.2,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "BioSteel Sports Hydration Mix Blue Raspberry",
+    "ingredient": "Taurine",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 135.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "BioSteel Sports Hydration Mix Blue Raspberry",
+    "ingredient": "Valine",
+    "category": "amino acid",
+    "serving_amount_mg": 536.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "BioSteel Sports Hydration Mix Blue Raspberry",
+    "ingredient": "Vitamin B12",
+    "category": "vitamin",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Fungus Fighter",
+    "ingredient": "Calendula",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Fungus Fighter",
+    "ingredient": "Toothache Plant",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Fungus Fighter",
+    "ingredient": "Usnea",
+    "category": "other",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Fungus Fighter",
+    "ingredient": "oregano",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Strontium Citrate 680 mg",
+    "ingredient": "Strontium",
+    "category": "mineral",
+    "serving_amount_mg": 680.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Prosvent",
+    "ingredient": "Black Pepper",
+    "category": "botanical",
+    "serving_amount_mg": 1.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Prosvent",
+    "ingredient": "Pumpkin Seed Oil",
+    "category": "fat",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Prosvent",
+    "ingredient": "Sterol (mixed)",
+    "category": "fat",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Prosvent",
+    "ingredient": "Stinging Nettle",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Stamina",
+    "ingredient": "Arginine",
+    "category": "amino acid",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Stamina",
+    "ingredient": "Cnidium",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Stamina",
+    "ingredient": "Cowhage",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Stamina",
+    "ingredient": "Epimedium",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Stamina",
+    "ingredient": "Eurycoma Longifolia",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Stamina",
+    "ingredient": "GABA",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Stamina",
+    "ingredient": "Maca",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Stamina",
+    "ingredient": "Polypodium vulgare",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Stamina",
+    "ingredient": "Xanthoparmelia",
+    "category": "other",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Stamina",
+    "ingredient": "Yohimbe",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Super Cleanse",
+    "ingredient": "Barberry",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Super Cleanse",
+    "ingredient": "Capsicum",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Super Cleanse",
+    "ingredient": "Cascara Sagrada",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Super Cleanse",
+    "ingredient": "Fennel",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Super Cleanse",
+    "ingredient": "Ginger",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Super Cleanse",
+    "ingredient": "Irish Moss",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Super Cleanse",
+    "ingredient": "Licorice",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Super Cleanse",
+    "ingredient": "Marshmallow",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Super Cleanse",
+    "ingredient": "Red Raspberry",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Super Cleanse",
+    "ingredient": "Slippery Elm",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Black Cohosh Root 540 mg",
+    "ingredient": "Black Cohosh",
+    "category": "botanical",
+    "serving_amount_mg": 540.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Bone Calcium",
+    "ingredient": "Phosphorus",
+    "category": "mineral",
+    "serving_amount_mg": 120.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Diuretic Formula Chocolate Flavor",
+    "ingredient": "Horsetail",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Diuretic Formula Chocolate Flavor",
+    "ingredient": "Java Tea",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Red Clover Combination Strawberry Flavor",
+    "ingredient": "Bladderwrack",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Red Clover Combination Strawberry Flavor",
+    "ingredient": "Buckthorn",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Red Clover Combination Strawberry Flavor",
+    "ingredient": "Prickly Ash (Unspecified)",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Red Clover Combination Strawberry Flavor",
+    "ingredient": "Red Clover",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Red Clover Combination Strawberry Flavor",
+    "ingredient": "Sarsaparilla",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Red Clover Combination Strawberry Flavor",
+    "ingredient": "Yellow Dock",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Kidney Complex Chocolate Flavor",
+    "ingredient": "Bean",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Kidney Complex Chocolate Flavor",
+    "ingredient": "Corn",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "100% Ultramyosyn Whey Cookies N' Cream",
+    "ingredient": "Whey Protein",
+    "category": "protein",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "muscle_building",
+    "clinical_warnings": "Contains dairy. Avoid if lactose intolerant or milk allergic."
+  },
+  {
+    "product_name": "Red Yeast Rice Extract (0.4% Monacolins) Powder",
+    "ingredient": "Red Yeast Rice",
+    "category": "botanical",
+    "serving_amount_mg": 1000.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Mexican Chamomile 4:1 Extract Powder",
+    "ingredient": "Chamomile",
+    "category": "botanical",
+    "serving_amount_mg": 1000.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "CBD Oil Platinum Plus",
+    "ingredient": "Hemp oil",
+    "category": "fat",
+    "serving_amount_mg": 32.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Phosphatidyl-Serine Capsules",
+    "ingredient": "Phosphataidyl ethanolamine",
+    "category": "fat",
+    "serving_amount_mg": 20.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Phosphatidyl-Serine Capsules",
+    "ingredient": "Phosphatidylserine",
+    "category": "fat",
+    "serving_amount_mg": 100.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Phosphatidyl-Serine Capsules",
+    "ingredient": "phosphatidyl inositol",
+    "category": "fat",
+    "serving_amount_mg": 10.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Phosphatidyl-Serine Capsules",
+    "ingredient": "phosphatidylcholine",
+    "category": "fat",
+    "serving_amount_mg": 20.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Estrofem",
+    "ingredient": "Folate",
+    "category": "vitamin",
+    "serving_amount_mg": 0.4,
+    "upper_limit_mg": 1.0,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Ultra Mega",
+    "ingredient": "Alpha-Lipoic Acid",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 15.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Ultra Mega",
+    "ingredient": "Flavonoid (mixture)",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 10.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Ultra Mega",
+    "ingredient": "Lutein",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 0.3,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Ultra Mega",
+    "ingredient": "N-Acetyl Cysteine",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 0.5,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Ultra Mega",
+    "ingredient": "Vitamin A (unspecified)",
+    "category": "vitamin",
+    "serving_amount_mg": 1.5,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Ultra Vita-Min",
+    "ingredient": "Betaine Hydrochloride",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 25.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Ultra Vita-Min",
+    "ingredient": "Coenzyme Q-10",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Ultra Vita-Min",
+    "ingredient": "DNA",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 2.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Ultra Vita-Min",
+    "ingredient": "Dog Rose",
+    "category": "botanical",
+    "serving_amount_mg": 10.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Ultra Vita-Min",
+    "ingredient": "Garlic",
+    "category": "botanical",
+    "serving_amount_mg": 10.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Ultra Vita-Min",
+    "ingredient": "Octacosanol",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 0.1,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Ultra Vita-Min",
+    "ingredient": "Oriental Ginseng",
+    "category": "botanical",
+    "serving_amount_mg": 15.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Ultra Vita-Min",
+    "ingredient": "PABA",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 15.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Ultra Vita-Min",
+    "ingredient": "Propolis",
+    "category": "botanical",
+    "serving_amount_mg": 5.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Ultra Vita-Min",
+    "ingredient": "RNA",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 2.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Ultra Vita-Min",
+    "ingredient": "Royal Jelly",
+    "category": "animal part or source",
+    "serving_amount_mg": 5.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Ultra Glucosamine + MSM",
+    "ingredient": "Glucosamine Sulfate",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 500.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "joint_health",
+    "clinical_warnings": "Supports cartilage and joints."
+  },
+  {
+    "product_name": "Ultra Glucosamine + MSM",
+    "ingredient": "Methylsulfonylmethane",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 250.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Ultra Glucosamine + MSM",
+    "ingredient": "Proanthocyanidins (unspecified)",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 10.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "OsteoDenx",
+    "ingredient": "Chondroitin Sulfate",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 100.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "OsteoDenx",
+    "ingredient": "Glucosamine Hydrochloride",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 100.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "joint_health",
+    "clinical_warnings": "Supports cartilage and joints."
+  },
+  {
+    "product_name": "OsteoDenx",
+    "ingredient": "Turmeric",
+    "category": "botanical",
+    "serving_amount_mg": 25.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Triple Strength Osteo-Care Bone Density Complex",
+    "ingredient": "Coral",
+    "category": "animal part or source",
+    "serving_amount_mg": 1500.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Acetyl L-Carnitine 250 mg",
+    "ingredient": "Acetyl L-Carnitine",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 500.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "weight_loss",
+    "clinical_warnings": "Avoid if suffering from hypertension or heart palpitations."
+  },
+  {
+    "product_name": "A & D 10,000/400 IU From Fish Liver Oil",
+    "ingredient": "Fish Liver oil",
+    "category": "fat",
+    "serving_amount_mg": 20.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Sunshine Mist Vitamin D Spearmint Flavor",
+    "ingredient": "Rosemary",
+    "category": "botanical",
+    "serving_amount_mg": 1.5,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Flex 19",
+    "ingredient": "Cetyl Myristoleate",
+    "category": "fatty acid",
+    "serving_amount_mg": 25.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Free & Easy Wanderer Plus Teapills Jia Wei Xiao Yao Wan",
+    "ingredient": "Atractylodes",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Free & Easy Wanderer Plus Teapills Jia Wei Xiao Yao Wan",
+    "ingredient": "Chinese Licorice",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Free & Easy Wanderer Plus Teapills Jia Wei Xiao Yao Wan",
+    "ingredient": "Chinese Thoroughwax",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Free & Easy Wanderer Plus Teapills Jia Wei Xiao Yao Wan",
+    "ingredient": "Dong Quai",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Free & Easy Wanderer Plus Teapills Jia Wei Xiao Yao Wan",
+    "ingredient": "Gardenia",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Free & Easy Wanderer Plus Teapills Jia Wei Xiao Yao Wan",
+    "ingredient": "Japanese Mint",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Free & Easy Wanderer Plus Teapills Jia Wei Xiao Yao Wan",
+    "ingredient": "Poria mushroom",
+    "category": "other",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Free & Easy Wanderer Plus Teapills Jia Wei Xiao Yao Wan",
+    "ingredient": "Tree Peony",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Free & Easy Wanderer Plus Teapills Jia Wei Xiao Yao Wan",
+    "ingredient": "White Peony",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Liquid Vitamin B-Complex Natural Tangerine Flavor",
+    "ingredient": "Soy Protein",
+    "category": "protein",
+    "serving_amount_mg": 50.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "muscle_building",
+    "clinical_warnings": "Contains dairy. Avoid if lactose intolerant or milk allergic."
+  },
+  {
+    "product_name": "Pau D'Arco Inner Bark",
+    "ingredient": "Pau d'Arco",
+    "category": "botanical",
+    "serving_amount_mg": 2000.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Daily Power Packs For Men",
+    "ingredient": "Black Currant",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Daily Power Packs For Men",
+    "ingredient": "Inulin",
+    "category": "fiber",
+    "serving_amount_mg": 150.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "S2 To S4 Para",
+    "ingredient": "Alpha Galactosidase",
+    "category": "enzyme",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "S2 To S4 Para",
+    "ingredient": "Fenugreek",
+    "category": "botanical",
+    "serving_amount_mg": 200.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "S2 To S4 Para",
+    "ingredient": "Shiitake Mushroom",
+    "category": "botanical",
+    "serving_amount_mg": 70.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Zinc",
+    "ingredient": "Rice",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Zinc",
+    "ingredient": "Saccharomyces cerevisiae",
+    "category": "other",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Horny Goat Weed Extract",
+    "ingredient": "Horny Goat Weed",
+    "category": "botanical",
+    "serving_amount_mg": 1000.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "The Original Lemon-Lime Squeeze",
+    "ingredient": "Citrulline malate",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 1000.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "The Original Lemon-Lime Squeeze",
+    "ingredient": "Potassium Chloride",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "The Original Lemon-Lime Squeeze",
+    "ingredient": "Sodium Citrate",
+    "category": "other",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "The Original Lemon-Lime Squeeze",
+    "ingredient": "Sodium chloride",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Nitric Oxide Organic Beets",
+    "ingredient": "Amaranth",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Advanced Adult Multivitamin & Mineral with 5-MTHF",
+    "ingredient": "Resveratrol",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Advanced Adult Multivitamin & Mineral with 5-MTHF",
+    "ingredient": "Vitamin B5",
+    "category": "vitamin",
+    "serving_amount_mg": 10.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Glutathione Assist",
+    "ingredient": "Betaine",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 1000.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "C-Free Flow",
+    "ingredient": "Eleuthero",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "C-Free Flow",
+    "ingredient": "Hawthorn",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "C-Free Flow",
+    "ingredient": "Juniper",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "C-Free Flow",
+    "ingredient": "Lavender",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "C-Free Flow",
+    "ingredient": "St. John's Wort",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Amber Alcohol Free",
+    "ingredient": "Amber",
+    "category": "botanical",
+    "serving_amount_mg": 1156.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "GluCoach",
+    "ingredient": "Bitter Melon",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "GluCoach",
+    "ingredient": "Gymnema",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "GluCoach",
+    "ingredient": "Indian Kinotree",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "GluCoach",
+    "ingredient": "Panax Ginseng",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "GluCoach",
+    "ingredient": "Vanadium",
+    "category": "mineral",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Dynamic Biotics",
+    "ingredient": "Fructooligosaccharides (FOS)",
+    "category": "fiber",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Dynamic Biotics",
+    "ingredient": "Lactobacillus fermentum",
+    "category": "bacteria",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Dynamic Biotics",
+    "ingredient": "Lactobacillus reuteri",
+    "category": "bacteria",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Dynamic Biotics",
+    "ingredient": "Streptococcus Thermophilus",
+    "category": "bacteria",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Long Dan Cao",
+    "ingredient": "Gentiana manshurica",
+    "category": "botanical",
+    "serving_amount_mg": 983.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Wax Gourd",
+    "ingredient": "Wax Gourd",
+    "category": "botanical",
+    "serving_amount_mg": 983.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "L-Citrulline2000",
+    "ingredient": "Citrulline",
+    "category": "amino acid",
+    "serving_amount_mg": 2000.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Quantum Detox",
+    "ingredient": "Bentonite",
+    "category": "other",
+    "serving_amount_mg": 450.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Hyaluronic Acid + Chondroitin Sufate",
+    "ingredient": "Collagen",
+    "category": "protein",
+    "serving_amount_mg": 1000.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "joint_health",
+    "clinical_warnings": "Supports cartilage and joints."
+  },
+  {
+    "product_name": "Resveratrol Synergy",
+    "ingredient": "Pterolstilbene",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 10.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Morning Liquid MultiVitamin",
+    "ingredient": "Acai",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Morning Liquid MultiVitamin",
+    "ingredient": "Brussel Sprout",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Morning Liquid MultiVitamin",
+    "ingredient": "Cantaloupe",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Morning Liquid MultiVitamin",
+    "ingredient": "Cauliflower",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Morning Liquid MultiVitamin",
+    "ingredient": "Goji",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Morning Liquid MultiVitamin",
+    "ingredient": "Grapefruit",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Morning Liquid MultiVitamin",
+    "ingredient": "Indian Gooseberry",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Morning Liquid MultiVitamin",
+    "ingredient": "Lime",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Morning Liquid MultiVitamin",
+    "ingredient": "Noni",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Morning Liquid MultiVitamin",
+    "ingredient": "Papaya",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Morning Liquid MultiVitamin",
+    "ingredient": "Pear",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Morning Liquid MultiVitamin",
+    "ingredient": "Pepper (unspecified)",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Morning Liquid MultiVitamin",
+    "ingredient": "Pineapple",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Morning Liquid MultiVitamin",
+    "ingredient": "Plum",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Morning Liquid MultiVitamin",
+    "ingredient": "Radish",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Morning Liquid MultiVitamin",
+    "ingredient": "Raspberry",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Morning Liquid MultiVitamin",
+    "ingredient": "Strawberry",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Morning Liquid MultiVitamin",
+    "ingredient": "Vitamin B12 (unspecified)",
+    "category": "vitamin",
+    "serving_amount_mg": 0.1,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Morning Liquid MultiVitamin",
+    "ingredient": "Watermelon",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Morning Liquid MultiVitamin",
+    "ingredient": "celery",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Morning Liquid MultiVitamin",
+    "ingredient": "cherry (unspecified)",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Morning Liquid MultiVitamin",
+    "ingredient": "onion",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Morning Liquid MultiVitamin",
+    "ingredient": "seaweed",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Full Spectrum Feverfew 380 mg",
+    "ingredient": "Feverfew",
+    "category": "botanical",
+    "serving_amount_mg": 380.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Full Spectrum Kudzu Root 500 mg",
+    "ingredient": "Kudzu",
+    "category": "botanical",
+    "serving_amount_mg": 500.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Methyl B12 Plus",
+    "ingredient": "Vitamin B9 (Folate)",
+    "category": "vitamin",
+    "serving_amount_mg": 0.4,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "PCT",
+    "ingredient": "Cistanche deserticola",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "PCT",
+    "ingredient": "D-Aspartic Acid",
+    "category": "amino acid",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "PCT",
+    "ingredient": "Diindolylmethane",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "PCT",
+    "ingredient": "Fadogia agrestis",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "PCT",
+    "ingredient": "Shilajit",
+    "category": "other",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "PCT",
+    "ingredient": "Tribulus",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "AminoLean Vegan Mango",
+    "ingredient": "Beta-Alanine",
+    "category": "amino acid",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "AminoLean Vegan Mango",
+    "ingredient": "Chloride",
+    "category": "mineral",
+    "serving_amount_mg": 120.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "AminoLean Vegan Mango",
+    "ingredient": "Conjugated Linoleic Acid",
+    "category": "fatty acid",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "AminoLean Vegan Mango",
+    "ingredient": "Green Coffee",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "AminoLean Vegan Mango",
+    "ingredient": "Guarana",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "AminoLean Vegan Mango",
+    "ingredient": "L-Carnitine",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "weight_loss",
+    "clinical_warnings": "Avoid if suffering from hypertension or heart palpitations."
+  },
+  {
+    "product_name": "AminoLean Vegan Mango",
+    "ingredient": "METHIONINE",
+    "category": "amino acid",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "AminoLean Vegan Mango",
+    "ingredient": "Phenylalanine",
+    "category": "amino acid",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "AminoLean Vegan Mango",
+    "ingredient": "THREONINE",
+    "category": "amino acid",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "AminoLean Vegan Mango",
+    "ingredient": "Tea (unspecified)",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Vitamin C 1000 mg",
+    "ingredient": "Rose Hip",
+    "category": "botanical",
+    "serving_amount_mg": 2.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Healthy Gut Peach Banana",
+    "ingredient": "L-Alanyl-Glutamine",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 500.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Healthy Gut Peach Banana",
+    "ingredient": "N-Acetyl Glucosamine",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 500.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "joint_health",
+    "clinical_warnings": "Supports cartilage and joints."
+  },
+  {
+    "product_name": "Advanced Natural Raspberry Ketones",
+    "ingredient": "Raspberry ketone",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 250.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Wrecked Pre-Workout Bomb Popsicle",
+    "ingredient": "Agmatine",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 750.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Wrecked Pre-Workout Bomb Popsicle",
+    "ingredient": "Alpha-GPC",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 300.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Wrecked Pre-Workout Bomb Popsicle",
+    "ingredient": "Betaine Anhydrous",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 1500.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Wrecked Pre-Workout Bomb Popsicle",
+    "ingredient": "Caffeine",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 125.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "weight_loss",
+    "clinical_warnings": "Avoid if suffering from hypertension or heart palpitations."
+  },
+  {
+    "product_name": "Wrecked Pre-Workout Bomb Popsicle",
+    "ingredient": "Hericium mushroom",
+    "category": "botanical",
+    "serving_amount_mg": 300.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Wrecked Pre-Workout Bomb Popsicle",
+    "ingredient": "Malic Acid",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 1500.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Wrecked Pre-Workout Bomb Popsicle",
+    "ingredient": "Rauwolscine",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 0.5,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Wrecked Pre-Workout Bomb Popsicle",
+    "ingredient": "Theobromine",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 75.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "GREENS Chocolate Decadence",
+    "ingredient": "Basil",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "GREENS Chocolate Decadence",
+    "ingredient": "Blue-Green Algae",
+    "category": "bacteria",
+    "serving_amount_mg": 1000.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "GREENS Chocolate Decadence",
+    "ingredient": "Camu Camu",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "GREENS Chocolate Decadence",
+    "ingredient": "Chokeberry",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "GREENS Chocolate Decadence",
+    "ingredient": "Couch Grass",
+    "category": "botanical",
+    "serving_amount_mg": 1000.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "GREENS Chocolate Decadence",
+    "ingredient": "Fructo-Oligosaccharides",
+    "category": "fiber",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "GREENS Chocolate Decadence",
+    "ingredient": "Lactase",
+    "category": "enzyme",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "GREENS Chocolate Decadence",
+    "ingredient": "Mangosteen",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "GREENS Chocolate Decadence",
+    "ingredient": "Psyllium (unspecified)",
+    "category": "botanical",
+    "serving_amount_mg": 2400.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "GREENS Chocolate Decadence",
+    "ingredient": "Sweet Cherry",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "KalmAssure Magnesium Powder 420 mg Refreshing Pink Lemonade",
+    "ingredient": "Xylitol",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 1000.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Joint Support Formula",
+    "ingredient": "Glucosamine (unspecified)",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 1000.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "joint_health",
+    "clinical_warnings": "Supports cartilage and joints."
+  },
+  {
+    "product_name": "Joint Support Formula",
+    "ingredient": "Hyaluronic acid",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 25.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Organic Oatmilk Creamer Unflavored",
+    "ingredient": "Fiber (unspecified)",
+    "category": "fiber",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Immunoforce C-500",
+    "ingredient": "Echinacea (unspecified)",
+    "category": "botanical",
+    "serving_amount_mg": 100.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Magnify",
+    "ingredient": "Arginine alpha-ketoglutarate",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Magnify",
+    "ingredient": "Norvaline",
+    "category": "amino acid",
+    "serving_amount_mg": 300.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Multi-Vi-Min without Copper & Iron",
+    "ingredient": "Glutamic Acid",
+    "category": "amino acid",
+    "serving_amount_mg": 40.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Acnaway Vitamins",
+    "ingredient": "Bacillus Subtilis",
+    "category": "bacteria",
+    "serving_amount_mg": 30.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Acnaway Vitamins",
+    "ingredient": "Chastetree",
+    "category": "botanical",
+    "serving_amount_mg": 100.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Acnaway Vitamins",
+    "ingredient": "Lysine",
+    "category": "amino acid",
+    "serving_amount_mg": 100.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Alive! B-Complex Gummies Delicious Mango Flavored",
+    "ingredient": "Asparagus",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Alive! B-Complex Gummies Delicious Mango Flavored",
+    "ingredient": "Pea",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Alive! B-Complex Gummies Delicious Mango Flavored",
+    "ingredient": "Pumpkin",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Alive! B-Complex Gummies Delicious Mango Flavored",
+    "ingredient": "Sugar",
+    "category": "sugar",
+    "serving_amount_mg": 4000.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Alive! B-Complex Gummies Delicious Mango Flavored",
+    "ingredient": "banana",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Alive! B-Complex Gummies Delicious Mango Flavored",
+    "ingredient": "cucumber",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "LiverFlo",
+    "ingredient": "SAMe",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 250.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "ExtenZe The Original",
+    "ingredient": "Astragalus",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "ExtenZe The Original",
+    "ingredient": "DHEA",
+    "category": "hormone",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "ExtenZe The Original",
+    "ingredient": "Fo-Ti",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "ExtenZe The Original",
+    "ingredient": "Hops",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "ExtenZe The Original",
+    "ingredient": "Muira Puama",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "ExtenZe The Original",
+    "ingredient": "Pregnenolone",
+    "category": "hormone",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "ExtenZe The Original",
+    "ingredient": "White Pepper",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Healthy Skin",
+    "ingredient": "Gotu Kola",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Healthy Skin",
+    "ingredient": "Hemidesmus",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Healthy Skin",
+    "ingredient": "Indian Madder",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Healthy Skin",
+    "ingredient": "Neem",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Healthy Skin",
+    "ingredient": "Phyllanthus (unspecified)",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Healthy Skin",
+    "ingredient": "Tinospora Cordifolia",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Hair Again",
+    "ingredient": "Ginkgo",
+    "category": "botanical",
+    "serving_amount_mg": 20.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Nite Nite Very Cherry Berry",
+    "ingredient": "Magnolia",
+    "category": "botanical",
+    "serving_amount_mg": 200.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Nite Nite Very Cherry Berry",
+    "ingredient": "Theanine",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 200.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Nite Nite Very Cherry Berry",
+    "ingredient": "Valerian",
+    "category": "botanical",
+    "serving_amount_mg": 450.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Nite Nite Very Cherry Berry",
+    "ingredient": "Xylaria nigripes",
+    "category": "botanical",
+    "serving_amount_mg": 500.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Kidney Health",
+    "ingredient": "Berberine",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 100.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Kidney Health",
+    "ingredient": "Chanca Piedra",
+    "category": "botanical",
+    "serving_amount_mg": 225.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Kidney Health",
+    "ingredient": "Saffron",
+    "category": "botanical",
+    "serving_amount_mg": 100.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Black Cumin Seed Oil Softgels 1000 mg",
+    "ingredient": "Black Seed Oil",
+    "category": "fat",
+    "serving_amount_mg": 1000.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Damiana Extract",
+    "ingredient": "Damiana",
+    "category": "botanical",
+    "serving_amount_mg": 400.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Advanced Hemp Extract",
+    "ingredient": "Hemp",
+    "category": "botanical",
+    "serving_amount_mg": 16.7,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Super Juice",
+    "ingredient": "Bitter orange",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Super Juice",
+    "ingredient": "Elderberry (unspecified)",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Super Juice",
+    "ingredient": "Glucosinolate",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Super Juice",
+    "ingredient": "Soy",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Super Juice",
+    "ingredient": "Squash",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Super Juice",
+    "ingredient": "isoflavone (unspecified)",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Liver Wellness",
+    "ingredient": "Butternut",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Liver Wellness",
+    "ingredient": "Dandelion",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Liver Wellness",
+    "ingredient": "Vitamin B1 (Thiamine)",
+    "category": "vitamin",
+    "serving_amount_mg": 30.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Liver Wellness",
+    "ingredient": "Vitamin B3 (Niacin)",
+    "category": "vitamin",
+    "serving_amount_mg": 30.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Liver Wellness",
+    "ingredient": "Vitamin E (unspecified)",
+    "category": "vitamin",
+    "serving_amount_mg": 100.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Premium CLA Complex",
+    "ingredient": "DHA (Docosahexaenoic Acid)",
+    "category": "fatty acid",
+    "serving_amount_mg": 58.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Premium CLA Complex",
+    "ingredient": "EPA (Eicosapentaenoic Acid)",
+    "category": "fatty acid",
+    "serving_amount_mg": 92.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Premium CLA Complex",
+    "ingredient": "Gamma Linolenic Acid",
+    "category": "fatty acid",
+    "serving_amount_mg": 150.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Premium CLA Complex",
+    "ingredient": "Medium chain triglycerides (MCT)",
+    "category": "fat",
+    "serving_amount_mg": 50.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Premium CLA Complex",
+    "ingredient": "Oleic Acid",
+    "category": "fatty acid",
+    "serving_amount_mg": 100.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Mycoferon",
+    "ingredient": "Cordyceps",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Mycoferon",
+    "ingredient": "Coriolus mushroom",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Mycoferon",
+    "ingredient": "Maitake Mushroom",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Mycoferon",
+    "ingredient": "Reishi mushroom",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Mycoferon",
+    "ingredient": "Silver Ear Fungus",
+    "category": "other",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Kids Multi Gummies Organic Fruit Flavor",
+    "ingredient": "Vitamin B6 (unspecified)",
+    "category": "vitamin",
+    "serving_amount_mg": 2.5,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Mega Quercetin",
+    "ingredient": "Gluthathione",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 100.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "HylaVision",
+    "ingredient": "Zeaxanthin",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Time Release MultiVitamin & Mineral",
+    "ingredient": "Alfalfa",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Time Release MultiVitamin & Mineral",
+    "ingredient": "German Chamomile",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Time Release MultiVitamin & Mineral",
+    "ingredient": "Goldenseal",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Time Release MultiVitamin & Mineral",
+    "ingredient": "Hesperidin",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Time Release MultiVitamin & Mineral",
+    "ingredient": "Vitamin E (alpha tocopheryl acetate)",
+    "category": "vitamin",
+    "serving_amount_mg": 22.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Time Release MultiVitamin & Mineral",
+    "ingredient": "Wheat",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "P90X Results And Recovery Formula Smooth Orange",
+    "ingredient": "Creatine",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 500.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "muscle_building",
+    "clinical_warnings": "Contraindicated for kidney/renal conditions. Drink 3-4L water daily."
+  },
+  {
+    "product_name": "CardioPro",
+    "ingredient": "Jiaogulan",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "CardioPro",
+    "ingredient": "Reishi",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "CardioPro",
+    "ingredient": "Rhodiola",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "MediClear-SGS Chocolate Flavored",
+    "ingredient": "Curcumin",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 400.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "MediClear-SGS Chocolate Flavored",
+    "ingredient": "Glucoraphanin",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 30.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "MediClear-SGS Chocolate Flavored",
+    "ingredient": "Glutathione",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 25.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "MediClear-SGS Chocolate Flavored",
+    "ingredient": "Pantothenic Acid",
+    "category": "vitamin",
+    "serving_amount_mg": 50.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "MediClear-SGS Chocolate Flavored",
+    "ingredient": "Pea protein",
+    "category": "protein",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "muscle_building",
+    "clinical_warnings": "Contains dairy. Avoid if lactose intolerant or milk allergic."
+  },
+  {
+    "product_name": "MediClear-SGS Chocolate Flavored",
+    "ingredient": "Rice Protein",
+    "category": "protein",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "muscle_building",
+    "clinical_warnings": "Contains dairy. Avoid if lactose intolerant or milk allergic."
+  },
+  {
+    "product_name": "MediClear-SGS Chocolate Flavored",
+    "ingredient": "Sulforaphane",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 30.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "MediClear-SGS Chocolate Flavored",
+    "ingredient": "Vitamin B2 (Riboflavin)",
+    "category": "vitamin",
+    "serving_amount_mg": 5.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "5-HTP L-5-Hydroxytryptophan 100 mg",
+    "ingredient": "5-HTP",
+    "category": "amino acid",
+    "serving_amount_mg": 100.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "SimplyOne Men",
+    "ingredient": "Deanol",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "SimplyOne Men",
+    "ingredient": "Ginseng (unspecified)",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "SimplyOne Men",
+    "ingredient": "Honduran Sarsaparilla",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "SimplyOne Men",
+    "ingredient": "Iceland Moss",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "SimplyOne Men",
+    "ingredient": "Nettle (unspecified)",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "SimplyOne Men",
+    "ingredient": "Oats",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "SimplyOne Men",
+    "ingredient": "Sarsaparilla (unspecified)",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "SimplyOne Men",
+    "ingredient": "Spirulina",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "SimplyOne Men",
+    "ingredient": "Vitamin A (mixed)",
+    "category": "vitamin",
+    "serving_amount_mg": 1.2,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "SimplyOne Men",
+    "ingredient": "Vitamin C (unspecified)",
+    "category": "vitamin",
+    "serving_amount_mg": 150.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "SimplyOne Men",
+    "ingredient": "Vitamin E (alpha-tocopheryl succinate)",
+    "category": "vitamin",
+    "serving_amount_mg": 40.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "SimplyOne Men",
+    "ingredient": "Vitamin K (unspecified)",
+    "category": "vitamin",
+    "serving_amount_mg": 0.1,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Magnesium Taurate +",
+    "ingredient": "Vitamin B6 (pridoxal 5-phosphate)",
+    "category": "vitamin",
+    "serving_amount_mg": 25.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Women's Multi",
+    "ingredient": "Cassia Cinnamon",
+    "category": "botanical",
+    "serving_amount_mg": 100.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Women's Multi",
+    "ingredient": "English Lavender",
+    "category": "botanical",
+    "serving_amount_mg": 30.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Women's Multi",
+    "ingredient": "Tagetes",
+    "category": "botanical",
+    "serving_amount_mg": 3.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Raw D3 5,000 IU (125 mcg)",
+    "ingredient": "Aspergillopepsin",
+    "category": "enzyme",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Raw D3 5,000 IU (125 mcg)",
+    "ingredient": "Beta-Glucanase",
+    "category": "enzyme",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Raw D3 5,000 IU (125 mcg)",
+    "ingredient": "Lactobacillus (unspecified)",
+    "category": "bacteria",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Raw D3 5,000 IU (125 mcg)",
+    "ingredient": "Pectinase",
+    "category": "enzyme",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Raw D3 5,000 IU (125 mcg)",
+    "ingredient": "Peptidase",
+    "category": "enzyme",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Raw D3 5,000 IU (125 mcg)",
+    "ingredient": "Phytase",
+    "category": "enzyme",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Raw D3 5,000 IU (125 mcg)",
+    "ingredient": "Xylanase",
+    "category": "enzyme",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Essential Omega-3 Natural Orange",
+    "ingredient": "Alpha-Linolenic Acid",
+    "category": "fatty acid",
+    "serving_amount_mg": 100.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Omega 3 & E",
+    "ingredient": "Vitamin E (gamma tocopherol)",
+    "category": "vitamin",
+    "serving_amount_mg": 1.7,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Omega 3 & E",
+    "ingredient": "Vitamin E (mixed tocotrienols)",
+    "category": "vitamin",
+    "serving_amount_mg": 12.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Omega 3-6-9",
+    "ingredient": "Flaxseed Oil",
+    "category": "fat",
+    "serving_amount_mg": 1000.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Ester-C Plus 1000 mg Vitamin C",
+    "ingredient": "Rose (unspecified)",
+    "category": "botanical",
+    "serving_amount_mg": 25.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Ester-C Plus 1000 mg Vitamin C",
+    "ingredient": "Vitamin C (Calcium Ascorbate)",
+    "category": "vitamin",
+    "serving_amount_mg": 1000.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Ionic Zinc 50 mg",
+    "ingredient": "Sulfur",
+    "category": "mineral",
+    "serving_amount_mg": 85.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Stress B-Complex with C & Zinc",
+    "ingredient": "Brewer's Yeast",
+    "category": "other",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Stress B-Complex with C & Zinc",
+    "ingredient": "Watercress",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Elderberry Zinc Lozenges Cherry Flavor",
+    "ingredient": "Olive",
+    "category": "botanical",
+    "serving_amount_mg": 25.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Prostate Support Softgels",
+    "ingredient": "Phytosterol (mixed)",
+    "category": "fat",
+    "serving_amount_mg": 100.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Black Elderberry plus Probiotics & Zinc",
+    "ingredient": "elderberry",
+    "category": "botanical",
+    "serving_amount_mg": 425.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Women's Daily Probiotic",
+    "ingredient": "Lactococcus rhamnosus",
+    "category": "bacteria",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "ProBiotic",
+    "ingredient": "Cellulose",
+    "category": "other",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "ProBiotic",
+    "ingredient": "Fructo-Oligosaccharides (FOS)",
+    "category": "fiber",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "ProBiotic",
+    "ingredient": "Header",
+    "category": "other",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Probiotic",
+    "ingredient": "Enterococcus faecium",
+    "category": "bacteria",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Probiotic",
+    "ingredient": "Lactobacillus helveticus",
+    "category": "bacteria",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Ultimate Flora Kids Probiotic 1 Billion Sun-Kissed Orange",
+    "ingredient": "Bacillus Coagulans",
+    "category": "bacteria",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Probiotic 5",
+    "ingredient": "Apple fiber",
+    "category": "fiber",
+    "serving_amount_mg": 50.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Adult Prebiotic and Probiotic Immunity Formula Strawberry Creme",
+    "ingredient": "Beta Glucans",
+    "category": "fiber",
+    "serving_amount_mg": 200.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Mood Balance Spore Probiotic",
+    "ingredient": "Holy Basil",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Mood Balance Spore Probiotic",
+    "ingredient": "Sage",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Mood Balance Spore Probiotic",
+    "ingredient": "lemon balm",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Women's Vitality Spore Probiotic",
+    "ingredient": "Bacillus clausii",
+    "category": "bacteria",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Women's Vitality Spore Probiotic",
+    "ingredient": "Caprylic Acid",
+    "category": "fatty acid",
+    "serving_amount_mg": 100.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "GoLive Plus Hers Probiotic + Prebiotic Dragon Fruit",
+    "ingredient": "Acacia",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "GoLive Plus Hers Probiotic + Prebiotic Dragon Fruit",
+    "ingredient": "Arabinogalactan",
+    "category": "fiber",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "GoLive Plus Hers Probiotic + Prebiotic Dragon Fruit",
+    "ingredient": "Galactooligosaccharides",
+    "category": "complex carbohydrate",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Oral Care Probiotic Natural Strawberry Flavor",
+    "ingredient": "Streptococcus salivarius",
+    "category": "bacteria",
+    "serving_amount_mg": 10.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Probiotic MPF",
+    "ingredient": "Gamma oryzanol",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 50.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Probiotic MPF",
+    "ingredient": "Intestine",
+    "category": "animal part or source",
+    "serving_amount_mg": 10.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Vital Flora Adult 55+ Daily Probiotic",
+    "ingredient": "Agave",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Vital Flora Adult 55+ Daily Probiotic",
+    "ingredient": "Guar",
+    "category": "fiber",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Vital Flora Adult 55+ Daily Probiotic",
+    "ingredient": "Jerusalem Artichoke",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Vital Flora Adult 55+ Daily Probiotic",
+    "ingredient": "Lactobacillus bulgaricus",
+    "category": "bacteria",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Vital Flora Adult 55+ Daily Probiotic",
+    "ingredient": "Lactobacillus delbrueckii (ssp not specified)",
+    "category": "bacteria",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Vital Flora Adult 55+ Daily Probiotic",
+    "ingredient": "chicory",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Morphocalm",
+    "ingredient": "Calcium d-Glucarate",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 300.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Morphocalm",
+    "ingredient": "Sceletium",
+    "category": "botanical",
+    "serving_amount_mg": 50.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Soothe",
+    "ingredient": "Schisandra",
+    "category": "botanical",
+    "serving_amount_mg": 100.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Thyrodrenal",
+    "ingredient": "Rhodiola (unspecified)",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Energy Xtra",
+    "ingredient": "Ginseng",
+    "category": "botanical",
+    "serving_amount_mg": 200.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Protein + Mushrooms Vanilla Birthday Cake Flavor",
+    "ingredient": "Apple Cider Vinegar",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Protein + Mushrooms Vanilla Birthday Cake Flavor",
+    "ingredient": "Ceylon cinnamon",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Protein + Mushrooms Vanilla Birthday Cake Flavor",
+    "ingredient": "Oyster Mushroom",
+    "category": "other",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Methyl Drive 3.0",
+    "ingredient": "Chinese Club Moss",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Methyl Drive 3.0",
+    "ingredient": "Theacrine",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Methyl Drive 3.0",
+    "ingredient": "Uva Ursi",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Methyl Drive 3.0",
+    "ingredient": "Yohimbine",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Methyl Drive 3.0",
+    "ingredient": "cocoa",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Amazing Rainforest Discovery Yerba Mate Power-Burn Diet",
+    "ingredient": "Mate",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Amazing Rainforest Discovery Yerba Mate Power-Burn Diet",
+    "ingredient": "Rooibos",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "COR-Performance Creatine Granny Smith Apple",
+    "ingredient": "Cinnamomum burmanii",
+    "category": "botanical",
+    "serving_amount_mg": 125.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Russian Bear",
+    "ingredient": "Beta Sitosterol",
+    "category": "fat",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Russian Bear",
+    "ingredient": "Campesterol",
+    "category": "fat",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Russian Bear",
+    "ingredient": "Carnosine",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Russian Bear",
+    "ingredient": "Colostrum",
+    "category": "animal part or source",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Russian Bear",
+    "ingredient": "Ferulic Acid",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Russian Bear",
+    "ingredient": "Fucosterol",
+    "category": "fat",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Russian Bear",
+    "ingredient": "Stigmasterol",
+    "category": "fat",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Russian Bear",
+    "ingredient": "Succinic acid",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Russian Bear",
+    "ingredient": "Vitamin B12 (adenosylcobalamin)",
+    "category": "vitamin",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Russian Bear",
+    "ingredient": "Wild Yam",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Russian Bear",
+    "ingredient": "inosine",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "CELL TECH Icy Rocket Freeze",
+    "ingredient": "Alanine",
+    "category": "amino acid",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "SuperPump MAX Fruit Punch",
+    "ingredient": "Glucuronolactone",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "SuperPump MAX Fruit Punch",
+    "ingredient": "L-Ornithine-L-aspartate",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "SuperPump MAX Fruit Punch",
+    "ingredient": "Magnesium Malate",
+    "category": "non-nutrient/non-botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "SuperPump MAX Fruit Punch",
+    "ingredient": "Sodium glycerophosphate",
+    "category": "other",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Quick Mass Loaded Vanilla",
+    "ingredient": "Batavia cinnamon",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Quick Mass Loaded Vanilla",
+    "ingredient": "Borage Oil",
+    "category": "fat",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Quick Mass Loaded Vanilla",
+    "ingredient": "Casein Protein",
+    "category": "protein",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "muscle_building",
+    "clinical_warnings": "Contains dairy. Avoid if lactose intolerant or milk allergic."
+  },
+  {
+    "product_name": "Quick Mass Loaded Vanilla",
+    "ingredient": "Egg protein",
+    "category": "protein",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "muscle_building",
+    "clinical_warnings": "Contains dairy. Avoid if lactose intolerant or milk allergic."
+  },
+  {
+    "product_name": "Quick Mass Loaded Vanilla",
+    "ingredient": "Flax",
+    "category": "botanical",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Quick Mass Loaded Vanilla",
+    "ingredient": "Fructose",
+    "category": "sugar",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Quick Mass Loaded Vanilla",
+    "ingredient": "Glucose",
+    "category": "sugar",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Quick Mass Loaded Vanilla",
+    "ingredient": "Maltodextrin",
+    "category": "complex carbohydrate",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Quick Mass Loaded Vanilla",
+    "ingredient": "Milk Protein",
+    "category": "protein",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "muscle_building",
+    "clinical_warnings": "Contains dairy. Avoid if lactose intolerant or milk allergic."
+  },
+  {
+    "product_name": "Quick Mass Loaded Vanilla",
+    "ingredient": "Starch",
+    "category": "complex carbohydrate",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Quick Mass Loaded Vanilla",
+    "ingredient": "Sunflower Oil",
+    "category": "fat",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Quick Mass Loaded Vanilla",
+    "ingredient": "coconut oil",
+    "category": "fat",
+    "serving_amount_mg": 0.0,
+    "upper_limit_mg": NaN,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Drink adequate water"
+  },
+  {
+    "product_name": "Creatine Monohydrate",
+    "ingredient": "Creatine Monohydrate",
+    "category": "Sports Nutrition",
+    "serving_amount_mg": 5000,
+    "upper_limit_mg": 10000,
+    "target_goal": "muscle_building",
+    "clinical_warnings": "Contraindicated for kidney/renal conditions. Drink 3-4L water daily."
+  },
+  {
+    "product_name": "Whey Protein Isolate",
+    "ingredient": "Whey Protein Isolate",
+    "category": "Protein",
+    "serving_amount_mg": 25000,
+    "upper_limit_mg": 50000,
+    "target_goal": "muscle_building",
+    "clinical_warnings": "Contains milk derivatives. Not suitable for severe dairy allergy."
+  },
+  {
+    "product_name": "Omega-3 Fish Oil",
+    "ingredient": "EPA / DHA",
+    "category": "Essential Fatty Acids",
+    "serving_amount_mg": 1000,
+    "upper_limit_mg": 3000,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Contains fish. Supports joint and cardiovascular wellness."
+  },
+  {
+    "product_name": "Multivitamin & Minerals",
+    "ingredient": "Micronutrient Complex",
+    "category": "Vitamins",
+    "serving_amount_mg": 500,
+    "upper_limit_mg": 1000,
+    "target_goal": "general_fitness",
+    "clinical_warnings": "Take with breakfast meal for optimal bioavailability."
+  }
+]

@@ -1,0 +1,522 @@
+product_name,ingredient,category,serving_amount_mg,upper_limit_mg,target_goal,clinical_warnings
+Super K with Advanced K2 Complex,Vitamin C,vitamin,10.0,2000.0,general_fitness,Drink adequate water
+Super K with Advanced K2 Complex,Vitamin K,vitamin,2.2,,general_fitness,Drink adequate water
+Chromium Picolinate 500 mcg,Chromium,mineral,0.5,,general_fitness,Drink adequate water
+Two-Per-Day Multivitamin,Alpha Lipoic Acid,non-nutrient/non-botanical,25.0,,general_fitness,Drink adequate water
+Two-Per-Day Multivitamin,Apigenin,non-nutrient/non-botanical,5.0,,general_fitness,Drink adequate water
+Two-Per-Day Multivitamin,Biotin,vitamin,0.3,,general_fitness,Drink adequate water
+Two-Per-Day Multivitamin,Boron,mineral,3.0,20.0,general_fitness,Drink adequate water
+Two-Per-Day Multivitamin,Inositol,non-nutrient/non-botanical,50.0,,general_fitness,Drink adequate water
+Two-Per-Day Multivitamin,Iodine,mineral,0.1,1.1,general_fitness,Drink adequate water
+Two-Per-Day Multivitamin,Lycopene,non-nutrient/non-botanical,1.0,,general_fitness,Drink adequate water
+Two-Per-Day Multivitamin,Magnesium,mineral,100.0,350.0,general_fitness,Drink adequate water
+Two-Per-Day Multivitamin,Manganese,mineral,2.0,11.0,general_fitness,Drink adequate water
+Two-Per-Day Multivitamin,Marigold (unspecified),botanical,11.1,,general_fitness,Drink adequate water
+Two-Per-Day Multivitamin,Molybdenum,mineral,0.1,2.0,general_fitness,Drink adequate water
+Two-Per-Day Multivitamin,Quercetin,non-nutrient/non-botanical,15.0,,general_fitness,Drink adequate water
+Two-Per-Day Multivitamin,Riboflavin,vitamin,50.0,,general_fitness,Drink adequate water
+Two-Per-Day Multivitamin,Selenium,mineral,0.2,0.4,general_fitness,Drink adequate water
+Two-Per-Day Multivitamin,Thiamin,vitamin,75.0,,general_fitness,Drink adequate water
+Two-Per-Day Multivitamin,Vitamin B12 (methylcobalamin),vitamin,0.3,,general_fitness,Drink adequate water
+Two-Per-Day Multivitamin,Vitamin B5 (Pantothenic Acid),vitamin,50.0,,general_fitness,Drink adequate water
+Two-Per-Day Multivitamin,Vitamin B6,vitamin,75.0,100.0,general_fitness,Drink adequate water
+Two-Per-Day Multivitamin,Vitamin D,vitamin,0.1,,general_fitness,Drink adequate water
+Two-Per-Day Multivitamin,Vitamin E,vitamin,67.0,1000.0,general_fitness,Drink adequate water
+Two-Per-Day Multivitamin,Zinc,mineral,25.0,40.0,general_fitness,Drink adequate water
+Immuse Capsules 50 mg,Lactococcus lactis,bacteria,50.0,,general_fitness,Drink adequate water
+Thyro-T,Ashwagandha,botanical,300.0,,general_fitness,Drink adequate water
+Thyro-T,Burdock,botanical,25.0,,general_fitness,Drink adequate water
+Thyro-T,Coleus,botanical,100.0,,general_fitness,Drink adequate water
+Thyro-T,Guggul,botanical,100.0,,general_fitness,Drink adequate water
+Thyro-T,Kelp,botanical,0.2,,general_fitness,Drink adequate water
+Thyro-T,Mullein,botanical,50.0,,general_fitness,Drink adequate water
+Thyro-T,Thyroid,animal part or source,50.0,,general_fitness,Drink adequate water
+Thyro-T,Tyrosine,amino acid,200.0,,general_fitness,Drink adequate water
+Once Daily Ultra,Acacia fiber,fiber,0.0,,general_fitness,Drink adequate water
+Once Daily Ultra,Bifidobacterium animalis lactis,bacteria,0.0,,general_fitness,Drink adequate water
+Once Daily Ultra,Bifidobacterium bifidum,bacteria,0.0,,general_fitness,Drink adequate water
+Once Daily Ultra,Bifidobacterium breve,bacteria,0.0,,general_fitness,Drink adequate water
+Once Daily Ultra,Bifidobacterium infantis,bacteria,0.0,,general_fitness,Drink adequate water
+Once Daily Ultra,Bifidobacterium longum,bacteria,0.0,,general_fitness,Drink adequate water
+Once Daily Ultra,Lactobacillus acidophilus,bacteria,0.0,,general_fitness,Drink adequate water
+Once Daily Ultra,Lactobacillus brevis,bacteria,0.0,,general_fitness,Drink adequate water
+Once Daily Ultra,Lactobacillus casei,bacteria,0.0,,general_fitness,Drink adequate water
+Once Daily Ultra,Lactobacillus delbrueckii bulgaricus,bacteria,0.0,,general_fitness,Drink adequate water
+Once Daily Ultra,Lactobacillus gasseri,bacteria,0.0,,general_fitness,Drink adequate water
+Once Daily Ultra,Lactobacillus paracasei,bacteria,0.0,,general_fitness,Drink adequate water
+Once Daily Ultra,Lactobacillus plantarum,bacteria,0.0,,general_fitness,Drink adequate water
+Once Daily Ultra,Lactobacillus rhamnosus,bacteria,0.0,,general_fitness,Drink adequate water
+Once Daily Ultra,Lactobacillus salivarius,bacteria,0.0,,general_fitness,Drink adequate water
+Once Daily Ultra,Potato,botanical,0.0,,general_fitness,Drink adequate water
+Baby & Me 2 Prenatal Multi,Choline,vitamin,300.0,3500.0,general_fitness,Drink adequate water
+Baby & Me 2 Prenatal Multi,Iron,mineral,18.0,45.0,general_fitness,Drink adequate water
+Baby & Me 2 Prenatal Multi,Vitamin B1 (thiamine HCl),vitamin,1.5,,general_fitness,Drink adequate water
+Baby & Me 2 Prenatal Multi,Vitamin B2 (mixed),vitamin,1.7,,general_fitness,Drink adequate water
+Baby & Me 2 Prenatal Multi,Vitamin B3 (mixed),vitamin,20.0,,general_fitness,Drink adequate water
+Baby & Me 2 Prenatal Multi,Vitamin B5 (mixed),vitamin,10.0,,general_fitness,Drink adequate water
+Baby & Me 2 Prenatal Multi,Vitamin B6 (pyridoxal 5-phosphate),vitamin,8.0,,general_fitness,Drink adequate water
+Baby & Me 2 Prenatal Multi,Vitamin B7 (biotin),vitamin,0.3,,general_fitness,Drink adequate water
+Baby & Me 2 Prenatal Multi,Vitamin C (ascorbic acid),vitamin,100.0,,general_fitness,Drink adequate water
+Baby & Me 2 Prenatal Multi,Vitamin D (cholecalciferol),vitamin,0.0,,general_fitness,Drink adequate water
+Baby & Me 2 Prenatal Multi,Vitamin E (alpha tocopherol),vitamin,20.0,,general_fitness,Drink adequate water
+Baby & Me 2 Prenatal Multi,Vitamin K (Phylloquinone),vitamin,0.1,,general_fitness,Drink adequate water
+Baby & Me 2 Prenatal Multi,Vitamin K (menaquinone),vitamin,0.0,,general_fitness,Drink adequate water
+Echinacea Supreme,Echinacea angustifolia,botanical,0.0,,general_fitness,Drink adequate water
+Echinacea Supreme,Echinacea purpurea,botanical,0.0,,general_fitness,Drink adequate water
+Nanogreens10 Natural Green Apple,Acerola,botanical,175.0,,general_fitness,Drink adequate water
+Nanogreens10 Natural Green Apple,Aloe,botanical,30.0,,general_fitness,Drink adequate water
+Nanogreens10 Natural Green Apple,Amylase,enzyme,0.0,,general_fitness,Drink adequate water
+Nanogreens10 Natural Green Apple,Apple,botanical,0.0,,general_fitness,Drink adequate water
+Nanogreens10 Natural Green Apple,Artichoke,botanical,20.0,,general_fitness,Drink adequate water
+Nanogreens10 Natural Green Apple,Barley,botanical,0.0,,general_fitness,Drink adequate water
+Nanogreens10 Natural Green Apple,Beet,botanical,0.0,,general_fitness,Drink adequate water
+Nanogreens10 Natural Green Apple,Beta-Glucans,fiber,2500.0,,general_fitness,Drink adequate water
+Nanogreens10 Natural Green Apple,Blackberry,botanical,0.0,,general_fitness,Drink adequate water
+Nanogreens10 Natural Green Apple,Blue Green Algae,botanical,0.0,,general_fitness,Drink adequate water
+Nanogreens10 Natural Green Apple,Blueberry,botanical,0.0,,general_fitness,Drink adequate water
+Nanogreens10 Natural Green Apple,Broccoli,botanical,0.0,,general_fitness,Drink adequate water
+Nanogreens10 Natural Green Apple,Bromelain,enzyme,0.0,,general_fitness,Drink adequate water
+Nanogreens10 Natural Green Apple,Cabbage,botanical,0.0,,general_fitness,Drink adequate water
+Nanogreens10 Natural Green Apple,Carrot,botanical,0.0,,general_fitness,Drink adequate water
+Nanogreens10 Natural Green Apple,Cellulase,enzyme,0.0,,general_fitness,Drink adequate water
+Nanogreens10 Natural Green Apple,Chlorella,other,0.0,,general_fitness,Drink adequate water
+Nanogreens10 Natural Green Apple,Cinnamon,botanical,0.0,,general_fitness,Drink adequate water
+Nanogreens10 Natural Green Apple,Dunaliella salina,other,100.0,,general_fitness,Drink adequate water
+Nanogreens10 Natural Green Apple,European Elder,botanical,0.0,,general_fitness,Drink adequate water
+Nanogreens10 Natural Green Apple,Galactosidase,enzyme,0.0,,general_fitness,Drink adequate water
+Nanogreens10 Natural Green Apple,Glucoamylase,enzyme,0.0,,general_fitness,Drink adequate water
+Nanogreens10 Natural Green Apple,Grape,botanical,0.0,,general_fitness,Drink adequate water
+Nanogreens10 Natural Green Apple,Green Tea,botanical,0.0,,general_fitness,Drink adequate water
+Nanogreens10 Natural Green Apple,Hemicellulase,enzyme,0.0,,general_fitness,Drink adequate water
+Nanogreens10 Natural Green Apple,Hu Zhang,botanical,70.0,,general_fitness,Drink adequate water
+Nanogreens10 Natural Green Apple,Kale,botanical,0.0,,general_fitness,Drink adequate water
+Nanogreens10 Natural Green Apple,Leek,botanical,0.0,,general_fitness,Drink adequate water
+Nanogreens10 Natural Green Apple,Lemon,botanical,0.0,,general_fitness,Drink adequate water
+Nanogreens10 Natural Green Apple,Lipase,enzyme,0.0,,general_fitness,Drink adequate water
+Nanogreens10 Natural Green Apple,Milk Thistle,botanical,50.0,,general_fitness,Drink adequate water
+Nanogreens10 Natural Green Apple,Papain,enzyme,0.0,,general_fitness,Drink adequate water
+Nanogreens10 Natural Green Apple,Parsley,botanical,0.0,,general_fitness,Drink adequate water
+Nanogreens10 Natural Green Apple,Peach,botanical,0.0,,general_fitness,Drink adequate water
+Nanogreens10 Natural Green Apple,Pine (unspecified),botanical,0.0,,general_fitness,Drink adequate water
+Nanogreens10 Natural Green Apple,Pomegranate,botanical,0.0,,general_fitness,Drink adequate water
+Nanogreens10 Natural Green Apple,Potassium,mineral,152.0,,general_fitness,Drink adequate water
+Nanogreens10 Natural Green Apple,Proteolytic Enzymes (Proteases),enzyme,0.0,,general_fitness,Drink adequate water
+Nanogreens10 Natural Green Apple,Quinoa,botanical,90.0,,general_fitness,Drink adequate water
+Nanogreens10 Natural Green Apple,Raspberry (unspecified),botanical,0.0,,general_fitness,Drink adequate water
+Nanogreens10 Natural Green Apple,Rice Bran,fiber,2715.0,,general_fitness,Drink adequate water
+Nanogreens10 Natural Green Apple,Rutin,non-nutrient/non-botanical,0.0,,general_fitness,Drink adequate water
+Nanogreens10 Natural Green Apple,Silybin,non-nutrient/non-botanical,0.0,,general_fitness,Drink adequate water
+Nanogreens10 Natural Green Apple,Sodium,mineral,24.0,,general_fitness,Drink adequate water
+Nanogreens10 Natural Green Apple,Sour Cherry,botanical,0.0,,general_fitness,Drink adequate water
+Nanogreens10 Natural Green Apple,Spinach,botanical,0.0,,general_fitness,Drink adequate water
+Nanogreens10 Natural Green Apple,Stevia,botanical,200.0,,general_fitness,Drink adequate water
+Nanogreens10 Natural Green Apple,Sweet Potato,botanical,0.0,,general_fitness,Drink adequate water
+Nanogreens10 Natural Green Apple,Tea (mixed),botanical,100.0,,general_fitness,Drink adequate water
+Nanogreens10 Natural Green Apple,Tomato,botanical,0.0,,general_fitness,Drink adequate water
+Nanogreens10 Natural Green Apple,Vitamin A,vitamin,0.8,3.0,general_fitness,Drink adequate water
+Nanogreens10 Natural Green Apple,bilberry,botanical,0.0,,general_fitness,Drink adequate water
+Nanogreens10 Natural Green Apple,cranberry,botanical,0.0,,general_fitness,Drink adequate water
+Nanogreens10 Natural Green Apple,lecithin,fat,1250.0,,general_fitness,Drink adequate water
+Nanogreens10 Natural Green Apple,mango,botanical,0.0,,general_fitness,Drink adequate water
+Prostate Health,Copper,mineral,0.5,10.0,general_fitness,Drink adequate water
+Prostate Health,Pygeum,botanical,50.0,,general_fitness,Drink adequate water
+Prostate Health,Saw Palmetto,botanical,800.0,,general_fitness,Drink adequate water
+Prenatal DHA Smart Essentials,Fish Oil,fat,416.0,,general_fitness,Drink adequate water
+Prenatal DHA Smart Essentials,Omega-3,fatty acid,308.0,,general_fitness,Drink adequate water
+Prenatal DHA Smart Essentials,Orange (unspecified),botanical,15.0,,general_fitness,Drink adequate water
+Prenatal DHA Smart Essentials,Vitamin E (mixed tocopherols),vitamin,20.0,,general_fitness,Drink adequate water
+Mega-Polyzyme,TBD,tbd,0.0,,general_fitness,Drink adequate water
+Children's Sleep with Melatonin Natural Berry Flavor,Melatonin,hormone,1.0,,general_fitness,Drink adequate water
+BioSteel Sports Hydration Mix Blue Raspberry,Calcium,mineral,12.5,2500.0,general_fitness,Drink adequate water
+BioSteel Sports Hydration Mix Blue Raspberry,Glutamine,amino acid,970.0,,general_fitness,Drink adequate water
+BioSteel Sports Hydration Mix Blue Raspberry,Glycine,amino acid,458.0,,general_fitness,Drink adequate water
+BioSteel Sports Hydration Mix Blue Raspberry,Isoleucine,amino acid,536.0,,general_fitness,Drink adequate water
+BioSteel Sports Hydration Mix Blue Raspberry,Leucine,amino acid,1184.0,,general_fitness,Drink adequate water
+BioSteel Sports Hydration Mix Blue Raspberry,Niacin,vitamin,0.3,35.0,general_fitness,Drink adequate water
+BioSteel Sports Hydration Mix Blue Raspberry,Pantothenic Acid (Vitamin B5),vitamin,0.2,,general_fitness,Drink adequate water
+BioSteel Sports Hydration Mix Blue Raspberry,Taurine,non-nutrient/non-botanical,135.0,,general_fitness,Drink adequate water
+BioSteel Sports Hydration Mix Blue Raspberry,Valine,amino acid,536.0,,general_fitness,Drink adequate water
+BioSteel Sports Hydration Mix Blue Raspberry,Vitamin B12,vitamin,0.0,,general_fitness,Drink adequate water
+Fungus Fighter,Calendula,botanical,0.0,,general_fitness,Drink adequate water
+Fungus Fighter,Toothache Plant,botanical,0.0,,general_fitness,Drink adequate water
+Fungus Fighter,Usnea,other,0.0,,general_fitness,Drink adequate water
+Fungus Fighter,oregano,botanical,0.0,,general_fitness,Drink adequate water
+Strontium Citrate 680 mg,Strontium,mineral,680.0,,general_fitness,Drink adequate water
+Prosvent,Black Pepper,botanical,1.0,,general_fitness,Drink adequate water
+Prosvent,Pumpkin Seed Oil,fat,0.0,,general_fitness,Drink adequate water
+Prosvent,Sterol (mixed),fat,0.0,,general_fitness,Drink adequate water
+Prosvent,Stinging Nettle,botanical,0.0,,general_fitness,Drink adequate water
+Stamina,Arginine,amino acid,0.0,,general_fitness,Drink adequate water
+Stamina,Cnidium,botanical,0.0,,general_fitness,Drink adequate water
+Stamina,Cowhage,botanical,0.0,,general_fitness,Drink adequate water
+Stamina,Epimedium,botanical,0.0,,general_fitness,Drink adequate water
+Stamina,Eurycoma Longifolia,botanical,0.0,,general_fitness,Drink adequate water
+Stamina,GABA,non-nutrient/non-botanical,0.0,,general_fitness,Drink adequate water
+Stamina,Maca,botanical,0.0,,general_fitness,Drink adequate water
+Stamina,Polypodium vulgare,botanical,0.0,,general_fitness,Drink adequate water
+Stamina,Xanthoparmelia,other,0.0,,general_fitness,Drink adequate water
+Stamina,Yohimbe,botanical,0.0,,general_fitness,Drink adequate water
+Super Cleanse,Barberry,botanical,0.0,,general_fitness,Drink adequate water
+Super Cleanse,Capsicum,botanical,0.0,,general_fitness,Drink adequate water
+Super Cleanse,Cascara Sagrada,botanical,0.0,,general_fitness,Drink adequate water
+Super Cleanse,Fennel,botanical,0.0,,general_fitness,Drink adequate water
+Super Cleanse,Ginger,botanical,0.0,,general_fitness,Drink adequate water
+Super Cleanse,Irish Moss,botanical,0.0,,general_fitness,Drink adequate water
+Super Cleanse,Licorice,botanical,0.0,,general_fitness,Drink adequate water
+Super Cleanse,Marshmallow,botanical,0.0,,general_fitness,Drink adequate water
+Super Cleanse,Red Raspberry,botanical,0.0,,general_fitness,Drink adequate water
+Super Cleanse,Slippery Elm,botanical,0.0,,general_fitness,Drink adequate water
+Black Cohosh Root 540 mg,Black Cohosh,botanical,540.0,,general_fitness,Drink adequate water
+Bone Calcium,Phosphorus,mineral,120.0,,general_fitness,Drink adequate water
+Diuretic Formula Chocolate Flavor,Horsetail,botanical,0.0,,general_fitness,Drink adequate water
+Diuretic Formula Chocolate Flavor,Java Tea,botanical,0.0,,general_fitness,Drink adequate water
+Red Clover Combination Strawberry Flavor,Bladderwrack,botanical,0.0,,general_fitness,Drink adequate water
+Red Clover Combination Strawberry Flavor,Buckthorn,botanical,0.0,,general_fitness,Drink adequate water
+Red Clover Combination Strawberry Flavor,Prickly Ash (Unspecified),botanical,0.0,,general_fitness,Drink adequate water
+Red Clover Combination Strawberry Flavor,Red Clover,botanical,0.0,,general_fitness,Drink adequate water
+Red Clover Combination Strawberry Flavor,Sarsaparilla,botanical,0.0,,general_fitness,Drink adequate water
+Red Clover Combination Strawberry Flavor,Yellow Dock,botanical,0.0,,general_fitness,Drink adequate water
+Kidney Complex Chocolate Flavor,Bean,botanical,0.0,,general_fitness,Drink adequate water
+Kidney Complex Chocolate Flavor,Corn,botanical,0.0,,general_fitness,Drink adequate water
+100% Ultramyosyn Whey Cookies N' Cream,Whey Protein,protein,0.0,,muscle_building,Contains dairy. Avoid if lactose intolerant or milk allergic.
+Red Yeast Rice Extract (0.4% Monacolins) Powder,Red Yeast Rice,botanical,1000.0,,general_fitness,Drink adequate water
+Mexican Chamomile 4:1 Extract Powder,Chamomile,botanical,1000.0,,general_fitness,Drink adequate water
+CBD Oil Platinum Plus,Hemp oil,fat,32.0,,general_fitness,Drink adequate water
+Phosphatidyl-Serine Capsules,Phosphataidyl ethanolamine,fat,20.0,,general_fitness,Drink adequate water
+Phosphatidyl-Serine Capsules,Phosphatidylserine,fat,100.0,,general_fitness,Drink adequate water
+Phosphatidyl-Serine Capsules,phosphatidyl inositol,fat,10.0,,general_fitness,Drink adequate water
+Phosphatidyl-Serine Capsules,phosphatidylcholine,fat,20.0,,general_fitness,Drink adequate water
+Estrofem,Folate,vitamin,0.4,1.0,general_fitness,Drink adequate water
+Ultra Mega,Alpha-Lipoic Acid,non-nutrient/non-botanical,15.0,,general_fitness,Drink adequate water
+Ultra Mega,Flavonoid (mixture),non-nutrient/non-botanical,10.0,,general_fitness,Drink adequate water
+Ultra Mega,Lutein,non-nutrient/non-botanical,0.3,,general_fitness,Drink adequate water
+Ultra Mega,N-Acetyl Cysteine,non-nutrient/non-botanical,0.5,,general_fitness,Drink adequate water
+Ultra Mega,Vitamin A (unspecified),vitamin,1.5,,general_fitness,Drink adequate water
+Ultra Vita-Min,Betaine Hydrochloride,non-nutrient/non-botanical,25.0,,general_fitness,Drink adequate water
+Ultra Vita-Min,Coenzyme Q-10,non-nutrient/non-botanical,0.0,,general_fitness,Drink adequate water
+Ultra Vita-Min,DNA,non-nutrient/non-botanical,2.0,,general_fitness,Drink adequate water
+Ultra Vita-Min,Dog Rose,botanical,10.0,,general_fitness,Drink adequate water
+Ultra Vita-Min,Garlic,botanical,10.0,,general_fitness,Drink adequate water
+Ultra Vita-Min,Octacosanol,non-nutrient/non-botanical,0.1,,general_fitness,Drink adequate water
+Ultra Vita-Min,Oriental Ginseng,botanical,15.0,,general_fitness,Drink adequate water
+Ultra Vita-Min,PABA,non-nutrient/non-botanical,15.0,,general_fitness,Drink adequate water
+Ultra Vita-Min,Propolis,botanical,5.0,,general_fitness,Drink adequate water
+Ultra Vita-Min,RNA,non-nutrient/non-botanical,2.0,,general_fitness,Drink adequate water
+Ultra Vita-Min,Royal Jelly,animal part or source,5.0,,general_fitness,Drink adequate water
+Ultra Glucosamine + MSM,Glucosamine Sulfate,non-nutrient/non-botanical,500.0,,joint_health,Supports cartilage and joints.
+Ultra Glucosamine + MSM,Methylsulfonylmethane,non-nutrient/non-botanical,250.0,,general_fitness,Drink adequate water
+Ultra Glucosamine + MSM,Proanthocyanidins (unspecified),non-nutrient/non-botanical,10.0,,general_fitness,Drink adequate water
+OsteoDenx,Chondroitin Sulfate,non-nutrient/non-botanical,100.0,,general_fitness,Drink adequate water
+OsteoDenx,Glucosamine Hydrochloride,non-nutrient/non-botanical,100.0,,joint_health,Supports cartilage and joints.
+OsteoDenx,Turmeric,botanical,25.0,,general_fitness,Drink adequate water
+Triple Strength Osteo-Care Bone Density Complex,Coral,animal part or source,1500.0,,general_fitness,Drink adequate water
+Acetyl L-Carnitine 250 mg,Acetyl L-Carnitine,non-nutrient/non-botanical,500.0,,weight_loss,Avoid if suffering from hypertension or heart palpitations.
+"A & D 10,000/400 IU From Fish Liver Oil",Fish Liver oil,fat,20.0,,general_fitness,Drink adequate water
+Sunshine Mist Vitamin D Spearmint Flavor,Rosemary,botanical,1.5,,general_fitness,Drink adequate water
+Flex 19,Cetyl Myristoleate,fatty acid,25.0,,general_fitness,Drink adequate water
+Free & Easy Wanderer Plus Teapills Jia Wei Xiao Yao Wan,Atractylodes,botanical,0.0,,general_fitness,Drink adequate water
+Free & Easy Wanderer Plus Teapills Jia Wei Xiao Yao Wan,Chinese Licorice,botanical,0.0,,general_fitness,Drink adequate water
+Free & Easy Wanderer Plus Teapills Jia Wei Xiao Yao Wan,Chinese Thoroughwax,botanical,0.0,,general_fitness,Drink adequate water
+Free & Easy Wanderer Plus Teapills Jia Wei Xiao Yao Wan,Dong Quai,botanical,0.0,,general_fitness,Drink adequate water
+Free & Easy Wanderer Plus Teapills Jia Wei Xiao Yao Wan,Gardenia,botanical,0.0,,general_fitness,Drink adequate water
+Free & Easy Wanderer Plus Teapills Jia Wei Xiao Yao Wan,Japanese Mint,botanical,0.0,,general_fitness,Drink adequate water
+Free & Easy Wanderer Plus Teapills Jia Wei Xiao Yao Wan,Poria mushroom,other,0.0,,general_fitness,Drink adequate water
+Free & Easy Wanderer Plus Teapills Jia Wei Xiao Yao Wan,Tree Peony,botanical,0.0,,general_fitness,Drink adequate water
+Free & Easy Wanderer Plus Teapills Jia Wei Xiao Yao Wan,White Peony,botanical,0.0,,general_fitness,Drink adequate water
+Liquid Vitamin B-Complex Natural Tangerine Flavor,Soy Protein,protein,50.0,,muscle_building,Contains dairy. Avoid if lactose intolerant or milk allergic.
+Pau D'Arco Inner Bark,Pau d'Arco,botanical,2000.0,,general_fitness,Drink adequate water
+Daily Power Packs For Men,Black Currant,botanical,0.0,,general_fitness,Drink adequate water
+Daily Power Packs For Men,Inulin,fiber,150.0,,general_fitness,Drink adequate water
+S2 To S4 Para,Alpha Galactosidase,enzyme,0.0,,general_fitness,Drink adequate water
+S2 To S4 Para,Fenugreek,botanical,200.0,,general_fitness,Drink adequate water
+S2 To S4 Para,Shiitake Mushroom,botanical,70.0,,general_fitness,Drink adequate water
+Zinc,Rice,botanical,0.0,,general_fitness,Drink adequate water
+Zinc,Saccharomyces cerevisiae,other,0.0,,general_fitness,Drink adequate water
+Horny Goat Weed Extract,Horny Goat Weed,botanical,1000.0,,general_fitness,Drink adequate water
+The Original Lemon-Lime Squeeze,Citrulline malate,non-nutrient/non-botanical,1000.0,,general_fitness,Drink adequate water
+The Original Lemon-Lime Squeeze,Potassium Chloride,non-nutrient/non-botanical,0.0,,general_fitness,Drink adequate water
+The Original Lemon-Lime Squeeze,Sodium Citrate,other,0.0,,general_fitness,Drink adequate water
+The Original Lemon-Lime Squeeze,Sodium chloride,non-nutrient/non-botanical,0.0,,general_fitness,Drink adequate water
+Nitric Oxide Organic Beets,Amaranth,botanical,0.0,,general_fitness,Drink adequate water
+Advanced Adult Multivitamin & Mineral with 5-MTHF,Resveratrol,non-nutrient/non-botanical,0.0,,general_fitness,Drink adequate water
+Advanced Adult Multivitamin & Mineral with 5-MTHF,Vitamin B5,vitamin,10.0,,general_fitness,Drink adequate water
+Glutathione Assist,Betaine,non-nutrient/non-botanical,1000.0,,general_fitness,Drink adequate water
+C-Free Flow,Eleuthero,botanical,0.0,,general_fitness,Drink adequate water
+C-Free Flow,Hawthorn,botanical,0.0,,general_fitness,Drink adequate water
+C-Free Flow,Juniper,botanical,0.0,,general_fitness,Drink adequate water
+C-Free Flow,Lavender,botanical,0.0,,general_fitness,Drink adequate water
+C-Free Flow,St. John's Wort,botanical,0.0,,general_fitness,Drink adequate water
+Amber Alcohol Free,Amber,botanical,1156.0,,general_fitness,Drink adequate water
+GluCoach,Bitter Melon,botanical,0.0,,general_fitness,Drink adequate water
+GluCoach,Gymnema,botanical,0.0,,general_fitness,Drink adequate water
+GluCoach,Indian Kinotree,botanical,0.0,,general_fitness,Drink adequate water
+GluCoach,Panax Ginseng,botanical,0.0,,general_fitness,Drink adequate water
+GluCoach,Vanadium,mineral,0.0,,general_fitness,Drink adequate water
+Dynamic Biotics,Fructooligosaccharides (FOS),fiber,0.0,,general_fitness,Drink adequate water
+Dynamic Biotics,Lactobacillus fermentum,bacteria,0.0,,general_fitness,Drink adequate water
+Dynamic Biotics,Lactobacillus reuteri,bacteria,0.0,,general_fitness,Drink adequate water
+Dynamic Biotics,Streptococcus Thermophilus,bacteria,0.0,,general_fitness,Drink adequate water
+Long Dan Cao,Gentiana manshurica,botanical,983.0,,general_fitness,Drink adequate water
+Wax Gourd,Wax Gourd,botanical,983.0,,general_fitness,Drink adequate water
+L-Citrulline2000,Citrulline,amino acid,2000.0,,general_fitness,Drink adequate water
+Quantum Detox,Bentonite,other,450.0,,general_fitness,Drink adequate water
+Hyaluronic Acid + Chondroitin Sufate,Collagen,protein,1000.0,,joint_health,Supports cartilage and joints.
+Resveratrol Synergy,Pterolstilbene,non-nutrient/non-botanical,10.0,,general_fitness,Drink adequate water
+Morning Liquid MultiVitamin,Acai,botanical,0.0,,general_fitness,Drink adequate water
+Morning Liquid MultiVitamin,Brussel Sprout,botanical,0.0,,general_fitness,Drink adequate water
+Morning Liquid MultiVitamin,Cantaloupe,botanical,0.0,,general_fitness,Drink adequate water
+Morning Liquid MultiVitamin,Cauliflower,botanical,0.0,,general_fitness,Drink adequate water
+Morning Liquid MultiVitamin,Goji,botanical,0.0,,general_fitness,Drink adequate water
+Morning Liquid MultiVitamin,Grapefruit,botanical,0.0,,general_fitness,Drink adequate water
+Morning Liquid MultiVitamin,Indian Gooseberry,botanical,0.0,,general_fitness,Drink adequate water
+Morning Liquid MultiVitamin,Lime,botanical,0.0,,general_fitness,Drink adequate water
+Morning Liquid MultiVitamin,Noni,botanical,0.0,,general_fitness,Drink adequate water
+Morning Liquid MultiVitamin,Papaya,botanical,0.0,,general_fitness,Drink adequate water
+Morning Liquid MultiVitamin,Pear,botanical,0.0,,general_fitness,Drink adequate water
+Morning Liquid MultiVitamin,Pepper (unspecified),botanical,0.0,,general_fitness,Drink adequate water
+Morning Liquid MultiVitamin,Pineapple,botanical,0.0,,general_fitness,Drink adequate water
+Morning Liquid MultiVitamin,Plum,botanical,0.0,,general_fitness,Drink adequate water
+Morning Liquid MultiVitamin,Radish,botanical,0.0,,general_fitness,Drink adequate water
+Morning Liquid MultiVitamin,Raspberry,botanical,0.0,,general_fitness,Drink adequate water
+Morning Liquid MultiVitamin,Strawberry,botanical,0.0,,general_fitness,Drink adequate water
+Morning Liquid MultiVitamin,Vitamin B12 (unspecified),vitamin,0.1,,general_fitness,Drink adequate water
+Morning Liquid MultiVitamin,Watermelon,botanical,0.0,,general_fitness,Drink adequate water
+Morning Liquid MultiVitamin,celery,botanical,0.0,,general_fitness,Drink adequate water
+Morning Liquid MultiVitamin,cherry (unspecified),botanical,0.0,,general_fitness,Drink adequate water
+Morning Liquid MultiVitamin,onion,botanical,0.0,,general_fitness,Drink adequate water
+Morning Liquid MultiVitamin,seaweed,botanical,0.0,,general_fitness,Drink adequate water
+Full Spectrum Feverfew 380 mg,Feverfew,botanical,380.0,,general_fitness,Drink adequate water
+Full Spectrum Kudzu Root 500 mg,Kudzu,botanical,500.0,,general_fitness,Drink adequate water
+Methyl B12 Plus,Vitamin B9 (Folate),vitamin,0.4,,general_fitness,Drink adequate water
+PCT,Cistanche deserticola,botanical,0.0,,general_fitness,Drink adequate water
+PCT,D-Aspartic Acid,amino acid,0.0,,general_fitness,Drink adequate water
+PCT,Diindolylmethane,non-nutrient/non-botanical,0.0,,general_fitness,Drink adequate water
+PCT,Fadogia agrestis,botanical,0.0,,general_fitness,Drink adequate water
+PCT,Shilajit,other,0.0,,general_fitness,Drink adequate water
+PCT,Tribulus,botanical,0.0,,general_fitness,Drink adequate water
+AminoLean Vegan Mango,Beta-Alanine,amino acid,0.0,,general_fitness,Drink adequate water
+AminoLean Vegan Mango,Chloride,mineral,120.0,,general_fitness,Drink adequate water
+AminoLean Vegan Mango,Conjugated Linoleic Acid,fatty acid,0.0,,general_fitness,Drink adequate water
+AminoLean Vegan Mango,Green Coffee,botanical,0.0,,general_fitness,Drink adequate water
+AminoLean Vegan Mango,Guarana,botanical,0.0,,general_fitness,Drink adequate water
+AminoLean Vegan Mango,L-Carnitine,non-nutrient/non-botanical,0.0,,weight_loss,Avoid if suffering from hypertension or heart palpitations.
+AminoLean Vegan Mango,METHIONINE,amino acid,0.0,,general_fitness,Drink adequate water
+AminoLean Vegan Mango,Phenylalanine,amino acid,0.0,,general_fitness,Drink adequate water
+AminoLean Vegan Mango,THREONINE,amino acid,0.0,,general_fitness,Drink adequate water
+AminoLean Vegan Mango,Tea (unspecified),botanical,0.0,,general_fitness,Drink adequate water
+Vitamin C 1000 mg,Rose Hip,botanical,2.0,,general_fitness,Drink adequate water
+Healthy Gut Peach Banana,L-Alanyl-Glutamine,non-nutrient/non-botanical,500.0,,general_fitness,Drink adequate water
+Healthy Gut Peach Banana,N-Acetyl Glucosamine,non-nutrient/non-botanical,500.0,,joint_health,Supports cartilage and joints.
+Advanced Natural Raspberry Ketones,Raspberry ketone,non-nutrient/non-botanical,250.0,,general_fitness,Drink adequate water
+Wrecked Pre-Workout Bomb Popsicle,Agmatine,non-nutrient/non-botanical,750.0,,general_fitness,Drink adequate water
+Wrecked Pre-Workout Bomb Popsicle,Alpha-GPC,non-nutrient/non-botanical,300.0,,general_fitness,Drink adequate water
+Wrecked Pre-Workout Bomb Popsicle,Betaine Anhydrous,non-nutrient/non-botanical,1500.0,,general_fitness,Drink adequate water
+Wrecked Pre-Workout Bomb Popsicle,Caffeine,non-nutrient/non-botanical,125.0,,weight_loss,Avoid if suffering from hypertension or heart palpitations.
+Wrecked Pre-Workout Bomb Popsicle,Hericium mushroom,botanical,300.0,,general_fitness,Drink adequate water
+Wrecked Pre-Workout Bomb Popsicle,Malic Acid,non-nutrient/non-botanical,1500.0,,general_fitness,Drink adequate water
+Wrecked Pre-Workout Bomb Popsicle,Rauwolscine,non-nutrient/non-botanical,0.5,,general_fitness,Drink adequate water
+Wrecked Pre-Workout Bomb Popsicle,Theobromine,non-nutrient/non-botanical,75.0,,general_fitness,Drink adequate water
+GREENS Chocolate Decadence,Basil,botanical,0.0,,general_fitness,Drink adequate water
+GREENS Chocolate Decadence,Blue-Green Algae,bacteria,1000.0,,general_fitness,Drink adequate water
+GREENS Chocolate Decadence,Camu Camu,botanical,0.0,,general_fitness,Drink adequate water
+GREENS Chocolate Decadence,Chokeberry,botanical,0.0,,general_fitness,Drink adequate water
+GREENS Chocolate Decadence,Couch Grass,botanical,1000.0,,general_fitness,Drink adequate water
+GREENS Chocolate Decadence,Fructo-Oligosaccharides,fiber,0.0,,general_fitness,Drink adequate water
+GREENS Chocolate Decadence,Lactase,enzyme,0.0,,general_fitness,Drink adequate water
+GREENS Chocolate Decadence,Mangosteen,botanical,0.0,,general_fitness,Drink adequate water
+GREENS Chocolate Decadence,Psyllium (unspecified),botanical,2400.0,,general_fitness,Drink adequate water
+GREENS Chocolate Decadence,Sweet Cherry,botanical,0.0,,general_fitness,Drink adequate water
+KalmAssure Magnesium Powder 420 mg Refreshing Pink Lemonade,Xylitol,non-nutrient/non-botanical,1000.0,,general_fitness,Drink adequate water
+Joint Support Formula,Glucosamine (unspecified),non-nutrient/non-botanical,1000.0,,joint_health,Supports cartilage and joints.
+Joint Support Formula,Hyaluronic acid,non-nutrient/non-botanical,25.0,,general_fitness,Drink adequate water
+Organic Oatmilk Creamer Unflavored,Fiber (unspecified),fiber,0.0,,general_fitness,Drink adequate water
+Immunoforce C-500,Echinacea (unspecified),botanical,100.0,,general_fitness,Drink adequate water
+Magnify,Arginine alpha-ketoglutarate,non-nutrient/non-botanical,0.0,,general_fitness,Drink adequate water
+Magnify,Norvaline,amino acid,300.0,,general_fitness,Drink adequate water
+Multi-Vi-Min without Copper & Iron,Glutamic Acid,amino acid,40.0,,general_fitness,Drink adequate water
+Acnaway Vitamins,Bacillus Subtilis,bacteria,30.0,,general_fitness,Drink adequate water
+Acnaway Vitamins,Chastetree,botanical,100.0,,general_fitness,Drink adequate water
+Acnaway Vitamins,Lysine,amino acid,100.0,,general_fitness,Drink adequate water
+Alive! B-Complex Gummies Delicious Mango Flavored,Asparagus,botanical,0.0,,general_fitness,Drink adequate water
+Alive! B-Complex Gummies Delicious Mango Flavored,Pea,botanical,0.0,,general_fitness,Drink adequate water
+Alive! B-Complex Gummies Delicious Mango Flavored,Pumpkin,botanical,0.0,,general_fitness,Drink adequate water
+Alive! B-Complex Gummies Delicious Mango Flavored,Sugar,sugar,4000.0,,general_fitness,Drink adequate water
+Alive! B-Complex Gummies Delicious Mango Flavored,banana,botanical,0.0,,general_fitness,Drink adequate water
+Alive! B-Complex Gummies Delicious Mango Flavored,cucumber,botanical,0.0,,general_fitness,Drink adequate water
+LiverFlo,SAMe,non-nutrient/non-botanical,250.0,,general_fitness,Drink adequate water
+ExtenZe The Original,Astragalus,botanical,0.0,,general_fitness,Drink adequate water
+ExtenZe The Original,DHEA,hormone,0.0,,general_fitness,Drink adequate water
+ExtenZe The Original,Fo-Ti,botanical,0.0,,general_fitness,Drink adequate water
+ExtenZe The Original,Hops,botanical,0.0,,general_fitness,Drink adequate water
+ExtenZe The Original,Muira Puama,botanical,0.0,,general_fitness,Drink adequate water
+ExtenZe The Original,Pregnenolone,hormone,0.0,,general_fitness,Drink adequate water
+ExtenZe The Original,White Pepper,botanical,0.0,,general_fitness,Drink adequate water
+Healthy Skin,Gotu Kola,botanical,0.0,,general_fitness,Drink adequate water
+Healthy Skin,Hemidesmus,botanical,0.0,,general_fitness,Drink adequate water
+Healthy Skin,Indian Madder,botanical,0.0,,general_fitness,Drink adequate water
+Healthy Skin,Neem,botanical,0.0,,general_fitness,Drink adequate water
+Healthy Skin,Phyllanthus (unspecified),botanical,0.0,,general_fitness,Drink adequate water
+Healthy Skin,Tinospora Cordifolia,botanical,0.0,,general_fitness,Drink adequate water
+Hair Again,Ginkgo,botanical,20.0,,general_fitness,Drink adequate water
+Nite Nite Very Cherry Berry,Magnolia,botanical,200.0,,general_fitness,Drink adequate water
+Nite Nite Very Cherry Berry,Theanine,non-nutrient/non-botanical,200.0,,general_fitness,Drink adequate water
+Nite Nite Very Cherry Berry,Valerian,botanical,450.0,,general_fitness,Drink adequate water
+Nite Nite Very Cherry Berry,Xylaria nigripes,botanical,500.0,,general_fitness,Drink adequate water
+Kidney Health,Berberine,non-nutrient/non-botanical,100.0,,general_fitness,Drink adequate water
+Kidney Health,Chanca Piedra,botanical,225.0,,general_fitness,Drink adequate water
+Kidney Health,Saffron,botanical,100.0,,general_fitness,Drink adequate water
+Black Cumin Seed Oil Softgels 1000 mg,Black Seed Oil,fat,1000.0,,general_fitness,Drink adequate water
+Damiana Extract,Damiana,botanical,400.0,,general_fitness,Drink adequate water
+Advanced Hemp Extract,Hemp,botanical,16.7,,general_fitness,Drink adequate water
+Super Juice,Bitter orange,botanical,0.0,,general_fitness,Drink adequate water
+Super Juice,Elderberry (unspecified),botanical,0.0,,general_fitness,Drink adequate water
+Super Juice,Glucosinolate,non-nutrient/non-botanical,0.0,,general_fitness,Drink adequate water
+Super Juice,Soy,botanical,0.0,,general_fitness,Drink adequate water
+Super Juice,Squash,botanical,0.0,,general_fitness,Drink adequate water
+Super Juice,isoflavone (unspecified),non-nutrient/non-botanical,0.0,,general_fitness,Drink adequate water
+Liver Wellness,Butternut,botanical,0.0,,general_fitness,Drink adequate water
+Liver Wellness,Dandelion,botanical,0.0,,general_fitness,Drink adequate water
+Liver Wellness,Vitamin B1 (Thiamine),vitamin,30.0,,general_fitness,Drink adequate water
+Liver Wellness,Vitamin B3 (Niacin),vitamin,30.0,,general_fitness,Drink adequate water
+Liver Wellness,Vitamin E (unspecified),vitamin,100.0,,general_fitness,Drink adequate water
+Premium CLA Complex,DHA (Docosahexaenoic Acid),fatty acid,58.0,,general_fitness,Drink adequate water
+Premium CLA Complex,EPA (Eicosapentaenoic Acid),fatty acid,92.0,,general_fitness,Drink adequate water
+Premium CLA Complex,Gamma Linolenic Acid,fatty acid,150.0,,general_fitness,Drink adequate water
+Premium CLA Complex,Medium chain triglycerides (MCT),fat,50.0,,general_fitness,Drink adequate water
+Premium CLA Complex,Oleic Acid,fatty acid,100.0,,general_fitness,Drink adequate water
+Mycoferon,Cordyceps,botanical,0.0,,general_fitness,Drink adequate water
+Mycoferon,Coriolus mushroom,botanical,0.0,,general_fitness,Drink adequate water
+Mycoferon,Maitake Mushroom,botanical,0.0,,general_fitness,Drink adequate water
+Mycoferon,Reishi mushroom,botanical,0.0,,general_fitness,Drink adequate water
+Mycoferon,Silver Ear Fungus,other,0.0,,general_fitness,Drink adequate water
+Kids Multi Gummies Organic Fruit Flavor,Vitamin B6 (unspecified),vitamin,2.5,,general_fitness,Drink adequate water
+Mega Quercetin,Gluthathione,non-nutrient/non-botanical,100.0,,general_fitness,Drink adequate water
+HylaVision,Zeaxanthin,non-nutrient/non-botanical,0.0,,general_fitness,Drink adequate water
+Time Release MultiVitamin & Mineral,Alfalfa,botanical,0.0,,general_fitness,Drink adequate water
+Time Release MultiVitamin & Mineral,German Chamomile,botanical,0.0,,general_fitness,Drink adequate water
+Time Release MultiVitamin & Mineral,Goldenseal,botanical,0.0,,general_fitness,Drink adequate water
+Time Release MultiVitamin & Mineral,Hesperidin,non-nutrient/non-botanical,0.0,,general_fitness,Drink adequate water
+Time Release MultiVitamin & Mineral,Vitamin E (alpha tocopheryl acetate),vitamin,22.0,,general_fitness,Drink adequate water
+Time Release MultiVitamin & Mineral,Wheat,botanical,0.0,,general_fitness,Drink adequate water
+P90X Results And Recovery Formula Smooth Orange,Creatine,non-nutrient/non-botanical,500.0,,muscle_building,Contraindicated for kidney/renal conditions. Drink 3-4L water daily.
+CardioPro,Jiaogulan,botanical,0.0,,general_fitness,Drink adequate water
+CardioPro,Reishi,botanical,0.0,,general_fitness,Drink adequate water
+CardioPro,Rhodiola,botanical,0.0,,general_fitness,Drink adequate water
+MediClear-SGS Chocolate Flavored,Curcumin,non-nutrient/non-botanical,400.0,,general_fitness,Drink adequate water
+MediClear-SGS Chocolate Flavored,Glucoraphanin,non-nutrient/non-botanical,30.0,,general_fitness,Drink adequate water
+MediClear-SGS Chocolate Flavored,Glutathione,non-nutrient/non-botanical,25.0,,general_fitness,Drink adequate water
+MediClear-SGS Chocolate Flavored,Pantothenic Acid,vitamin,50.0,,general_fitness,Drink adequate water
+MediClear-SGS Chocolate Flavored,Pea protein,protein,0.0,,muscle_building,Contains dairy. Avoid if lactose intolerant or milk allergic.
+MediClear-SGS Chocolate Flavored,Rice Protein,protein,0.0,,muscle_building,Contains dairy. Avoid if lactose intolerant or milk allergic.
+MediClear-SGS Chocolate Flavored,Sulforaphane,non-nutrient/non-botanical,30.0,,general_fitness,Drink adequate water
+MediClear-SGS Chocolate Flavored,Vitamin B2 (Riboflavin),vitamin,5.0,,general_fitness,Drink adequate water
+5-HTP L-5-Hydroxytryptophan 100 mg,5-HTP,amino acid,100.0,,general_fitness,Drink adequate water
+SimplyOne Men,Deanol,non-nutrient/non-botanical,0.0,,general_fitness,Drink adequate water
+SimplyOne Men,Ginseng (unspecified),botanical,0.0,,general_fitness,Drink adequate water
+SimplyOne Men,Honduran Sarsaparilla,botanical,0.0,,general_fitness,Drink adequate water
+SimplyOne Men,Iceland Moss,botanical,0.0,,general_fitness,Drink adequate water
+SimplyOne Men,Nettle (unspecified),botanical,0.0,,general_fitness,Drink adequate water
+SimplyOne Men,Oats,botanical,0.0,,general_fitness,Drink adequate water
+SimplyOne Men,Sarsaparilla (unspecified),botanical,0.0,,general_fitness,Drink adequate water
+SimplyOne Men,Spirulina,botanical,0.0,,general_fitness,Drink adequate water
+SimplyOne Men,Vitamin A (mixed),vitamin,1.2,,general_fitness,Drink adequate water
+SimplyOne Men,Vitamin C (unspecified),vitamin,150.0,,general_fitness,Drink adequate water
+SimplyOne Men,Vitamin E (alpha-tocopheryl succinate),vitamin,40.0,,general_fitness,Drink adequate water
+SimplyOne Men,Vitamin K (unspecified),vitamin,0.1,,general_fitness,Drink adequate water
+Magnesium Taurate +,Vitamin B6 (pridoxal 5-phosphate),vitamin,25.0,,general_fitness,Drink adequate water
+Women's Multi,Cassia Cinnamon,botanical,100.0,,general_fitness,Drink adequate water
+Women's Multi,English Lavender,botanical,30.0,,general_fitness,Drink adequate water
+Women's Multi,Tagetes,botanical,3.0,,general_fitness,Drink adequate water
+"Raw D3 5,000 IU (125 mcg)",Aspergillopepsin,enzyme,0.0,,general_fitness,Drink adequate water
+"Raw D3 5,000 IU (125 mcg)",Beta-Glucanase,enzyme,0.0,,general_fitness,Drink adequate water
+"Raw D3 5,000 IU (125 mcg)",Lactobacillus (unspecified),bacteria,0.0,,general_fitness,Drink adequate water
+"Raw D3 5,000 IU (125 mcg)",Pectinase,enzyme,0.0,,general_fitness,Drink adequate water
+"Raw D3 5,000 IU (125 mcg)",Peptidase,enzyme,0.0,,general_fitness,Drink adequate water
+"Raw D3 5,000 IU (125 mcg)",Phytase,enzyme,0.0,,general_fitness,Drink adequate water
+"Raw D3 5,000 IU (125 mcg)",Xylanase,enzyme,0.0,,general_fitness,Drink adequate water
+Essential Omega-3 Natural Orange,Alpha-Linolenic Acid,fatty acid,100.0,,general_fitness,Drink adequate water
+Omega 3 & E,Vitamin E (gamma tocopherol),vitamin,1.7,,general_fitness,Drink adequate water
+Omega 3 & E,Vitamin E (mixed tocotrienols),vitamin,12.0,,general_fitness,Drink adequate water
+Omega 3-6-9,Flaxseed Oil,fat,1000.0,,general_fitness,Drink adequate water
+Ester-C Plus 1000 mg Vitamin C,Rose (unspecified),botanical,25.0,,general_fitness,Drink adequate water
+Ester-C Plus 1000 mg Vitamin C,Vitamin C (Calcium Ascorbate),vitamin,1000.0,,general_fitness,Drink adequate water
+Ionic Zinc 50 mg,Sulfur,mineral,85.0,,general_fitness,Drink adequate water
+Stress B-Complex with C & Zinc,Brewer's Yeast,other,0.0,,general_fitness,Drink adequate water
+Stress B-Complex with C & Zinc,Watercress,botanical,0.0,,general_fitness,Drink adequate water
+Elderberry Zinc Lozenges Cherry Flavor,Olive,botanical,25.0,,general_fitness,Drink adequate water
+Prostate Support Softgels,Phytosterol (mixed),fat,100.0,,general_fitness,Drink adequate water
+Black Elderberry plus Probiotics & Zinc,elderberry,botanical,425.0,,general_fitness,Drink adequate water
+Women's Daily Probiotic,Lactococcus rhamnosus,bacteria,0.0,,general_fitness,Drink adequate water
+ProBiotic,Cellulose,other,0.0,,general_fitness,Drink adequate water
+ProBiotic,Fructo-Oligosaccharides (FOS),fiber,0.0,,general_fitness,Drink adequate water
+ProBiotic,Header,other,0.0,,general_fitness,Drink adequate water
+Probiotic,Enterococcus faecium,bacteria,0.0,,general_fitness,Drink adequate water
+Probiotic,Lactobacillus helveticus,bacteria,0.0,,general_fitness,Drink adequate water
+Ultimate Flora Kids Probiotic 1 Billion Sun-Kissed Orange,Bacillus Coagulans,bacteria,0.0,,general_fitness,Drink adequate water
+Probiotic 5,Apple fiber,fiber,50.0,,general_fitness,Drink adequate water
+Adult Prebiotic and Probiotic Immunity Formula Strawberry Creme,Beta Glucans,fiber,200.0,,general_fitness,Drink adequate water
+Mood Balance Spore Probiotic,Holy Basil,botanical,0.0,,general_fitness,Drink adequate water
+Mood Balance Spore Probiotic,Sage,botanical,0.0,,general_fitness,Drink adequate water
+Mood Balance Spore Probiotic,lemon balm,botanical,0.0,,general_fitness,Drink adequate water
+Women's Vitality Spore Probiotic,Bacillus clausii,bacteria,0.0,,general_fitness,Drink adequate water
+Women's Vitality Spore Probiotic,Caprylic Acid,fatty acid,100.0,,general_fitness,Drink adequate water
+GoLive Plus Hers Probiotic + Prebiotic Dragon Fruit,Acacia,botanical,0.0,,general_fitness,Drink adequate water
+GoLive Plus Hers Probiotic + Prebiotic Dragon Fruit,Arabinogalactan,fiber,0.0,,general_fitness,Drink adequate water
+GoLive Plus Hers Probiotic + Prebiotic Dragon Fruit,Galactooligosaccharides,complex carbohydrate,0.0,,general_fitness,Drink adequate water
+Oral Care Probiotic Natural Strawberry Flavor,Streptococcus salivarius,bacteria,10.0,,general_fitness,Drink adequate water
+Probiotic MPF,Gamma oryzanol,non-nutrient/non-botanical,50.0,,general_fitness,Drink adequate water
+Probiotic MPF,Intestine,animal part or source,10.0,,general_fitness,Drink adequate water
+Vital Flora Adult 55+ Daily Probiotic,Agave,botanical,0.0,,general_fitness,Drink adequate water
+Vital Flora Adult 55+ Daily Probiotic,Guar,fiber,0.0,,general_fitness,Drink adequate water
+Vital Flora Adult 55+ Daily Probiotic,Jerusalem Artichoke,botanical,0.0,,general_fitness,Drink adequate water
+Vital Flora Adult 55+ Daily Probiotic,Lactobacillus bulgaricus,bacteria,0.0,,general_fitness,Drink adequate water
+Vital Flora Adult 55+ Daily Probiotic,Lactobacillus delbrueckii (ssp not specified),bacteria,0.0,,general_fitness,Drink adequate water
+Vital Flora Adult 55+ Daily Probiotic,chicory,botanical,0.0,,general_fitness,Drink adequate water
+Morphocalm,Calcium d-Glucarate,non-nutrient/non-botanical,300.0,,general_fitness,Drink adequate water
+Morphocalm,Sceletium,botanical,50.0,,general_fitness,Drink adequate water
+Soothe,Schisandra,botanical,100.0,,general_fitness,Drink adequate water
+Thyrodrenal,Rhodiola (unspecified),botanical,0.0,,general_fitness,Drink adequate water
+Energy Xtra,Ginseng,botanical,200.0,,general_fitness,Drink adequate water
+Protein + Mushrooms Vanilla Birthday Cake Flavor,Apple Cider Vinegar,botanical,0.0,,general_fitness,Drink adequate water
+Protein + Mushrooms Vanilla Birthday Cake Flavor,Ceylon cinnamon,botanical,0.0,,general_fitness,Drink adequate water
+Protein + Mushrooms Vanilla Birthday Cake Flavor,Oyster Mushroom,other,0.0,,general_fitness,Drink adequate water
+Methyl Drive 3.0,Chinese Club Moss,botanical,0.0,,general_fitness,Drink adequate water
+Methyl Drive 3.0,Theacrine,non-nutrient/non-botanical,0.0,,general_fitness,Drink adequate water
+Methyl Drive 3.0,Uva Ursi,botanical,0.0,,general_fitness,Drink adequate water
+Methyl Drive 3.0,Yohimbine,non-nutrient/non-botanical,0.0,,general_fitness,Drink adequate water
+Methyl Drive 3.0,cocoa,botanical,0.0,,general_fitness,Drink adequate water
+Amazing Rainforest Discovery Yerba Mate Power-Burn Diet,Mate,botanical,0.0,,general_fitness,Drink adequate water
+Amazing Rainforest Discovery Yerba Mate Power-Burn Diet,Rooibos,botanical,0.0,,general_fitness,Drink adequate water
+COR-Performance Creatine Granny Smith Apple,Cinnamomum burmanii,botanical,125.0,,general_fitness,Drink adequate water
+Russian Bear,Beta Sitosterol,fat,0.0,,general_fitness,Drink adequate water
+Russian Bear,Campesterol,fat,0.0,,general_fitness,Drink adequate water
+Russian Bear,Carnosine,non-nutrient/non-botanical,0.0,,general_fitness,Drink adequate water
+Russian Bear,Colostrum,animal part or source,0.0,,general_fitness,Drink adequate water
+Russian Bear,Ferulic Acid,non-nutrient/non-botanical,0.0,,general_fitness,Drink adequate water
+Russian Bear,Fucosterol,fat,0.0,,general_fitness,Drink adequate water
+Russian Bear,Stigmasterol,fat,0.0,,general_fitness,Drink adequate water
+Russian Bear,Succinic acid,non-nutrient/non-botanical,0.0,,general_fitness,Drink adequate water
+Russian Bear,Vitamin B12 (adenosylcobalamin),vitamin,0.0,,general_fitness,Drink adequate water
+Russian Bear,Wild Yam,botanical,0.0,,general_fitness,Drink adequate water
+Russian Bear,inosine,non-nutrient/non-botanical,0.0,,general_fitness,Drink adequate water
+CELL TECH Icy Rocket Freeze,Alanine,amino acid,0.0,,general_fitness,Drink adequate water
+SuperPump MAX Fruit Punch,Glucuronolactone,non-nutrient/non-botanical,0.0,,general_fitness,Drink adequate water
+SuperPump MAX Fruit Punch,L-Ornithine-L-aspartate,non-nutrient/non-botanical,0.0,,general_fitness,Drink adequate water
+SuperPump MAX Fruit Punch,Magnesium Malate,non-nutrient/non-botanical,0.0,,general_fitness,Drink adequate water
+SuperPump MAX Fruit Punch,Sodium glycerophosphate,other,0.0,,general_fitness,Drink adequate water
+Quick Mass Loaded Vanilla,Batavia cinnamon,botanical,0.0,,general_fitness,Drink adequate water
+Quick Mass Loaded Vanilla,Borage Oil,fat,0.0,,general_fitness,Drink adequate water
+Quick Mass Loaded Vanilla,Casein Protein,protein,0.0,,muscle_building,Contains dairy. Avoid if lactose intolerant or milk allergic.
+Quick Mass Loaded Vanilla,Egg protein,protein,0.0,,muscle_building,Contains dairy. Avoid if lactose intolerant or milk allergic.
+Quick Mass Loaded Vanilla,Flax,botanical,0.0,,general_fitness,Drink adequate water
+Quick Mass Loaded Vanilla,Fructose,sugar,0.0,,general_fitness,Drink adequate water
+Quick Mass Loaded Vanilla,Glucose,sugar,0.0,,general_fitness,Drink adequate water
+Quick Mass Loaded Vanilla,Maltodextrin,complex carbohydrate,0.0,,general_fitness,Drink adequate water
+Quick Mass Loaded Vanilla,Milk Protein,protein,0.0,,muscle_building,Contains dairy. Avoid if lactose intolerant or milk allergic.
+Quick Mass Loaded Vanilla,Starch,complex carbohydrate,0.0,,general_fitness,Drink adequate water
+Quick Mass Loaded Vanilla,Sunflower Oil,fat,0.0,,general_fitness,Drink adequate water
+Quick Mass Loaded Vanilla,coconut oil,fat,0.0,,general_fitness,Drink adequate water
+Creatine Monohydrate,Creatine Monohydrate,Sports Nutrition,5000.0,10000.0,muscle_building,Contraindicated for kidney/renal conditions. Drink 3-4L water daily.
+Whey Protein Isolate,Whey Protein Isolate,Protein,25000.0,50000.0,muscle_building,Contains milk derivatives. Not suitable for severe dairy allergy.
+Omega-3 Fish Oil,EPA / DHA,Essential Fatty Acids,1000.0,3000.0,general_fitness,Contains fish. Supports joint and cardiovascular wellness.
+Multivitamin & Minerals,Micronutrient Complex,Vitamins,500.0,1000.0,general_fitness,Take with breakfast meal for optimal bioavailability.
