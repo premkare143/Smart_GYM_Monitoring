@@ -369,7 +369,10 @@ exports.pendingReassignments = asyncHandler(async (req, res) => {
 // GET /api/owner/health-requests — list pending or all health change requests
 exports.listHealthRequests = asyncHandler(async (req, res) => {
   const filter = { type: "health" };
-  if (req.query.status) filter.status = req.query.status;
+  if (req.query.status && req.query.status !== "all") {
+    const s = req.query.status.toLowerCase();
+    filter.status = { $in: [s, s.charAt(0).toUpperCase() + s.slice(1)] };
+  }
   const requests = await ChangeRequest.find(filter)
     .populate("member", "name surname userId mobile email")
     .sort({ createdAt: -1 });

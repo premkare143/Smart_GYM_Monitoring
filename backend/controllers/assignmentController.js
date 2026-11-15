@@ -12,7 +12,10 @@ const { autoAssignDietitian } = require("./memberController");
 // GET /api/assignments/change-requests — list all (optionally filter by status)
 exports.listChangeRequests = asyncHandler(async (req, res) => {
   const filter = {};
-  if (req.query.status) filter.status = req.query.status;
+  if (req.query.status && req.query.status !== "all") {
+    const s = req.query.status.toLowerCase();
+    filter.status = { $in: [s, s.charAt(0).toUpperCase() + s.slice(1)] };
+  }
   if (req.query.member) filter.member = req.query.member;
   const requests = await ChangeRequest.find(filter)
     .populate("member", "name surname userId")
@@ -26,7 +29,10 @@ exports.listChangeRequests = asyncHandler(async (req, res) => {
 // PUT /api/assignments/change-requests/:id/approve
 // Body: { newAssigneeId } — owner picks the replacement
 exports.approveChangeRequest = asyncHandler(async (req, res) => {
-  const cr = await ChangeRequest.findOne({ _id: req.params.id, status: "pending" });
+  const cr = await ChangeRequest.findOne({
+    _id: req.params.id,
+    status: { $in: ["pending", "Pending"] },
+  });
   if (!cr) throw httpError(404, "Change request not found or already decided");
 
   const { newAssigneeId } = req.body;
@@ -106,7 +112,10 @@ exports.approveChangeRequest = asyncHandler(async (req, res) => {
 // PUT /api/assignments/change-requests/:id/reject
 // Body: { ownerNote } (optional)
 exports.rejectChangeRequest = asyncHandler(async (req, res) => {
-  const cr = await ChangeRequest.findOne({ _id: req.params.id, status: "pending" });
+  const cr = await ChangeRequest.findOne({
+    _id: req.params.id,
+    status: { $in: ["pending", "Pending"] },
+  });
   if (!cr) throw httpError(404, "Change request not found or already decided");
 
   cr.status = "rejected";

@@ -45,7 +45,7 @@ const healthRecordSchema = new mongoose.Schema(
     },
     goalOther: { type: String },
     experienceLevel: { type: String, default: "none" },
-    daysPerWeek: { type: Number, default: 3 },
+    daysPerWeek: { type: Number, default: 6 },
     dietPreference: { type: String, default: "vegetarian" },
     dietaryRestrictions: [{ type: String }],
     allergies: [{ type: String }],

@@ -165,7 +165,7 @@ exports.generatePlan = asyncHandler(async (req, res) => {
     fitnessGoal: currentHealth?.goal ?? member.fitnessGoal ?? "general_fitness",
     fitnessLevel: currentHealth?.fitnessLevel ?? member.fitnessLevel ?? "beginner",
     workoutExperience: currentHealth?.experienceLevel ?? member.workoutExperience ?? "none",
-    daysPerWeek: currentHealth?.daysPerWeek ?? 4,
+    daysPerWeek: currentHealth?.daysPerWeek ?? 6,
     healthRecordVersion: currentHealth?.version ?? 1,
     weightTrendSlope: Number(weightTrendSlope.toFixed(2)),
     healthChangeCount: healthHistory.length,

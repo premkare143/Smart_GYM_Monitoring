@@ -93,15 +93,14 @@ class PlanGenerator:
             
         return valid_candidates, list(set(applied_rules))
 
-    def _predict_split_and_volume(self, member_snapshot: Dict[str, Any]) -> Tuple[str, int, int, int]:
+    def _predict_split_and_volume(self, member_snapshot: Dict[str, Any], temperature: float = 0.8) -> Tuple[str, int, int, int]:
         features = extract_member_features(member_snapshot).reshape(1, -1)
         
         # Predict split
         split_classes = ["Full Body Routine", "Upper / Lower Split", "Push / Pull / Legs"]
         split_probs = self.split_model.predict_proba(features)[0]
-        # Temperature sampling over split probabilities (temperature=0.8)
-        temperature = 0.8
-        scaled_logits = np.log(np.clip(split_probs, 1e-6, 1.0)) / temperature
+        # Temperature sampling over split probabilities
+        scaled_logits = np.log(np.clip(split_probs, 1e-6, 1.0)) / max(temperature, 0.1)
         exp_logits = np.exp(scaled_logits - np.max(scaled_logits))
         sampled_probs = exp_logits / np.sum(exp_logits)
         split_idx = np.random.choice(len(split_classes), p=sampled_probs)
@@ -122,37 +121,53 @@ class PlanGenerator:
         sets: int,
         reps: int,
         rest: int,
-        days_per_week: int,
+        fitness_level: str = "beginner",
         temperature: float = 1.0,
-        seed: int = None
+        seed: int = None,
+        avoid_exercises: Set[str] = None,
+        attempt: int = 1
     ) -> List[Dict[str, Any]]:
         rng = np.random.RandomState(seed if seed is not None else random.randint(1, 1000000))
         
-        days_order = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
-        workout_days = days_order[:min(days_per_week, 6)]
+        # All 6 training days Monday through Saturday
+        workout_days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
         
-        # Muscle groupings based on split
+        # Determine exercise count per day based on fitness level (§4-5 for beginner, 6-8 for advanced)
+        lvl = (fitness_level or "beginner").lower()
+        if "adv" in lvl:
+            day_target_count = 6
+        elif "inter" in lvl:
+            day_target_count = 5
+        else:
+            day_target_count = 4
+        
+        # 6-day training splits ensuring no consecutive day trains the same hard muscle group
         if split_type == "Full Body Routine":
             day_foci = [
-                ("Full Body Focus A", ["Chest", "Back", "Legs", "Shoulders", "Core"]),
-                ("Full Body Focus B", ["Legs", "Back", "Chest", "Arms", "Core"]),
-                ("Full Body Focus C", ["Back", "Shoulders", "Legs", "Chest", "Core"]),
+                ("Chest, Deltoids & Triceps Focus", ["Chest", "Shoulders", "Arms"]),
+                ("Back, Lats & Biceps Focus", ["Back", "Arms"]),
+                ("Lower Body (Quads & Calves) & Core", ["Legs", "Core"]),
+                ("Deltoids, Upper Back & Posture Focus", ["Shoulders", "Back", "Arms"]),
+                ("Lower Body (Hamstrings & Glutes) & Posterior Chain", ["Legs", "Core"]),
+                ("Functional Mobility, Arms & Core Conditioning", ["Arms", "Core", "Cardiovascular"]),
             ]
         elif split_type == "Upper / Lower Split":
             day_foci = [
-                ("Upper Body Hypertrophy", ["Chest", "Back", "Shoulders", "Arms"]),
-                ("Lower Body & Core", ["Legs", "Core"]),
-                ("Upper Body Power", ["Back", "Chest", "Shoulders", "Arms"]),
-                ("Lower Body Stability", ["Legs", "Core"]),
+                ("Upper Body Focus A (Chest & Back Emphasis)", ["Chest", "Back", "Arms"]),
+                ("Lower Body Focus A (Quads & Core Emphasis)", ["Legs", "Core"]),
+                ("Upper Body Focus B (Shoulders & Arms Emphasis)", ["Shoulders", "Back", "Arms"]),
+                ("Lower Body Focus B (Posterior Chain & Calves)", ["Legs", "Core"]),
+                ("Upper Body Focus C (Chest & Upper Back Power)", ["Chest", "Shoulders", "Arms"]),
+                ("Lower Body Focus C (Full Lower & Core Stability)", ["Legs", "Core"]),
             ]
         else:  # Push / Pull / Legs
             day_foci = [
-                ("Push (Chest, Delts, Triceps)", ["Chest", "Shoulders", "Arms"]),
-                ("Pull (Back, Biceps, Lats)", ["Back", "Arms"]),
-                ("Legs & Core Power", ["Legs", "Core"]),
-                ("Push Hypertrophy", ["Chest", "Shoulders", "Arms"]),
-                ("Pull & Posture Focus", ["Back", "Arms"]),
-                ("Legs & Conditioning", ["Legs", "Core"]),
+                ("Push A (Chest, Shoulders & Triceps)", ["Chest", "Shoulders", "Arms"]),
+                ("Pull A (Back, Biceps & Lats)", ["Back", "Arms"]),
+                ("Legs & Core A (Quads & Core)", ["Legs", "Core"]),
+                ("Push B (Shoulders, Chest & Triceps)", ["Shoulders", "Chest", "Arms"]),
+                ("Pull B (Lats, Upper Back & Biceps)", ["Back", "Arms"]),
+                ("Legs & Core B (Posterior Chain & Abs)", ["Legs", "Core"]),
             ]
             
         schedule = []
@@ -163,37 +178,66 @@ class PlanGenerator:
             day_exercises = []
             used_in_day = set()
             
-            for m in target_muscles:
+            # Select target count of exercises across target muscles
+            muscle_idx = 0
+            attempts_count = 0
+            max_attempts = day_target_count * 5
+            
+            while len(day_exercises) < day_target_count and attempts_count < max_attempts:
+                attempts_count += 1
+                m = target_muscles[muscle_idx % len(target_muscles)]
+                muscle_idx += 1
+                
                 # Find matching candidates for this muscle group
-                muscle_cands = [e for e in candidate_exercises if m.lower() in e["primary_muscle"].lower() or m.lower() in str(e.get("secondary_muscles", "")).lower()]
+                muscle_cands = [
+                    e for e in candidate_exercises 
+                    if (m.lower() in e["primary_muscle"].lower() or m.lower() in str(e.get("secondary_muscles", "")).lower())
+                    and e["name"] not in used_in_day
+                ]
+                
+                # If no candidates left for this muscle (e.g. injury contraindication or exhausted), fallback to safe alternatives
                 if not muscle_cands:
-                    muscle_cands = candidate_exercises
+                    alt_cands = [
+                        e for e in candidate_exercises 
+                        if any(safe_m in e["primary_muscle"].lower() for safe_m in ["core", "cardio", "abs", "waist"])
+                        and e["name"] not in used_in_day
+                    ]
+                    if not alt_cands:
+                        alt_cands = [e for e in candidate_exercises if e["name"] not in used_in_day]
+                    muscle_cands = alt_cands
                     
-                # Score candidates with noise scaled by temperature
+                if not muscle_cands:
+                    break
+                    
+                # Score candidates with compound mechanics preference + Gumbel noise - repeat penalty
                 scored = []
                 for ex in muscle_cands:
-                    if ex["name"] in used_in_day:
-                        continue
-                    # Baseline score from compound mechanics preference + random temperature perturbation
+                    ex_id = str(uuid.uuid5(uuid.NAMESPACE_DNS, ex["name"]))[:8]
                     base_score = 1.5 if ex.get("mechanics") == "Compound" else 1.0
                     noise = rng.gumbel(0, temperature)
-                    scored.append((base_score + noise, ex))
+                    penalty = (3.0 + 0.4 * attempt) if (avoid_exercises and (ex_id in avoid_exercises or ex["name"] in avoid_exercises)) else 0.0
+                    scored.append((base_score + noise - penalty, ex))
                     
-                if scored:
-                    scored.sort(key=lambda x: x[0], reverse=True)
-                    chosen_ex = scored[0][1]
-                    used_in_day.add(chosen_ex["name"])
+                scored.sort(key=lambda x: x[0], reverse=True)
+                chosen_ex = scored[0][1]
+                used_in_day.add(chosen_ex["name"])
+                
+                eq_list = chosen_ex.get("equipment_list")
+                if not eq_list or len(eq_list) == 0:
+                    eq_list = ["No equipment"]
                     
-                    day_exercises.append({
-                        "exerciseId": str(uuid.uuid5(uuid.NAMESPACE_DNS, chosen_ex["name"]))[:8],
-                        "name": chosen_ex["name"],
-                        "muscleGroup": chosen_ex["primary_muscle"],
-                        "equipment": chosen_ex["equipment_list"],
-                        "sets": sets,
-                        "reps": reps,
-                        "restSeconds": rest,
-                        "coachingNote": chosen_ex.get("coaching_cue", "Perform with controlled cadence and full range of motion.")
-                    })
+                day_exercises.append({
+                    "exerciseId": str(uuid.uuid5(uuid.NAMESPACE_DNS, chosen_ex["name"]))[:8],
+                    "name": chosen_ex["name"],
+                    "muscleGroup": chosen_ex["primary_muscle"],
+                    "equipment": eq_list,
+                    "sets": sets,
+                    "reps": reps,
+                    "restSeconds": rest,
+                    "restSec": rest,
+                    "coachingNote": chosen_ex.get("coaching_cue", "Perform with controlled cadence and full range of motion."),
+                    "notes": chosen_ex.get("coaching_cue", "")
+                })
                     
             schedule.append({
                 "day": day,
@@ -201,11 +245,12 @@ class PlanGenerator:
                 "exercises": day_exercises
             })
             
-        # Add Sunday rest
+        # Sunday: Dedicated Rest Day
         schedule.append({
             "day": "Sunday",
-            "focus": "Active Recovery / Rest",
-            "exercises": []
+            "focus": "Rest day",
+            "exercises": [],
+            "notes": "Rest and recovery"
         })
         
         return schedule
@@ -263,7 +308,8 @@ class PlanGenerator:
         )
         
         split_type, sets, reps, rest = self._predict_split_and_volume(member_snapshot)
-        days_per_week = int(member_snapshot.get("daysPerWeek", 4))
+        days_per_week = int(member_snapshot.get("daysPerWeek", 6))
+        fitness_level = str(member_snapshot.get("fitnessLevel", "beginner")).lower()
         
         # Collect exerciseId sets of earlier plans for Jaccard similarity comparison
         earlier_exercise_sets = []
@@ -284,12 +330,23 @@ class PlanGenerator:
         current_temp = 1.0
         attempts = 0
         
+        avoid_set = set.union(*earlier_exercise_sets) if earlier_exercise_sets else None
+
         for attempt in range(1, MAX_GENERATION_ATTEMPTS + 1):
             attempts = attempt
             curr_seed = (seed + attempt * 7919) if seed is not None else random.randint(1, 10000000)
+            
+            # Resample split with model probabilities per attempt when searching for variety
+            if attempt > 1:
+                curr_split, curr_sets, curr_reps, curr_rest = self._predict_split_and_volume(
+                    member_snapshot, temperature=0.8 + 0.15 * (attempt - 1)
+                )
+            else:
+                curr_split, curr_sets, curr_reps, curr_rest = split_type, sets, reps, rest
+                
             candidate_schedule = self._generate_candidate_plan(
-                candidates, split_type, sets, reps, rest, days_per_week,
-                temperature=current_temp, seed=curr_seed
+                candidates, curr_split, curr_sets, curr_reps, curr_rest, fitness_level=fitness_level,
+                temperature=current_temp, seed=curr_seed, avoid_exercises=avoid_set, attempt=attempt
             )
             
             fingerprint_pairs, ex_ids = self.compute_fingerprint(candidate_schedule)
@@ -303,16 +360,16 @@ class PlanGenerator:
                     
             if max_sim < min_max_sim:
                 min_max_sim = max_sim
-                best_plan = (candidate_schedule, fingerprint_pairs, max_sim)
+                best_plan = (candidate_schedule, fingerprint_pairs, max_sim, curr_split)
                 
             if max_sim <= MAX_SIMILARITY_THRESHOLD or not earlier_exercise_sets:
-                best_plan = (candidate_schedule, fingerprint_pairs, max_sim)
+                best_plan = (candidate_schedule, fingerprint_pairs, max_sim, curr_split)
                 break
                 
             # Raise temperature for higher variety
             current_temp += 0.35
             
-        final_schedule, final_fp, final_sim = best_plan
+        final_schedule, final_fp, final_sim, final_split = best_plan
         variety_note = None
         if earlier_exercise_sets and final_sim > MAX_SIMILARITY_THRESHOLD:
             variety_note = f"Limited exercise variety for this member's constraints (similarity: {final_sim:.2f})"
@@ -324,7 +381,7 @@ class PlanGenerator:
             "source": "ml",
             "status": "Draft",
             "isActive": False,
-            "splitType": split_type,
+            "splitType": final_split,
             "similarityToPrevious": round(float(final_sim), 4),
             "fingerprint": final_fp,
             "contraindicationsApplied": applied_guards,

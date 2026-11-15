@@ -1066,6 +1066,11 @@ export default function StaffDashboard({ user, onUserChange, onLogout }) {
                       )}
                     </div>
 
+                    {(!day.exercises || day.exercises.length === 0) ? (
+                      <div style={{ padding: "10px 14px", background: "#f8f9fa", borderRadius: 4, color: "#666", fontStyle: "italic", fontSize: 13 }}>
+                        Rest day — Rest and recovery
+                      </div>
+                    ) : (
                     <table style={{ width: "100%", fontSize: 12, borderCollapse: "collapse" }}>
                       <thead>
                         <tr style={{ background: "#f5f5f5", textAlign: "left" }}>
@@ -1221,6 +1226,7 @@ export default function StaffDashboard({ user, onUserChange, onLogout }) {
                         ))}
                       </tbody>
                     </table>
+                    )}
                   </div>
                 ))}
               </div>

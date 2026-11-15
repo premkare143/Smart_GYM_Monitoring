@@ -249,8 +249,21 @@ class ApiService {
   // ── Workout Plans & Daily Progress (B2, B5) ────────────────────────────────
 
   static Future<Map<String, dynamic>> getTodayWorkout() async {
+    const days = [
+      'Monday',
+      'Tuesday',
+      'Wednesday',
+      'Thursday',
+      'Friday',
+      'Saturday',
+      'Sunday'
+    ];
+    final now = DateTime.now();
+    final dayName = days[now.weekday - 1]; // Dart DateTime.weekday: 1 = Monday ... 7 = Sunday
+    final dateStr =
+        '${now.year.toString().padLeft(4, '0')}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';
     final res = await http.get(
-      Uri.parse('$kBaseUrl/member/today'),
+      Uri.parse('$kBaseUrl/member/today?day=$dayName&date=$dateStr'),
       headers: await _authHeaders(),
     );
     return _parse(res);

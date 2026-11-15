@@ -1060,7 +1060,7 @@ export default function OwnerDashboard({ user, onLogout }) {
                     )}
                   </td>
                   <td className="actions">
-                    {cr.status === "pending" ? (
+                    {cr.status?.toLowerCase() === "pending" ? (
                       <>
                         <button
                           onClick={() => approveChangeRequest(cr)}
@@ -1076,7 +1076,7 @@ export default function OwnerDashboard({ user, onLogout }) {
                         </button>
                       </>
                     ) : (
-                      <span style={{ fontSize: 12, color: "#777" }}>Decided</span>
+                      <span style={{ fontSize: 12, color: "#777" }}>Decided ({cr.status})</span>
                     )}
                   </td>
                 </tr>
@@ -1988,12 +1988,18 @@ export default function OwnerDashboard({ user, onLogout }) {
                 <h4>Weekly Schedule</h4>
                 {activeModal.plan.weeklyPlan?.map((w, idx) => (
                   <div key={idx} style={{ background: "#f8f9fa", padding: 10, borderRadius: 4, marginBottom: 8 }}>
-                    <b>Day {w.day}: {w.focus || "General Fitness"}</b>
-                    {w.exercises?.map((ex, exIdx) => (
-                      <div key={exIdx} style={{ fontSize: 13, marginLeft: 10 }}>
-                        • {ex.name}: {ex.sets} sets × {ex.reps} reps {ex.restSeconds ? `(${ex.restSeconds}s rest)` : ""}
+                    <b>{w.day}: {w.focus || "General Fitness"}</b>
+                    {w.exercises?.length > 0 ? (
+                      w.exercises.map((ex, exIdx) => (
+                        <div key={exIdx} style={{ fontSize: 13, marginLeft: 10 }}>
+                          • {ex.name}: {ex.sets} sets × {ex.reps} reps {ex.restSeconds ? `(${ex.restSeconds}s rest)` : ""}
+                        </div>
+                      ))
+                    ) : (
+                      <div style={{ fontSize: 13, marginLeft: 10, fontStyle: "italic", color: "#666" }}>
+                        Rest day (Rest and recovery)
                       </div>
-                    ))}
+                    )}
                   </div>
                 ))}
               </div>

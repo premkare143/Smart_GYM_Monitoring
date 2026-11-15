@@ -72,6 +72,11 @@ Constraints act strictly as **candidate filters** before selection; they do not 
 - **Recently Recovered Injuries:** Caution period of `RECOVERED_INJURY_CAUTION_WEEKS = 12` applies the same exclusion until fully rehabilitated.
 - **Gym Equipment:** Only exercises requiring equipment present in the gym configuration (`config.py`) are candidates.
 
+### 7-Day Weekly Plan Composition:
+- **What is Learned:** Split classification probabilities across routine types (`Push / Pull / Legs`, `Upper / Lower Split`, `Full Body Routine`) and volume targets (sets, reps, rest intervals) are directly inferred from the trained ML models using member biometrics.
+- **What is Composed:** The generation step dynamically maps the predicted split across all 6 training days (Monday to Saturday), strictly alternating muscle groups to prevent adjacent-day muscle fatigue while calibrating session volume to member fitness level (4-5 exercises for beginners, 6-8 for advanced members).
+- **Sunday Recovery:** Sunday is systematically designated as a non-exercise "Rest day", ensuring every generated plan covers all 7 days with injury contraindications and equipment safety filters intact.
+
 ---
 
 ## 4. Training and Evaluation Results (Held-Out Test Set)
