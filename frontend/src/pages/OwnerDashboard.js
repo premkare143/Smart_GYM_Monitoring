@@ -419,15 +419,28 @@ export default function OwnerDashboard({ user, onLogout }) {
     setActiveModal({ type: "approve_cr", data: cr });
   };
 
-  const submitApproveHealthCR = (crId, editedValues, decisionNote) => {
+  const submitApproveHealthCR = (crId, decisionNote) => {
     run(async () => {
       await api(`/owner/health-requests/${crId}`, "PUT", {
-        action: "approve",
-        ownerEditedValues: editedValues,
+        status: "approved",
         decisionNote: decisionNote || "Approved by owner",
       });
       setActiveModal(null);
     }, "Health request approved and new Health Record version created!");
+  };
+
+  const submitRejectHealthCR = (crId, decisionNote) => {
+    if (!decisionNote || !decisionNote.trim()) {
+      alert("A rejection reason is required when rejecting a health request.");
+      return;
+    }
+    run(async () => {
+      await api(`/owner/health-requests/${crId}`, "PUT", {
+        status: "rejected",
+        decisionNote: decisionNote.trim(),
+      });
+      setActiveModal(null);
+    }, "Health request rejected.");
   };
 
   const submitApproveCR = () => {
@@ -1756,142 +1769,111 @@ export default function OwnerDashboard({ user, onLogout }) {
         </div>
       )}
 
-      {/* Approve Health Change Request Modal (B3) */}
+      {/* Approve Health Change Request Modal (E2) */}
       {activeModal?.type === "approve_health_cr" && (
         <div className="modal-overlay">
-          <div className="modal" style={{ maxWidth: 650, maxHeight: "90vh", overflowY: "auto" }}>
+          <div className="modal" style={{ maxWidth: 700, maxHeight: "90vh", overflowY: "auto" }}>
             <div className="modal-header">
-              <h3>Review & Approve Health Update Request</h3>
+              <h3>Review Health Update Request</h3>
               <button onClick={() => setActiveModal(null)}>✕ Close</button>
             </div>
             <p>
               Member: <b>{fullName(activeModal.data.member)}</b> ({activeModal.data.member?.userId})
             </p>
-            <p style={{ background: "#fff3e0", padding: 8, borderRadius: 4, fontSize: 13 }}>
-              <b>Member's Stated Reason:</b> <em>"{activeModal.data.reason}"</em>
+            <p style={{ background: "#fff3e0", padding: 10, borderRadius: 4, fontSize: 13, borderLeft: "4px solid #ff9800" }}>
+              <b>Member's Reason:</b> <em>"{activeModal.data.reason}"</em>
             </p>
 
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                const fd = new FormData(e.target);
-                const edited = {
-                  weightKg: fd.get("weightKg") ? Number(fd.get("weightKg")) : undefined,
-                  heightCm: fd.get("heightCm") ? Number(fd.get("heightCm")) : undefined,
-                  bodyFatPct: fd.get("bodyFatPct") ? Number(fd.get("bodyFatPct")) : undefined,
-                  goal: fd.get("goal") || undefined,
-                  fitnessLevel: fd.get("fitnessLevel") || undefined,
-                  experienceLevel: fd.get("experienceLevel") || undefined,
-                  injuries: fd.get("injuries") ? fd.get("injuries").split(",").map((s) => s.trim()) : [],
-                  conditions: fd.get("conditions") ? fd.get("conditions").split(",").map((s) => s.trim()) : [],
-                };
-                const decisionNote = fd.get("decisionNote") || "Approved by Owner";
-                submitApproveHealthCR(activeModal.data._id, edited, decisionNote);
-              }}
-            >
-              <h4 style={{ margin: "14px 0 8px 0" }}>Review / Adjust Proposed Values</h4>
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 10 }}>
-                <label>
-                  Weight (kg)
-                  <input
-                    type="number"
-                    name="weightKg"
-                    step="0.1"
-                    defaultValue={activeModal.editedValues?.weightKg ?? activeModal.data.member?.weight ?? ""}
-                  />
-                </label>
-                <label>
-                  Height (cm)
-                  <input
-                    type="number"
-                    name="heightCm"
-                    defaultValue={activeModal.editedValues?.heightCm ?? activeModal.data.member?.height ?? ""}
-                  />
-                </label>
-                <label>
-                  Body Fat (%)
-                  <input
-                    type="number"
-                    name="bodyFatPct"
-                    step="0.1"
-                    defaultValue={activeModal.editedValues?.bodyFatPct ?? activeModal.data.member?.bodyFat ?? ""}
-                  />
-                </label>
-                <label>
-                  Fitness Goal
-                  <select
-                    name="goal"
-                    defaultValue={activeModal.editedValues?.goal || activeModal.data.member?.fitnessGoal || "general_fitness"}
-                  >
-                    <option value="general_fitness">General Fitness</option>
-                    <option value="weight_loss">Weight Loss</option>
-                    <option value="muscle_gain">Muscle Gain</option>
-                    <option value="strength">Strength</option>
-                    <option value="endurance">Endurance</option>
-                  </select>
-                </label>
-                <label>
-                  Fitness Level
-                  <select
-                    name="fitnessLevel"
-                    defaultValue={activeModal.editedValues?.fitnessLevel || activeModal.data.member?.fitnessLevel || "beginner"}
-                  >
-                    <option value="beginner">Beginner</option>
-                    <option value="intermediate">Intermediate</option>
-                    <option value="advanced">Advanced</option>
-                  </select>
-                </label>
-                <label style={{ gridColumn: "1 / -1" }}>
-                  Injuries (comma separated)
-                  <input
-                    name="injuries"
-                    defaultValue={
-                      Array.isArray(activeModal.editedValues?.injuries)
-                        ? activeModal.editedValues.injuries.join(", ")
-                        : typeof activeModal.editedValues?.injuries === "string"
-                        ? activeModal.editedValues.injuries
-                        : ""
-                    }
-                    placeholder="e.g. lower back pain"
-                  />
-                </label>
-                <label style={{ gridColumn: "1 / -1" }}>
-                  Medical Conditions (comma separated)
-                  <input
-                    name="conditions"
-                    defaultValue={
-                      Array.isArray(activeModal.editedValues?.conditions)
-                        ? activeModal.editedValues.conditions.join(", ")
-                        : typeof activeModal.editedValues?.conditions === "string"
-                        ? activeModal.editedValues.conditions
-                        : ""
-                    }
-                    placeholder="e.g. asthma"
-                  />
-                </label>
-                <label style={{ gridColumn: "1 / -1" }}>
-                  <b>Decision Note for Member (Mandatory):</b>
-                  <input
-                    name="decisionNote"
-                    defaultValue="Approved after reviewing medical details."
-                    required
-                    style={{ borderColor: "#2e7d32", borderWidth: 2 }}
-                  />
-                </label>
-              </div>
+            <h4 style={{ margin: "16px 0 8px 0" }}>Proposed Changes (Two-Column Comparison)</h4>
+            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
+              <thead>
+                <tr style={{ background: "#f0f4f8", textAlign: "left" }}>
+                  <th style={{ padding: 8 }}>Field</th>
+                  <th style={{ padding: 8 }}>Current Value</th>
+                  <th style={{ padding: 8 }}>Proposed Value</th>
+                  <th style={{ padding: 8 }}>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                {[
+                  {
+                    label: "Weight",
+                    cur: activeModal.data.member?.weight ? `${activeModal.data.member.weight} kg` : "-",
+                    prop: activeModal.data.proposedValues?.weightKg ? `${activeModal.data.proposedValues.weightKg} kg` : (activeModal.data.proposedValues?.weight ? `${activeModal.data.proposedValues.weight} kg` : "-"),
+                  },
+                  {
+                    label: "Height",
+                    cur: activeModal.data.member?.height ? `${activeModal.data.member.height} cm` : "-",
+                    prop: activeModal.data.proposedValues?.heightCm ? `${activeModal.data.proposedValues.heightCm} cm` : "-",
+                  },
+                  {
+                    label: "Body Fat",
+                    cur: activeModal.data.member?.bodyFat !== undefined ? `${activeModal.data.member.bodyFat}%` : "-",
+                    prop: activeModal.data.proposedValues?.bodyFatPct !== undefined ? `${activeModal.data.proposedValues.bodyFatPct}%` : "-",
+                  },
+                  {
+                    label: "Injuries",
+                    cur: activeModal.data.member?.injuries || "None",
+                    prop: activeModal.data.proposedValues?.injuries ? (Array.isArray(activeModal.data.proposedValues.injuries) ? activeModal.data.proposedValues.injuries.join(", ") : activeModal.data.proposedValues.injuries) : "-",
+                  },
+                  {
+                    label: "Medical Conditions",
+                    cur: activeModal.data.member?.medicalConditions || "None",
+                    prop: activeModal.data.proposedValues?.medicalConditions || (activeModal.data.proposedValues?.conditions ? (Array.isArray(activeModal.data.proposedValues.conditions) ? activeModal.data.proposedValues.conditions.join(", ") : activeModal.data.proposedValues.conditions) : "-"),
+                  },
+                ].map((row, idx) => {
+                  const changed = row.prop !== "-" && row.prop !== row.cur;
+                  return (
+                    <tr key={idx} style={{ background: changed ? "#fff9c4" : idx % 2 === 0 ? "#fafafa" : "#fff", borderBottom: "1px solid #e0e0e0" }}>
+                      <td style={{ padding: 8, fontWeight: "bold" }}>{row.label}</td>
+                      <td style={{ padding: 8, color: "#555" }}>{row.cur}</td>
+                      <td style={{ padding: 8, fontWeight: changed ? "bold" : "normal", color: changed ? "#b71c1c" : "#333" }}>{row.prop}</td>
+                      <td style={{ padding: 8 }}>
+                        {changed ? <span className="badge" style={{ background: "#ff9800", color: "#fff" }}>Changed</span> : <span style={{ color: "#999" }}>Unchanged</span>}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
 
-              <div style={{ display: "flex", gap: 10, marginTop: 14 }}>
-                <button
-                  type="submit"
-                  style={{ background: "#2e7d32", color: "#fff", borderColor: "#2e7d32", fontWeight: "bold" }}
-                >
-                  ✓ Approve & Create New Health Record
-                </button>
-                <button type="button" onClick={() => setActiveModal(null)}>
-                  Cancel
-                </button>
-              </div>
-            </form>
+            <div style={{ marginTop: 16 }}>
+              <label style={{ display: "block", marginBottom: 6, fontWeight: "bold" }}>
+                Decision Note for Member (optional on Approve, required on Reject):
+              </label>
+              <input
+                id="healthDecisionNote"
+                style={{ width: "100%", padding: 8, boxSizing: "border-box", border: "1px solid #ccc", borderRadius: 4 }}
+                placeholder="e.g. Approved. Medical details reviewed. / Reason for rejection..."
+                defaultValue="Approved by owner."
+              />
+            </div>
+
+            <div style={{ display: "flex", gap: 10, marginTop: 16, justifyContent: "flex-end" }}>
+              <button
+                type="button"
+                onClick={() => {
+                  const note = document.getElementById("healthDecisionNote")?.value;
+                  submitApproveHealthCR(activeModal.data._id, note);
+                }}
+                style={{ background: "#2e7d32", color: "#fff", borderColor: "#2e7d32", fontWeight: "bold", padding: "8px 16px" }}
+              >
+                ✓ Approve Request
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  const note = document.getElementById("healthDecisionNote")?.value;
+                  submitRejectHealthCR(activeModal.data._id, note);
+                }}
+                style={{ background: "#c62828", color: "#fff", borderColor: "#c62828", fontWeight: "bold", padding: "8px 16px" }}
+              >
+                ✕ Reject Request
+              </button>
+              <button type="button" onClick={() => setActiveModal(null)} style={{ padding: "8px 16px" }}>
+                Cancel
+              </button>
+            </div>
           </div>
         </div>
       )}

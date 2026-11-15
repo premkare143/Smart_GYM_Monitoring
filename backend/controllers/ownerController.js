@@ -376,27 +376,43 @@ exports.listHealthRequests = asyncHandler(async (req, res) => {
   res.json({ count: requests.length, requests });
 });
 
-// PUT /api/owner/health-requests/:id — review, edit values, approve or reject
+// PUT /api/owner/health-requests/:id — review, approve or reject (NO editing allowed per §E2)
 exports.reviewHealthRequest = asyncHandler(async (req, res) => {
-  const { status, ownerEditedValues, decisionNote, note } = req.body;
-  if (!["approved", "rejected"].includes(status))
+  let status = req.body.status;
+  if (!status && req.body.action) {
+    status = req.body.action === "approve" ? "approved" : req.body.action === "reject" ? "rejected" : null;
+  }
+  if (!["approved", "rejected"].includes(status)) {
     throw httpError(400, "status must be approved or rejected");
+  }
+
+  // §E2: Owner must only approve or reject; reject any attempt to edit proposed values
+  if (req.body.ownerEditedValues && Object.keys(req.body.ownerEditedValues).length > 0) {
+    throw httpError(400, "Owner cannot edit proposed health values. You may only approve or reject.");
+  }
+
+  const decisionNote = req.body.decisionNote || req.body.note || req.body.ownerNote || "";
+  if (status === "rejected" && (!decisionNote || !decisionNote.trim())) {
+    throw httpError(400, "A note / reason is required when rejecting a health request");
+  }
 
   const request = await ChangeRequest.findOne({ _id: req.params.id, type: "health" }).populate("member");
   if (!request) throw httpError(404, "Health request not found");
-  if (request.status !== "pending")
+  if (request.status !== "pending") {
     throw httpError(400, `Request is already ${request.status}`);
+  }
 
   request.status = status;
   request.decidedBy = req.user._id;
   request.decidedAt = new Date();
-  request.decisionNote = decisionNote || note || "";
-  if (ownerEditedValues) request.ownerEditedValues = ownerEditedValues;
+  request.decisionNote = decisionNote.trim();
+  request.ownerNote = decisionNote.trim();
   await request.save();
 
   if (status === "approved") {
     const member = request.member;
-    const valuesToApply = ownerEditedValues || request.proposedValues || {};
+    // §E2: Approval creates a new HealthRecord version identical to member's proposed values
+    const valuesToApply = request.proposedValues || {};
 
     const existingRecords = await HealthRecord.find({ memberId: member._id }).sort({ version: -1 });
     const prevRecord = existingRecords[0];

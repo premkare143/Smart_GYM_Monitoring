@@ -153,7 +153,7 @@ class _DashboardScreenState extends State<DashboardScreen> with WidgetsBindingOb
                         style: const TextStyle(fontWeight: FontWeight.bold),
                       ),
                       subtitle: Text(
-                        '${isActive ? 'Current Plan (Active)' : 'Archived'} • $dateStr',
+                        '${isActive ? 'Current Plan (Active)' : 'Archived ($status)'} • $dateStr',
                         style: TextStyle(
                           color: isActive ? Colors.green.shade700 : Colors.grey.shade700,
                           fontWeight: isActive ? FontWeight.bold : FontWeight.normal,
@@ -484,7 +484,10 @@ class _DashboardScreenState extends State<DashboardScreen> with WidgetsBindingOb
     final member = dashboard?['member'] as Map<String, dynamic>?;
     final workoutPlan = dashboard?['workoutPlan'] as Map<String, dynamic>?;
     final dietPlan = dashboard?['dietPlan'] as Map<String, dynamic>?;
-    final assignmentStatus = member?['assignmentStatus'] ?? '-';
+    final assignmentStatus = member?['assignmentStatus']?.toString() ?? '-';
+    final assignedTrainer = member?['assignedTrainer'] is Map<String, dynamic>
+        ? member!['assignedTrainer'] as Map<String, dynamic>
+        : null;
 
     return Scaffold(
       appBar: AppBar(
@@ -545,36 +548,36 @@ class _DashboardScreenState extends State<DashboardScreen> with WidgetsBindingOb
                                   const Icon(Icons.person, color: Colors.indigo),
                                   const SizedBox(width: 8),
                                   Text(
-                                    'Personal Trainer: ${_name(member?['assignedTrainer'] as Map<String, dynamic>?)}',
+                                    'Personal Trainer: ${_name(assignedTrainer)}',
                                     style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
                                   ),
                                 ],
                               ),
-                              if (member?['assignedTrainer'] != null) ...[
+                              if (assignedTrainer != null) ...[
                                 const SizedBox(height: 6),
                                 Text(
-                                  'Specialization: ${(member!['assignedTrainer'] as Map)['specialization'] ?? 'General'}',
+                                  'Specialization: ${assignedTrainer['specialization'] ?? 'General'}',
                                   style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Colors.indigo),
                                 ),
-                                if ((member['assignedTrainer'] as Map)['qualification'] != null &&
-                                    (member['assignedTrainer'] as Map)['qualification'].toString().isNotEmpty)
+                                if (assignedTrainer['qualification'] != null &&
+                                    assignedTrainer['qualification'].toString().isNotEmpty)
                                   Text(
-                                    'Certification: ${(member['assignedTrainer'] as Map)['qualification']}',
+                                    'Certification: ${assignedTrainer['qualification']}',
                                     style: TextStyle(fontSize: 12, color: Colors.grey.shade800),
                                   ),
-                                if ((member['assignedTrainer'] as Map)['experience'] != null)
+                                if (assignedTrainer['experience'] != null)
                                   Text(
-                                    'Experience: ${(member['assignedTrainer'] as Map)['experience']} Years',
+                                    'Experience: ${assignedTrainer['experience']} Years',
                                     style: TextStyle(fontSize: 12, color: Colors.grey.shade700),
                                   ),
-                                if ((member['assignedTrainer'] as Map)['availability'] != null)
+                                if (assignedTrainer['availability'] != null)
                                   Text(
-                                    'Working Hours: ${(member['assignedTrainer'] as Map)['availability']}',
+                                    'Working Hours: ${assignedTrainer['availability']}',
                                     style: TextStyle(fontSize: 12, color: Colors.blueGrey.shade800),
                                   ),
-                                if ((member['assignedTrainer'] as Map)['mobile'] != null)
+                                if (assignedTrainer['mobile'] != null)
                                   Text(
-                                    'Contact: ${(member['assignedTrainer'] as Map)['mobile']}',
+                                    'Contact: ${assignedTrainer['mobile']}',
                                     style: TextStyle(fontSize: 12, color: Colors.green.shade800),
                                   ),
                               ],

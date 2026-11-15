@@ -123,3 +123,4 @@ Update `docs/API_ENDPOINTS.md` for every new or changed route.
 
 ## 10. FINAL REPORT (short, plain language)
 For each of E1–E8: root cause, what you changed, how you tested it, fully fixed or not. Then: files created or changed; the migration summary; the direct Owner "add health version" form (exists or not); anything still broken; a short list of steps I must test by hand. No invented results and no claims without a test.
+

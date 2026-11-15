@@ -478,7 +478,7 @@ exports.createHealthRequest = asyncHandler(async (req, res) => {
     status: "pending",
   });
   if (existingPending) {
-    throw httpError(409, "A pending health update request already exists. Please wait for the Owner to review it.");
+    throw httpError(409, "You already have a pending request");
   }
 
   const cr = await ChangeRequest.create({

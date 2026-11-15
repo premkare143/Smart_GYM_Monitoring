@@ -130,14 +130,23 @@ class _HealthInformationScreenState extends State<HealthInformationScreen> {
     String noneOption,
   ) {
     if (rawValue == null) return;
-    final str = rawValue.toString().trim();
-    if (str.isEmpty) return;
-
-    final items = str
-        .split(',')
-        .map((s) => s.trim())
-        .where((s) => s.isNotEmpty)
-        .toList();
+    List<String> items = [];
+    if (rawValue is List) {
+      items = rawValue.map((item) {
+        if (item is Map) {
+          return (item['name'] ?? item['notes'] ?? item['area'] ?? item.toString()).toString();
+        }
+        return item.toString();
+      }).where((s) => s.trim().isNotEmpty).toList();
+    } else {
+      final str = rawValue.toString().trim();
+      if (str.isEmpty) return;
+      items = str
+          .split(',')
+          .map((s) => s.trim())
+          .where((s) => s.isNotEmpty)
+          .toList();
+    }
     if (items.isNotEmpty) {
       targetSet.clear();
       for (final item in items) {
