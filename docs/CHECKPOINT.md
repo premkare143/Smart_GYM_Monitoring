@@ -1,17 +1,17 @@
 # Checkpoint Log
 
-**Current Item:** E1 (Second health-update request & member access)  
-**Last Completed Item:** E8 (Approved plan in schedule & non-caching)  
-**Last Updated:** November 11, 2026, 13:29 IST  
+**Current Item:** F1 (Member health edit locked after Owner approval)  
+**Last Completed Item:** Initialization & DB Backup (`backups/2026-11-15T06-23-17-940Z`)  
+**Last Updated:** November 15, 2026  
 
 ### Environment Status
 - MongoDB: Running on port 27017
-- Backend: Running on port 5000 (PID 26732)
-- ML Microservice: Running on port 8000 (PID 21540)
+- Backend: Running on port 5000 (task-3712)
+- ML Microservice: Running on port 8000
 - React Frontend: Running on port 3000
 - Android Emulator: `emulator-5554` connected
 
 ### Current Action
-Working on E1 & E2:
-- E1: Member health update requests lifecycle (allow subsequent request after approval/rejection, disallow second while pending, update member's profile upon approval, add "My Health Requests" view in Flutter).
-- E2: Remove editing of proposed values from Owner review flow (Owner can only Approve or Reject).
+Implementing Item F1:
+- Updated `backend/models/ChangeRequest.js` schema with `editUnlocked`, `unlockExpiresAt`, `consumedAt`, `resultingHealthVersion`, `areas`.
+- Now updating `backend/controllers/ownerController.js` and `backend/controllers/memberController.js` to implement permission unlock and consumption lifecycle.

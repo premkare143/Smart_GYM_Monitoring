@@ -195,15 +195,31 @@ class ApiService {
     return _parse(res);
   }
 
+  static Future<Map<String, dynamic>> updateHealthRecord(
+      Map<String, dynamic> data) async {
+    final res = await http.put(
+      Uri.parse('$kBaseUrl/member/health'),
+      headers: await _authHeaders(),
+      body: jsonEncode(data),
+    );
+    return _parse(res);
+  }
+
   static Future<Map<String, dynamic>> createHealthRequest(
-      String reason, Map<String, dynamic> proposedValues) async {
+      String reason, [Map<String, dynamic>? proposedValues, String? areas]) async {
+    final payload = <String, dynamic>{
+      'reason': reason,
+    };
+    if (proposedValues != null && proposedValues.isNotEmpty) {
+      payload['proposedValues'] = proposedValues;
+    }
+    if (areas != null && areas.isNotEmpty) {
+      payload['areas'] = areas;
+    }
     final res = await http.post(
       Uri.parse('$kBaseUrl/member/health-requests'),
       headers: await _authHeaders(),
-      body: jsonEncode({
-        'reason': reason,
-        'proposedValues': proposedValues,
-      }),
+      body: jsonEncode(payload),
     );
     return _parse(res);
   }

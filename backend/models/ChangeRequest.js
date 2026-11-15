@@ -6,18 +6,25 @@ const changeRequestSchema = new mongoose.Schema(
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
       required: true,
+      index: true,
     },
     // "trainer", "dietitian", or "health"
     type: {
       type: String,
       enum: ["trainer", "dietitian", "health"],
       required: true,
+      index: true,
     },
     reason: { type: String, required: true },
+    areas: { type: mongoose.Schema.Types.Mixed, default: null }, // optional areas for health updates
     status: {
       type: String,
-      enum: ["pending", "approved", "rejected"],
-      default: "pending",
+      enum: [
+        "Pending", "Approved", "Rejected", "Completed", "Expired",
+        "pending", "approved", "rejected", "completed", "expired",
+      ],
+      default: "Pending",
+      index: true,
     },
     oldAssignee: {
       type: mongoose.Schema.Types.ObjectId,
@@ -29,7 +36,24 @@ const changeRequestSchema = new mongoose.Schema(
       ref: "User",
       default: null,
     },
-    // For health change requests:
+    // For health change requests (one-time edit permission per §F1)
+    editUnlocked: {
+      type: Boolean,
+      default: false,
+      index: true,
+    },
+    unlockExpiresAt: {
+      type: Date,
+      default: null,
+    },
+    consumedAt: {
+      type: Date,
+      default: null,
+    },
+    resultingHealthVersion: {
+      type: Number,
+      default: null,
+    },
     proposedValues: {
       type: mongoose.Schema.Types.Mixed,
       default: null,
@@ -47,8 +71,10 @@ const changeRequestSchema = new mongoose.Schema(
     ownerNote: { type: String }, // optional note from owner on rejection
     decisionNote: { type: String },
   },
-  { timestamps: true },
+  { timestamps: true }
 );
+
+changeRequestSchema.index({ member: 1, type: 1, status: 1 });
 
 changeRequestSchema.set("toJSON", {
   transform: (_doc, ret) => {

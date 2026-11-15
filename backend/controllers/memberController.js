@@ -457,36 +457,181 @@ exports.changePassword = asyncHandler(async (req, res) => {
   res.json({ message: "Password updated successfully", isTemporaryPassword: false });
 });
 
-// GET /api/member/health — member's own current health record and history
+// GET /api/member/health — member's own current health record, history, and edit unlock status
 exports.getHealthRecord = asyncHandler(async (req, res) => {
   const currentRecord = await HealthRecord.findOne({ memberId: req.user._id, isCurrent: true });
   const history = await HealthRecord.find({ memberId: req.user._id }).sort({ version: -1 });
-  res.json({ currentRecord, history });
+
+  const now = new Date();
+  const activePermission = await ChangeRequest.findOne({
+    member: req.user._id,
+    type: "health",
+    editUnlocked: true,
+    consumedAt: null,
+    unlockExpiresAt: { $gt: now },
+  }).sort({ createdAt: -1 });
+
+  const latestRequest = await ChangeRequest.findOne({
+    member: req.user._id,
+    type: "health",
+  }).sort({ createdAt: -1 });
+
+  const isExpired = Boolean(
+    latestRequest &&
+    latestRequest.editUnlocked &&
+    !latestRequest.consumedAt &&
+    latestRequest.unlockExpiresAt &&
+    new Date(latestRequest.unlockExpiresAt) <= now
+  );
+
+  res.json({
+    currentRecord,
+    history,
+    editUnlocked: Boolean(activePermission),
+    activePermission,
+    latestRequest,
+    isExpired,
+  });
+});
+
+// PUT /api/member/health — update health information when edit is unlocked (§F1)
+exports.updateHealthRecord = asyncHandler(async (req, res) => {
+  const now = new Date();
+  const member = await User.findById(req.user._id);
+  if (!member) throw httpError(404, "Member not found");
+
+  // Check for active edit permission
+  const activePermission = await ChangeRequest.findOne({
+    member: req.user._id,
+    type: "health",
+    editUnlocked: true,
+    consumedAt: null,
+    unlockExpiresAt: { $gt: now },
+  }).sort({ createdAt: -1 });
+
+  if (!activePermission) {
+    const expiredRequest = await ChangeRequest.findOne({
+      member: req.user._id,
+      type: "health",
+      editUnlocked: true,
+      consumedAt: null,
+      unlockExpiresAt: { $lte: now },
+    }).sort({ createdAt: -1 });
+
+    if (expiredRequest) {
+      throw httpError(403, "Request expired. Send a new request.");
+    }
+    throw httpError(403, "Health information is locked. Ask the Owner for permission.");
+  }
+
+  // Find previous records to determine next version
+  const existingRecords = await HealthRecord.find({ memberId: member._id }).sort({ version: -1 });
+  const prevRecord = existingRecords[0];
+  const newVersion = prevRecord ? prevRecord.version + 1 : 1;
+
+  // Extract and validate incoming values
+  const heightCm = Number(req.body.heightCm ?? req.body.height ?? prevRecord?.heightCm ?? member.height ?? 170);
+  const weightKg = Number(req.body.weightKg ?? req.body.weight ?? prevRecord?.weightKg ?? member.weight ?? 70);
+  if (isNaN(heightCm) || heightCm <= 0) throw httpError(400, "Height must be a positive number");
+  if (isNaN(weightKg) || weightKg <= 0) throw httpError(400, "Weight must be a positive number");
+
+  const bodyFatPct = req.body.bodyFatPct !== undefined ? Number(req.body.bodyFatPct) : (req.body.bodyFat !== undefined ? Number(req.body.bodyFat) : prevRecord?.bodyFatPct);
+  const fitnessLevel = req.body.fitnessLevel ?? prevRecord?.fitnessLevel ?? member.fitnessLevel ?? "beginner";
+  const goal = req.body.goal ?? req.body.fitnessGoal ?? prevRecord?.goal ?? member.fitnessGoal ?? "general_fitness";
+  const goalOther = req.body.goalOther ?? req.body.fitnessGoalOther ?? prevRecord?.goalOther ?? member.fitnessGoalOther;
+  const experienceLevel = req.body.experienceLevel ?? req.body.workoutExperience ?? prevRecord?.experienceLevel ?? member.workoutExperience ?? "none";
+  const daysPerWeek = Number(req.body.daysPerWeek ?? prevRecord?.daysPerWeek ?? 3);
+  const dietPreference = req.body.dietPreference ?? prevRecord?.dietPreference ?? member.dietPreference ?? "vegetarian";
+  const dietaryRestrictions = req.body.dietaryRestrictions ? parseList(req.body.dietaryRestrictions) : (prevRecord?.dietaryRestrictions || []);
+  const allergies = req.body.allergies ? parseList(req.body.allergies) : (prevRecord?.allergies || []);
+  const conditions = req.body.conditions ? (Array.isArray(req.body.conditions) ? req.body.conditions : parseConditions(req.body.conditions)) : (prevRecord?.conditions || []);
+  const injuries = req.body.injuries ? (Array.isArray(req.body.injuries) ? req.body.injuries : parseInjuries(req.body.injuries)) : (prevRecord?.injuries || []);
+
+  // Set previous records isCurrent = false
+  await HealthRecord.updateMany({ memberId: member._id }, { $set: { isCurrent: false } });
+
+  // Create NEW HealthRecord version
+  const newRecord = await HealthRecord.create({
+    memberId: member._id,
+    version: newVersion,
+    isCurrent: true,
+    heightCm,
+    weightKg,
+    bodyFatPct,
+    fitnessLevel,
+    goal,
+    goalOther,
+    experienceLevel,
+    daysPerWeek,
+    dietPreference,
+    dietaryRestrictions,
+    allergies,
+    conditions,
+    injuries,
+    effectiveFrom: new Date(),
+    changedBy: { role: "member", userId: member._id },
+    reason: activePermission.reason || "Member health update",
+    requestId: activePermission._id,
+  });
+
+  // Update member User fields
+  member.height = heightCm;
+  member.weight = weightKg;
+  if (bodyFatPct !== undefined) member.bodyFat = bodyFatPct;
+  member.fitnessLevel = fitnessLevel.toLowerCase();
+  member.fitnessGoal = goal.toLowerCase().replace(/\s+/g, '_');
+  if (goalOther) member.fitnessGoalOther = goalOther;
+  member.workoutExperience = experienceLevel;
+  member.dietPreference = dietPreference.toLowerCase().replace(/\s+/g, '_');
+  if (injuries.length > 0) member.injuries = injuries.map(i => i.area + (i.status === 'recovered' ? ' (recovered)' : '')).join(", ");
+  if (conditions.length > 0) member.medicalConditions = conditions.map(c => c.name).join(", ");
+  await member.save();
+
+  // Mark permission consumed
+  activePermission.status = "Completed";
+  activePermission.consumedAt = new Date();
+  activePermission.resultingHealthVersion = newVersion;
+  activePermission.editUnlocked = false;
+  await activePermission.save();
+
+  res.json({
+    message: "Health information updated successfully",
+    record: newRecord,
+    version: newVersion,
+  });
 });
 
 // POST /api/member/health-requests — submit a health update request to Owner
 exports.createHealthRequest = asyncHandler(async (req, res) => {
-  const { proposedValues, reason } = req.body;
+  const { proposedValues, reason, areas } = req.body;
   if (!reason || !reason.trim())
     throw httpError(400, "Reason is required for a health update request");
-  if (!proposedValues || Object.keys(proposedValues).length === 0)
-    throw httpError(400, "Proposed health values are required");
 
-  const existingPending = await ChangeRequest.findOne({
+  // Only ONE open request per member (§F1)
+  const openRequest = await ChangeRequest.findOne({
     member: req.user._id,
     type: "health",
-    status: "pending",
+    $or: [
+      { status: { $in: ["pending", "Pending"] } },
+      {
+        editUnlocked: true,
+        consumedAt: null,
+        unlockExpiresAt: { $gt: new Date() },
+      },
+    ],
   });
-  if (existingPending) {
-    throw httpError(409, "You already have a pending request");
+  if (openRequest) {
+    throw httpError(409, "You already have an open health request");
   }
 
   const cr = await ChangeRequest.create({
     member: req.user._id,
     type: "health",
     reason: reason.trim(),
-    proposedValues,
-    status: "pending",
+    areas: areas || null,
+    proposedValues: proposedValues || null,
+    status: "Pending",
+    editUnlocked: false,
   });
 
   res.status(201).json({ message: "Health update request submitted successfully to Owner", request: cr });

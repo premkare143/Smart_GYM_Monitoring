@@ -61,3 +61,4 @@ Rule: a trainer can **generate, edit or approve** a workout plan for a member **
 
 ## 6. Final report (short, plain language)
 For F1, F2, F3: root cause, what you changed, how you tested it, and whether it is fully fixed. Then: migration/cleanup summaries (counts), files created or changed, anything still broken, and the steps I must test by hand. No invented results. If you must stop early, make sure `docs/CHECKPOINT.md` and `docs/FIX_PROGRESS.md` are fully up to date and say which item you stopped at.
+

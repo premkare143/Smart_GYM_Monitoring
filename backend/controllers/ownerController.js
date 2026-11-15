@@ -376,102 +376,67 @@ exports.listHealthRequests = asyncHandler(async (req, res) => {
   res.json({ count: requests.length, requests });
 });
 
-// PUT /api/owner/health-requests/:id — review, approve or reject (NO editing allowed per §E2)
+const HEALTH_EDIT_WINDOW_DAYS = 7;
+
+// PUT /api/owner/health-requests/:id — review, approve or reject (one-time edit unlock per §F1)
 exports.reviewHealthRequest = asyncHandler(async (req, res) => {
   let status = req.body.status;
   if (!status && req.body.action) {
     status = req.body.action === "approve" ? "approved" : req.body.action === "reject" ? "rejected" : null;
   }
-  if (!["approved", "rejected"].includes(status)) {
+  if (!status || !["approved", "rejected", "Approved", "Rejected"].includes(status)) {
     throw httpError(400, "status must be approved or rejected");
   }
 
-  // §E2: Owner must only approve or reject; reject any attempt to edit proposed values
+  // §F1: Owner cannot edit proposed values
   if (req.body.ownerEditedValues && Object.keys(req.body.ownerEditedValues).length > 0) {
     throw httpError(400, "Owner cannot edit proposed health values. You may only approve or reject.");
   }
 
   const decisionNote = req.body.decisionNote || req.body.note || req.body.ownerNote || "";
-  if (status === "rejected" && (!decisionNote || !decisionNote.trim())) {
+  const isApproved = status.toLowerCase() === "approved";
+
+  if (!isApproved && (!decisionNote || !decisionNote.trim())) {
     throw httpError(400, "A note / reason is required when rejecting a health request");
   }
 
-  const request = await ChangeRequest.findOne({ _id: req.params.id, type: "health" }).populate("member");
+  const request = await ChangeRequest.findOne({
+    _id: req.params.id,
+    type: "health",
+  }).populate("member");
+
   if (!request) throw httpError(404, "Health request not found");
-  if (request.status !== "pending") {
+  if (!["pending", "Pending"].includes(request.status)) {
     throw httpError(400, `Request is already ${request.status}`);
   }
 
-  request.status = status;
   request.decidedBy = req.user._id;
   request.decidedAt = new Date();
-  request.decisionNote = decisionNote.trim();
-  request.ownerNote = decisionNote.trim();
-  await request.save();
+  request.decisionNote = decisionNote.trim() || (isApproved ? "Approved by owner" : "");
+  request.ownerNote = request.decisionNote;
 
-  if (status === "approved") {
-    const member = request.member;
-    // §E2: Approval creates a new HealthRecord version identical to member's proposed values
-    const valuesToApply = request.proposedValues || {};
+  if (isApproved) {
+    // §F1: Approval unlocks the member's health fields for a one-time edit window (default 7 days)
+    // The server does NOT create a HealthRecord version here; version is created when member saves!
+    request.status = "Approved";
+    request.editUnlocked = true;
+    request.unlockExpiresAt = new Date(Date.now() + HEALTH_EDIT_WINDOW_DAYS * 24 * 60 * 60 * 1000);
+    await request.save();
 
-    const existingRecords = await HealthRecord.find({ memberId: member._id }).sort({ version: -1 });
-    const prevRecord = existingRecords[0];
-    const newVersion = prevRecord ? prevRecord.version + 1 : 1;
-
-    await HealthRecord.updateMany({ memberId: member._id }, { $set: { isCurrent: false } });
-
-    const heightCm = Number(valuesToApply.heightCm ?? valuesToApply.height ?? prevRecord?.heightCm ?? member.height ?? 170);
-    const weightKg = Number(valuesToApply.weightKg ?? valuesToApply.weight ?? prevRecord?.weightKg ?? member.weight ?? 70);
-    const bodyFatPct = valuesToApply.bodyFatPct !== undefined ? Number(valuesToApply.bodyFatPct) : (valuesToApply.bodyFat !== undefined ? Number(valuesToApply.bodyFat) : prevRecord?.bodyFatPct);
-    const fitnessLevel = valuesToApply.fitnessLevel ?? prevRecord?.fitnessLevel ?? member.fitnessLevel ?? "beginner";
-    const goal = valuesToApply.goal ?? valuesToApply.fitnessGoal ?? prevRecord?.goal ?? member.fitnessGoal ?? "general_fitness";
-    const goalOther = valuesToApply.goalOther ?? valuesToApply.fitnessGoalOther ?? prevRecord?.goalOther ?? member.fitnessGoalOther;
-    const experienceLevel = valuesToApply.experienceLevel ?? valuesToApply.workoutExperience ?? prevRecord?.experienceLevel ?? member.workoutExperience ?? "none";
-    const daysPerWeek = Number(valuesToApply.daysPerWeek ?? prevRecord?.daysPerWeek ?? 3);
-    const dietPreference = valuesToApply.dietPreference ?? prevRecord?.dietPreference ?? member.dietPreference ?? "vegetarian";
-    const dietaryRestrictions = valuesToApply.dietaryRestrictions ? parseList(valuesToApply.dietaryRestrictions) : (prevRecord?.dietaryRestrictions || []);
-    const allergies = valuesToApply.allergies ? parseList(valuesToApply.allergies) : (prevRecord?.allergies || []);
-    const conditions = valuesToApply.conditions ? (Array.isArray(valuesToApply.conditions) ? valuesToApply.conditions : parseConditions(valuesToApply.conditions)) : (prevRecord?.conditions || []);
-    const injuries = valuesToApply.injuries ? (Array.isArray(valuesToApply.injuries) ? valuesToApply.injuries : parseInjuries(valuesToApply.injuries)) : (prevRecord?.injuries || []);
-
-    const newRecord = await HealthRecord.create({
-      memberId: member._id,
-      version: newVersion,
-      isCurrent: true,
-      heightCm,
-      weightKg,
-      bodyFatPct,
-      fitnessLevel,
-      goal,
-      goalOther,
-      experienceLevel,
-      daysPerWeek,
-      dietPreference,
-      dietaryRestrictions,
-      allergies,
-      conditions,
-      injuries,
-      effectiveFrom: new Date(),
-      changedBy: { role: "owner", userId: req.user._id },
-      reason: request.reason,
-      requestId: request._id,
+    return res.json({
+      message: "Health update request approved. Member has been granted one-time edit permission.",
+      request,
     });
+  } else {
+    request.status = "Rejected";
+    request.editUnlocked = false;
+    await request.save();
 
-    member.height = heightCm;
-    member.weight = weightKg;
-    if (bodyFatPct !== undefined) member.bodyFat = bodyFatPct;
-    member.fitnessLevel = fitnessLevel.toLowerCase();
-    member.fitnessGoal = goal.toLowerCase().replace(/\s+/g, '_');
-    member.workoutExperience = experienceLevel;
-    member.dietPreference = dietPreference.toLowerCase().replace(/\s+/g, '_');
-    if (injuries.length > 0) member.injuries = injuries.map(i => i.area + (i.status === 'recovered' ? ' (recovered)' : '')).join(", ");
-    if (conditions.length > 0) member.medicalConditions = conditions.map(c => c.name).join(", ");
-    await member.save();
-
-    return res.json({ message: "Health change request approved and new HealthRecord created", request, record: newRecord });
+    return res.json({
+      message: "Health update request rejected",
+      request,
+    });
   }
-
-  res.json({ message: "Health change request rejected", request });
 });
 
 // POST /api/owner/members/:id/health — Owner directly creates a new HealthRecord version with mandatory reason

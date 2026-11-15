@@ -17,6 +17,7 @@ router.get("/change-requests", c.listChangeRequests);
 router.post("/change-requests", c.createChangeRequest);
 router.put("/change-password", c.changePassword);
 router.get("/health", c.getHealthRecord);
+router.put("/health", c.updateHealthRecord);
 router.post("/health-requests", c.createHealthRequest);
 router.get("/health-requests", c.listHealthRequests);
 
