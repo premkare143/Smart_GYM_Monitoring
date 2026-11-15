@@ -4,6 +4,9 @@ import 'providers/auth_provider.dart';
 import 'providers/member_provider.dart';
 import 'utils/constants.dart';
 import 'utils/routes.dart';
+import 'theme/design_flag.dart';
+import 'theme/app_theme.dart';
+import 'theme/design_wrapper.dart';
 
 
 void main() {
@@ -26,6 +29,10 @@ class SmartGymApp extends StatelessWidget {
     return MaterialApp(
       title: 'Smart Gym Member',
       debugShowCheckedModeBanner: false,
+      theme: kUseNewDesign ? AppTheme.light : null,
+      builder: kUseNewDesign
+          ? (context, child) => DesignWrapper(child: child)
+          : null,
       onGenerateRoute: generateRoute,
       home: const _Splash(),
     );
