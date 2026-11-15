@@ -21,7 +21,9 @@ router.put("/health", c.updateHealthRecord);
 router.post("/health-requests", c.createHealthRequest);
 router.get("/health-requests", c.listHealthRequests);
 
-// Plan & Progress routes per §B2, §B5, §7
+// Plan & Progress routes per §B2, §B5, §7, §F2
+router.post("/plan-requests", plans.createPlanRequest);
+router.get("/plan-requests", plans.getMyPlanRequests);
 router.get("/plans/active", plans.getMyApprovedPlan);
 router.get("/plans/history", plans.getMyPlanHistory);
 router.get("/today", plans.getTodayWorkout);

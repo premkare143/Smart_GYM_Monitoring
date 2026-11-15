@@ -5,6 +5,7 @@ const DietPlan = require("../models/DietPlan");
 const ChangeRequest = require("../models/ChangeRequest");
 const AssignmentHistory = require("../models/AssignmentHistory");
 const HealthRecord = require("../models/HealthRecord");
+const PlanRequest = require("../models/PlanRequest");
 const { asyncHandler, httpError, pick } = require("../helper/utils");
 
 function parseInjuries(rawInjuries) {
@@ -205,6 +206,23 @@ exports.submitProfile = asyncHandler(async (req, res) => {
     reason: "Initial profile submission",
   });
 
+  // §F2: Create initial PlanRequest if trainer is assigned
+  if (member.assignedTrainer) {
+    const existingReq = await PlanRequest.findOne({
+      member: member._id,
+      status: { $in: ["Open", "open"] },
+    });
+    if (!existingReq) {
+      await PlanRequest.create({
+        member: member._id,
+        trainer: member.assignedTrainer,
+        kind: "initial",
+        note: "Initial workout plan request on profile setup",
+        status: "Open",
+      });
+    }
+  }
+
   const updated = await User.findById(member._id)
     .populate("assignedTrainer", "name surname specialization availability experience qualification experienceDetails shift")
     .populate("assignedDietitian", "name surname specialization shift availability experience qualification")
@@ -331,8 +349,11 @@ exports.selectTrainer = asyncHandler(async (req, res) => {
     member.assignedTimeSlot = slot._id;
   }
 
+  const isTrainerChanged = member.assignedTrainer && !member.assignedTrainer.equals(trainer._id);
+  const isNewAssignment = !member.assignedTrainer;
+
   // Record assignment history for trainer
-  if (member.assignedTrainer && !member.assignedTrainer.equals(trainer._id)) {
+  if (isTrainerChanged) {
     await AssignmentHistory.create({
       member: member._id,
       role: "trainer",
@@ -345,6 +366,23 @@ exports.selectTrainer = asyncHandler(async (req, res) => {
   }
 
   member.assignedTrainer = trainer._id;
+
+  // §F2: Manage PlanRequest lifecycle on trainer selection / transfer
+  if (isTrainerChanged || isNewAssignment) {
+    await PlanRequest.updateMany(
+      { member: member._id, status: { $in: ["Open", "open"] } },
+      { $set: { status: "Cancelled" } }
+    );
+    await PlanRequest.create({
+      member: member._id,
+      trainer: trainer._id,
+      kind: isTrainerChanged ? "transfer" : "initial",
+      note: isTrainerChanged
+        ? "Transfer request following trainer reassignment"
+        : "Initial workout plan request on trainer selection",
+      status: "Open",
+    });
+  }
 
   // ── Auto-assign Dietitian ─────────────────────────────────────────────
   const targetShift = slot?.shift || trainer.shift || "morning";

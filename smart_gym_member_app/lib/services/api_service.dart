@@ -138,22 +138,36 @@ class ApiService {
     return _parse(res);
   }
 
-  static Future<Map<String, dynamic>> createWorkoutPlanChangeRequest(
-      String reason) async {
+  static Future<Map<String, dynamic>> createPlanRequest({
+    required String kind,
+    String? note,
+  }) async {
     final res = await http.post(
-      Uri.parse('$kBaseUrl/recommendations/workout-change-requests'),
+      Uri.parse('$kBaseUrl/workout-plans/requests'),
       headers: await _authHeaders(),
-      body: jsonEncode({'reason': reason}),
+      body: jsonEncode({
+        'kind': kind,
+        'note': note ?? '',
+      }),
     );
     return _parse(res);
   }
 
-  static Future<Map<String, dynamic>> getMemberWorkoutPlanChangeRequests() async {
+  static Future<Map<String, dynamic>> getMyPlanRequests() async {
     final res = await http.get(
-      Uri.parse('$kBaseUrl/recommendations/workout-change-requests/member'),
+      Uri.parse('$kBaseUrl/workout-plans/requests/my'),
       headers: await _authHeaders(),
     );
     return _parse(res);
+  }
+
+  static Future<Map<String, dynamic>> createWorkoutPlanChangeRequest(
+      String reason) async {
+    return createPlanRequest(kind: 'Change current plan', note: reason);
+  }
+
+  static Future<Map<String, dynamic>> getMemberWorkoutPlanChangeRequests() async {
+    return getMyPlanRequests();
   }
 
   static Future<Map<String, dynamic>> getWorkoutRecommendation(

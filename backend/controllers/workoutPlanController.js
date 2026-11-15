@@ -3,13 +3,77 @@ const User = require("../models/User");
 const HealthRecord = require("../models/HealthRecord");
 const Progress = require("../models/Progress");
 const PlanFeedback = require("../models/PlanFeedback");
+const PlanRequest = require("../models/PlanRequest");
+const PlanFingerprint = require("../models/PlanFingerprint");
 const { asyncHandler, httpError } = require("../helper/utils");
 const { callMLService } = require("../helper/mlClient");
 const { DEFAULT_GYM_EQUIPMENT } = require("../config/equipment");
 
+// ── Member Plan Requests (§F2) ────────────────────────────────────────────────
+
+// POST /api/workout-plans/requests — member requests a new workout plan
+exports.createPlanRequest = asyncHandler(async (req, res) => {
+  const member = await User.findById(req.user._id);
+  if (!member || member.role !== "member") {
+    throw httpError(403, "Only members can submit plan requests");
+  }
+  if (!member.assignedTrainer) {
+    throw httpError(400, "You must select and have an assigned trainer before requesting a workout plan.");
+  }
+
+  // Only ONE open request per member at a time (§F2)
+  const existingOpen = await PlanRequest.findOne({
+    member: member._id,
+    status: { $in: ["Open", "open"] },
+  });
+  if (existingOpen) {
+    throw httpError(409, "You already have an open plan request.");
+  }
+
+  const { kind, note } = req.body;
+  const newRequest = await PlanRequest.create({
+    member: member._id,
+    trainer: member.assignedTrainer,
+    kind: kind || "New plan",
+    note: (note || "").trim(),
+    status: "Open",
+    requestedAt: new Date(),
+  });
+
+  res.status(201).json({
+    message: "Workout plan request submitted successfully to your trainer.",
+    request: newRequest,
+  });
+});
+
+// GET /api/workout-plans/requests/my — member views own plan requests
+exports.getMyPlanRequests = asyncHandler(async (req, res) => {
+  const requests = await PlanRequest.find({ member: req.user._id })
+    .populate("trainer", "name surname")
+    .sort({ requestedAt: -1 });
+
+  res.json({ count: requests.length, requests });
+});
+
+// GET /api/workout-plans/requests/member/:memberId — trainer or owner views member's plan requests
+exports.getMemberPlanRequests = asyncHandler(async (req, res) => {
+  const member = await User.findById(req.params.memberId);
+  if (!member) throw httpError(404, "Member not found");
+
+  if (req.user.role === "trainer" && (!member.assignedTrainer || !member.assignedTrainer.equals(req.user._id))) {
+    throw httpError(403, "Access denied. You can only view requests for your assigned members.");
+  }
+
+  const requests = await PlanRequest.find({ member: member._id })
+    .populate("trainer", "name surname")
+    .sort({ requestedAt: -1 });
+
+  res.json({ count: requests.length, requests });
+});
+
 // ── Trainer / Staff Plan Management ──────────────────────────────────────────
 
-// POST /api/workout-plans/generate/:memberId — Trainer clicks "Generate New Plan"
+// POST /api/workout-plans/generate/:memberId — Trainer clicks "Generate New Plan" (§F2, §F3)
 exports.generatePlan = asyncHandler(async (req, res) => {
   const { memberId } = req.params;
   const member = await User.findById(memberId);
@@ -17,9 +81,49 @@ exports.generatePlan = asyncHandler(async (req, res) => {
     throw httpError(404, "Member not found");
   }
 
-  // Verify access: must be assigned trainer or owner
-  if (req.user.role === "trainer" && (!member.assignedTrainer || !member.assignedTrainer.equals(req.user._id))) {
+  // §F2: Verify access: must be assigned trainer (Owner and other trainers cannot generate)
+  if (req.user.role !== "trainer" || !member.assignedTrainer || !member.assignedTrainer.equals(req.user._id)) {
     throw httpError(403, "Access denied. You can only generate plans for your assigned members.");
+  }
+
+  // §F2: Must have an Open PlanRequest owned by the calling trainer
+  const openRequest = await PlanRequest.findOne({
+    member: member._id,
+    trainer: req.user._id,
+    status: { $in: ["Open", "open"] },
+  });
+  if (!openRequest) {
+    throw httpError(403, "No plan request from this member. The member must send a request first.");
+  }
+
+  // §F3: Delete any previous unapproved draft and store its fingerprint (last 5 kept)
+  const existingDraft = await WorkoutPlan.findOne({
+    member: member._id,
+    status: { $in: ["Draft", "draft"] },
+  });
+  if (existingDraft) {
+    const draftExIds = [];
+    for (const day of existingDraft.weeklyPlan || []) {
+      for (const ex of day.exercises || []) {
+        const eid = ex.exerciseId || ex.name;
+        if (eid) draftExIds.push(String(eid));
+      }
+    }
+    if (draftExIds.length > 0) {
+      await PlanFingerprint.create({
+        memberId: member._id,
+        exerciseIds: Array.from(new Set(draftExIds)),
+        createdAt: new Date(),
+      });
+    }
+    await WorkoutPlan.findByIdAndDelete(existingDraft._id);
+  }
+
+  // Prune fingerprints to keep at most last 5 per member
+  const allFingerprints = await PlanFingerprint.find({ memberId: member._id }).sort({ createdAt: -1 });
+  if (allFingerprints.length > 5) {
+    const toDelete = allFingerprints.slice(5).map(f => f._id);
+    await PlanFingerprint.deleteMany({ _id: { $in: toDelete } });
   }
 
   // 1. Fetch current health record & full history
@@ -71,16 +175,35 @@ exports.generatePlan = asyncHandler(async (req, res) => {
     allergies: currentHealth?.allergies ?? member.allergies ?? [],
   };
 
-  // 2. Fetch all earlier plans of this member for Jaccard non-repetition
-  const earlierPlans = await WorkoutPlan.find({ member: member._id });
+  // 2. §F3: Non-repetition compares against approved/archived plans plus last 5 fingerprints
+  const approvedPlans = await WorkoutPlan.find({
+    member: member._id,
+    status: { $in: ["Approved", "approved", "Archived", "archived"] },
+  });
+  const keptFingerprints = await PlanFingerprint.find({ memberId: member._id })
+    .sort({ createdAt: -1 })
+    .limit(5);
 
-  // 3. Call Python ML Microservice with timeout and error handling
-  const mlPayload = {
-    memberSnapshot,
-    previousPlans: earlierPlans.map(p => ({
+  const previousPlans = [
+    ...approvedPlans.map(p => ({
       version: p.version,
       weeklyPlan: p.weeklyPlan,
     })),
+    ...keptFingerprints.map(f => ({
+      version: 0,
+      weeklyPlan: [
+        {
+          day: "All",
+          exercises: f.exerciseIds.map(id => ({ exerciseId: id, name: id })),
+        },
+      ],
+    })),
+  ];
+
+  // 3. Call Python ML Microservice
+  const mlPayload = {
+    memberSnapshot,
+    previousPlans,
     gymEquipment: DEFAULT_GYM_EQUIPMENT,
     seed: Math.floor(Math.random() * 1000000),
   };
@@ -90,10 +213,11 @@ exports.generatePlan = asyncHandler(async (req, res) => {
     throw httpError(503, "Recommendation service is not running. Please start the ML microservice on port 8000.");
   }
 
-  // 4. Compute next version number
-  const nextVersion = earlierPlans.length > 0 ? (Math.max(...earlierPlans.map(p => p.version || 1)) + 1) : 1;
+  // 4. Compute next version number based on approved history
+  const maxVersion = approvedPlans.length > 0 ? Math.max(...approvedPlans.map(p => p.version || 1)) : 0;
+  const nextVersion = maxVersion + 1;
 
-  // 5. Create NEW WorkoutPlan document (status = "Draft", isActive = false)
+  // 5. Create NEW single WorkoutPlan document (status = "Draft", isActive = false)
   const newPlan = await WorkoutPlan.create({
     member: member._id,
     trainer: req.user._id,
@@ -121,7 +245,7 @@ exports.generatePlan = asyncHandler(async (req, res) => {
   res.status(201).json({ plan: populated });
 });
 
-// GET /api/workout-plans/member/:memberId — Trainer/Owner views all drafts and plans for a member
+// GET /api/workout-plans/member/:memberId — Trainer/Owner views member's draft, active plan, history and request status (§F3)
 exports.getPlansForMember = asyncHandler(async (req, res) => {
   const member = await User.findById(req.params.memberId);
   if (!member) throw httpError(404, "Member not found");
@@ -130,21 +254,72 @@ exports.getPlansForMember = asyncHandler(async (req, res) => {
     throw httpError(403, "Access denied. You can only view plans for your assigned members.");
   }
 
-  const plans = await WorkoutPlan.find({ member: req.params.memberId })
+  // Open plan request
+  const openRequest = await PlanRequest.findOne({
+    member: member._id,
+    status: { $in: ["Open", "open"] },
+  }).sort({ requestedAt: -1 });
+
+  // Single current draft (if any)
+  const draft = await WorkoutPlan.findOne({
+    member: member._id,
+    status: { $in: ["Draft", "draft"] },
+  })
     .populate("trainer", "name surname")
     .sort({ createdAt: -1 });
 
-  res.json({ count: plans.length, plans });
+  // Active approved plan
+  const activePlan = await WorkoutPlan.findOne({
+    member: member._id,
+    isActive: true,
+    status: { $in: ["Approved", "approved"] },
+  }).populate("trainer", "name surname");
+
+  // Approved and archived history
+  const history = await WorkoutPlan.find({
+    member: member._id,
+    status: { $in: ["Approved", "approved", "Archived", "archived"] },
+  })
+    .populate("trainer", "name surname")
+    .sort({ approvedAt: -1, createdAt: -1 });
+
+  const combinedPlans = [
+    ...(draft ? [draft] : []),
+    ...history,
+  ];
+
+  res.json({
+    draft,
+    activePlan,
+    history,
+    openRequest,
+    count: combinedPlans.length,
+    plans: combinedPlans,
+  });
 });
 
-// PUT /api/workout-plans/:id — Trainer edits a draft plan
+// PUT /api/workout-plans/:id — Trainer edits a draft plan (§F2)
 exports.updatePlan = asyncHandler(async (req, res) => {
-  const filter = req.user.role === "owner" ? { _id: req.params.id } : { _id: req.params.id, trainer: req.user._id };
-  const plan = await WorkoutPlan.findOne(filter);
+  const plan = await WorkoutPlan.findById(req.params.id);
   if (!plan) throw httpError(404, "Plan not found");
 
-  if (plan.status === "Approved" && req.user.role !== "owner") {
-    throw httpError(400, "Approved plans cannot be modified directly. Generate a new draft instead.");
+  if (plan.status === "Approved") {
+    throw httpError(400, "Approved plans cannot be modified directly. The member must send a new request.");
+  }
+
+  // §F2: Only assigned trainer can edit
+  if (req.user.role !== "trainer" || !plan.trainer || !plan.trainer.equals(req.user._id)) {
+    throw httpError(403, "Access denied. Only the assigned trainer can edit this plan draft.");
+  }
+
+  // §F2: Member must have an Open request
+  const openRequest = await PlanRequest.findOne({
+    member: plan.member,
+    trainer: req.user._id,
+    status: { $in: ["Open", "open"] },
+  });
+  if (!openRequest) {
+    throw httpError(403, "No open plan request from this member. The member must send a request first.");
   }
 
   const { weeklyPlan, notes, splitType } = req.body;
@@ -156,11 +331,25 @@ exports.updatePlan = asyncHandler(async (req, res) => {
   res.json({ plan });
 });
 
-// POST /api/workout-plans/:id/approve — Trainer approves exactly one plan (archives previous active)
+// POST /api/workout-plans/:id/approve — Trainer approves draft plan (§F2, §F3)
 exports.approvePlan = asyncHandler(async (req, res) => {
-  const filter = req.user.role === "owner" ? { _id: req.params.id } : { _id: req.params.id, trainer: req.user._id };
-  const plan = await WorkoutPlan.findOne(filter);
+  const plan = await WorkoutPlan.findById(req.params.id);
   if (!plan) throw httpError(404, "Plan not found");
+
+  // §F2: Only assigned trainer can approve
+  if (req.user.role !== "trainer" || !plan.trainer || !plan.trainer.equals(req.user._id)) {
+    throw httpError(403, "Access denied. Only the assigned trainer can approve this plan.");
+  }
+
+  // §F2: Member must have an Open request
+  const openRequest = await PlanRequest.findOne({
+    member: plan.member,
+    trainer: req.user._id,
+    status: { $in: ["Open", "open"] },
+  });
+  if (!openRequest) {
+    throw httpError(403, "No open plan request from this member. The member must send a request first.");
+  }
 
   // 1. Archive any previous active plan for this member atomically
   const prevActive = await WorkoutPlan.findOne({
@@ -192,10 +381,22 @@ exports.approvePlan = asyncHandler(async (req, res) => {
   plan.approvedAt = new Date();
   plan.approvedBy = req.user._id;
   plan.finalizedAt = new Date();
-
   await plan.save();
 
-  // 3. Record PlanFeedback if draft was modified
+  // 3. Complete the open PlanRequest (§F2)
+  openRequest.status = "Completed";
+  openRequest.completedAt = new Date();
+  openRequest.planId = plan._id;
+  await openRequest.save();
+
+  // 4. §F3: Delete any remaining unapproved drafts for this member
+  await WorkoutPlan.deleteMany({
+    member: plan.member,
+    _id: { $ne: plan._id },
+    status: { $in: ["Draft", "draft", "Discarded", "discarded"] },
+  });
+
+  // 5. Record PlanFeedback if draft was modified
   if (req.body && req.body.diffSummary) {
     await PlanFeedback.create({
       planId: plan._id,

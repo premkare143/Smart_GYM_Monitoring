@@ -684,7 +684,7 @@ class _HealthInformationScreenState extends State<HealthInformationScreen> {
                       ),
                       const SizedBox(height: 12),
                       DropdownButtonFormField<String>(
-                        value: _fitnessLevel,
+                        initialValue: _fitnessLevel,
                         decoration: const InputDecoration(
                           labelText: 'Fitness Level *',
                         ),
@@ -700,7 +700,7 @@ class _HealthInformationScreenState extends State<HealthInformationScreen> {
                       if (isSubmitted) ...[
                         const SizedBox(height: 12),
                         DropdownButtonFormField<String>(
-                          value: _fitnessGoal,
+                          initialValue: _fitnessGoal,
                           decoration: const InputDecoration(
                             labelText: 'Fitness Goal',
                           ),
@@ -715,7 +715,7 @@ class _HealthInformationScreenState extends State<HealthInformationScreen> {
                         ),
                         const SizedBox(height: 12),
                         DropdownButtonFormField<String>(
-                          value: _workoutExperience,
+                          initialValue: _workoutExperience,
                           decoration: const InputDecoration(
                             labelText: 'Workout Experience',
                           ),
@@ -730,7 +730,7 @@ class _HealthInformationScreenState extends State<HealthInformationScreen> {
                         ),
                         const SizedBox(height: 12),
                         DropdownButtonFormField<String>(
-                          value: _dietPreference,
+                          initialValue: _dietPreference,
                           decoration: const InputDecoration(
                             labelText: 'Diet Preference',
                           ),

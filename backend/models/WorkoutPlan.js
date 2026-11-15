@@ -113,6 +113,7 @@ const workoutPlanSchema = new mongoose.Schema(
 );
 
 workoutPlanSchema.index({ member: 1, version: 1 });
+workoutPlanSchema.index({ member: 1, status: 1 });
 
 workoutPlanSchema.set("toJSON", {
   transform: (_doc, ret) => {

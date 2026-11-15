@@ -14,6 +14,7 @@
 | **C4** | Controlled equipment list in exercises and gym config | done | 2026-11-10 17:10 |
 | **B5** | Reminder-style workout view in Member app (Today card, routine, progress) | done | 2026-11-10 17:10 |
 | **REG** | Final regression & acceptance verification | done | 2026-11-10 17:12 |
+| **F1** | Member health edit locked after Owner approval | done | 2026-11-15 12:16 |
 
 ---
 

@@ -5,8 +5,8 @@
 
 | Item ID | Title | Status | Evidence & Test Summary |
 |---|---|---|---|
-| **F1** | Member health edit locked after Owner approval | **partly done** | `ChangeRequest.js` schema updated with `editUnlocked`, `unlockExpiresAt`, `consumedAt`, `resultingHealthVersion`, `areas`. Backend `PUT /api/member/health` unlock check, Owner review update, Flutter unlock banner/editable mode, and `scripts/migrate_v3.js` in progress. |
-| **F2** | Plan generation only after member's request | **not started** | Needs `PlanRequest` model with `Open` / `Completed` lifecycle; server guard (403 on generate/edit/approve without open request); StaffDashboard badge/button lock; Flutter Member app request dialog. |
+| **F1** | Member health edit locked after Owner approval | **VERIFIED** | One-time edit permission lifecycle fully implemented. Owner approve unlocks 7-day window. Member saves via `PUT /api/member/health` creating next version, marks request Completed and locks. Tests pass in `scripts/test_f1_health_unlock.js`. |
+| **F2** | Plan generation only after member's request | **in progress** | Needs `PlanRequest` model with `Open` / `Completed` lifecycle; server guard (403 on generate/edit/approve without open request); StaffDashboard badge/button lock; Flutter Member app request dialog. |
 | **F3** | Remove draft list; keep one draft; delete old drafts | **not started** | Needs `PlanFingerprint` model; permanent deletion of unapproved drafts on generate; keeping last 5 fingerprints; Jaccard comparison against approved plans + 5 fingerprints; single draft UI panel; `scripts/cleanup_drafts.js`. |
 
 ---

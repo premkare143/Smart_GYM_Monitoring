@@ -398,27 +398,45 @@ class _DashboardScreenState extends State<DashboardScreen> with WidgetsBindingOb
 
   Future<void> _showWorkoutPlanChangeDialog(BuildContext context) async {
     final controller = TextEditingController();
+    String selectedKind = 'Change current plan';
+    final kinds = ['New plan', 'Change current plan', 'My goal or health changed'];
     bool submitting = false;
 
     await showDialog(
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setDialogState) => AlertDialog(
-          title: const Text('Request Workout Plan Change'),
+          title: const Text('Request New Workout Plan'),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Text(
-                'Let your personal trainer know why you need a new routine (e.g. injury recovery, new goal, routine too difficult, or want fresh exercise variations).',
+                'Let your personal trainer know your request type and reason.',
                 style: TextStyle(fontSize: 13, color: Colors.black87),
+              ),
+              const SizedBox(height: 12),
+              DropdownButtonFormField<String>(
+                initialValue: selectedKind,
+                decoration: const InputDecoration(
+                  labelText: 'Request Type',
+                  border: OutlineInputBorder(),
+                  contentPadding: EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                ),
+                items: kinds
+                    .map((k) => DropdownMenuItem(value: k, child: Text(k, style: const TextStyle(fontSize: 13))))
+                    .toList(),
+                onChanged: (val) {
+                  if (val != null) setDialogState(() => selectedKind = val);
+                },
               ),
               const SizedBox(height: 12),
               TextField(
                 controller: controller,
                 maxLines: 3,
                 decoration: const InputDecoration(
-                  hintText: 'Enter reason for plan change...',
+                  labelText: 'Note / Reason',
+                  hintText: 'Enter reason or specific guidance for your trainer...',
                   border: OutlineInputBorder(),
                 ),
               ),
@@ -434,26 +452,24 @@ class _DashboardScreenState extends State<DashboardScreen> with WidgetsBindingOb
                   ? null
                   : () async {
                       final reason = controller.text.trim();
-                      if (reason.isEmpty) {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(content: Text('Please enter a reason')),
-                        );
-                        return;
-                      }
                       final messenger = ScaffoldMessenger.of(context);
                       final nav = Navigator.of(ctx);
                       setDialogState(() => submitting = true);
                       try {
-                        await ApiService.createWorkoutPlanChangeRequest(reason);
+                        await ApiService.createPlanRequest(
+                          kind: selectedKind,
+                          note: reason,
+                        );
                         nav.pop();
                         messenger.showSnackBar(
                           const SnackBar(
                             content: Text(
-                              'Workout plan change request sent to your trainer! Your trainer will generate a new routine.',
+                              'Workout plan request sent to your trainer! Your trainer can now generate your plan.',
                             ),
                             backgroundColor: Colors.green,
                           ),
                         );
+                        _refreshAll();
                       } catch (e) {
                         setDialogState(() => submitting = false);
                         messenger.showSnackBar(
@@ -471,6 +487,88 @@ class _DashboardScreenState extends State<DashboardScreen> with WidgetsBindingOb
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  Future<void> _showPlanRequestsSheet(BuildContext context) async {
+    showModalBottomSheet(
+      context: context,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+      ),
+      builder: (ctx) => FutureBuilder<Map<String, dynamic>>(
+        future: ApiService.getMyPlanRequests(),
+        builder: (ctx, snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return const SizedBox(
+              height: 200,
+              child: Center(child: CircularProgressIndicator()),
+            );
+          }
+          if (snapshot.hasError) {
+            return SizedBox(
+              height: 200,
+              child: Center(child: Text('Error: ${snapshot.error}')),
+            );
+          }
+          final requests = (snapshot.data?['requests'] as List<dynamic>?) ?? [];
+          if (requests.isEmpty) {
+            return const SizedBox(
+              height: 180,
+              child: Center(child: Text('No workout plan requests found.')),
+            );
+          }
+          return Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Text(
+                  'My Plan Requests',
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+                ),
+                const SizedBox(height: 12),
+                Flexible(
+                  child: ListView.separated(
+                    shrinkWrap: true,
+                    itemCount: requests.length,
+                    separatorBuilder: (context, index) => const Divider(height: 1),
+                    itemBuilder: (ctx, idx) {
+                      final r = requests[idx] as Map<String, dynamic>;
+                      final status = r['status'] ?? 'Open';
+                      final isOpen = status == 'Open' || status == 'open';
+                      final isCompleted = status == 'Completed' || status == 'completed';
+                      return ListTile(
+                        dense: true,
+                        contentPadding: EdgeInsets.zero,
+                        title: Text(
+                          r['kind'] ?? 'Plan Request',
+                          style: const TextStyle(fontWeight: FontWeight.bold),
+                        ),
+                        subtitle: Text(
+                          '${r['note']?.toString().isNotEmpty == true ? "${r['note']}\n" : ""}Requested: ${r['requestedAt'] != null ? DateTime.tryParse(r['requestedAt'].toString())?.toLocal().toString().split(".")[0] : "-"}',
+                        ),
+                        trailing: Chip(
+                          label: Text(
+                            status,
+                            style: TextStyle(
+                              color: isOpen ? Colors.blue.shade900 : (isCompleted ? Colors.green.shade900 : Colors.grey.shade800),
+                              fontWeight: FontWeight.bold,
+                              fontSize: 11,
+                            ),
+                          ),
+                          backgroundColor: isOpen ? Colors.blue.shade50 : (isCompleted ? Colors.green.shade50 : Colors.grey.shade200),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
       ),
     );
   }
@@ -645,7 +743,13 @@ class _DashboardScreenState extends State<DashboardScreen> with WidgetsBindingOb
                               OutlinedButton.icon(
                                 onPressed: () => _showWorkoutPlanChangeDialog(context),
                                 icon: const Icon(Icons.edit_calendar, size: 18),
-                                label: const Text('Request Workout Plan Change'),
+                                label: const Text('Request new workout plan'),
+                              ),
+                              const SizedBox(height: 6),
+                              OutlinedButton.icon(
+                                onPressed: () => _showPlanRequestsSheet(context),
+                                icon: const Icon(Icons.list_alt, size: 18),
+                                label: const Text('My plan requests'),
                               ),
                             ],
                           ),

@@ -133,6 +133,8 @@ export default function StaffDashboard({ user, onUserChange, onLogout }) {
   const [selectedMember, setSelectedMember] = useState("");
   const [newPlanText, setNewPlanText] = useState("");
   const [newPlanNotes, setNewPlanNotes] = useState("");
+  const [openPlanRequest, setOpenPlanRequest] = useState(null);
+  const [activePlan, setActivePlan] = useState(null);
 
   // Workout Plan Generation & Review State
   const [editingPlan, setEditingPlan] = useState(null);
@@ -189,6 +191,16 @@ export default function StaffDashboard({ user, onUserChange, onLogout }) {
         : `/diet-plans/member/${memberId}`;
       const d = await api(endpoint);
       setPlans(d.plans || []);
+      if (isTrainer) {
+        setOpenPlanRequest(d.openRequest || null);
+        setActivePlan(d.activePlan || null);
+        if (d.draft) {
+          setEditingPlan(d.draft);
+          setTrainerNotesInput(d.draft.notes || "");
+        } else {
+          setEditingPlan(null);
+        }
+      }
     } catch (e) {
       setError(e.message);
     }
@@ -972,20 +984,49 @@ export default function StaffDashboard({ user, onUserChange, onLogout }) {
               <button
                 type="button"
                 onClick={() => handleGeneratePlan(selectedMember)}
-                disabled={aiLoading}
-                style={{ marginLeft: 15, background: "#2e7d32", color: "#fff", fontWeight: "bold", padding: "8px 14px" }}
+                disabled={!openPlanRequest || aiLoading}
+                title={!openPlanRequest ? "No plan request from this member. The member must send a request first." : ""}
+                style={{
+                  marginLeft: 15,
+                  background: openPlanRequest ? "#2e7d32" : "#9e9e9e",
+                  color: "#fff",
+                  fontWeight: "bold",
+                  padding: "8px 14px",
+                  cursor: openPlanRequest ? "pointer" : "not-allowed",
+                }}
               >
                 {aiLoading ? "⏳ Generating New Plan..." : "⚡ Generate New Plan"}
               </button>
             )}
           </div>
 
-          {/* ML Workout Plan Inspector & Interactive Editor (B2, B4, C4) */}
+          {/* Plan Request Notification Banner (§F2) */}
+          {isTrainer && selectedMember && (
+            <div style={{ marginBottom: 15 }}>
+              {openPlanRequest ? (
+                <div style={{ background: "#e3f2fd", border: "1px solid #90caf9", padding: "10px 14px", borderRadius: 4, fontSize: 13, color: "#0d47a1" }}>
+                  🔔 <b>Plan requested:</b> {openPlanRequest.kind || "New plan"} ({openPlanRequest.requestedAt ? new Date(openPlanRequest.requestedAt).toLocaleDateString() : "Pending"})
+                  {openPlanRequest.note && <span> — <em>"{openPlanRequest.note}"</em></span>}
+                </div>
+              ) : (
+                <div style={{ background: "#fff3e0", border: "1px solid #ffe082", padding: "10px 14px", borderRadius: 4, fontSize: 13, color: "#e65100" }}>
+                  🔒 <b>No plan request from this member. The member must send a request first.</b>
+                  {activePlan && (
+                    <div style={{ marginTop: 4, color: "#5d4037" }}>
+                      Locked. The member must send a new request to change this plan.
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* ML Workout Plan Inspector & Interactive Editor — Single Current Draft Panel (§F3) */}
           {isTrainer && editingPlan && (
             <div className="card" style={{ borderLeft: "4px solid #2e7d32", marginBottom: 20 }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                 <h4 style={{ margin: 0, color: "#2e7d32" }}>
-                  Workout Plan Inspector — v{editingPlan.version || 1} ({editingPlan.status?.toUpperCase()})
+                  {editingPlan.status === "Draft" ? "Current Draft" : "Workout Plan Inspector"} — v{editingPlan.version || 1} ({editingPlan.status?.toUpperCase()})
                 </h4>
                 <button type="button" onClick={() => setEditingPlan(null)} style={{ fontSize: 12 }}>
                   ✕ Close Inspector
