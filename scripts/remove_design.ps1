@@ -1,4 +1,4 @@
-﻿# scripts/remove_design.ps1
+# scripts/remove_design.ps1
 # Disables the new presentation design layer for both Flutter Member App and React Web App.
 
 $ErrorActionPreference = "Stop"

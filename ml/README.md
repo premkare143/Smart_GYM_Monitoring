@@ -131,3 +131,8 @@ py ml/src/export_feedback.py
 ```
 This writes `ml/data/processed/trainer_feedback.csv` containing diffs (exercises added, removed, sets/reps adjusted) to retrain candidate weighting.
 
+
+### G2 Note: Injury Mapping & Per-Exercise Sets/Reps/Rest
+- Active injury exclusions use `ml/data/injury_map.json` (hard server-side rule after the model).
+- Recently recovered injuries use a 12-week caution period (`RECOVERED_INJURY_CAUTION_WEEKS = 12`).
+- Because the exercise dataset has no real per-exercise sets/reps/rest labels, those values are composed from exercise attributes (compound/isolation/core), member goal, level, age, BMI, and injury status (not labeled as ML).

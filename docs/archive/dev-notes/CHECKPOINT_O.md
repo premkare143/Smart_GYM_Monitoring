@@ -1,0 +1,3 @@
+Done: Completed O1, O2, O3, O4, O5, and O6 documentation/code (backend config/gym.js, requestGuards.js, Notification/Announcement/WorkoutLog/StreakSummary/DietLog/SupplementLog/WeightLog/AdherenceReport/JobRun models & controllers, OwnerDashboard Details column, MembershipScreen null-safe updates, docs/NOTIFICATIONS.md, docs/PROJECT_FINAL_STATUS.md).
+Next: Run DB scripts (fix_memberships.js, dedupe_requests.js, fix_stuck_requests.js) and live emulator checks on host with active MongoDB.
+Restart: MongoDB, backend (cd backend; npm start), ML (C:\Users\PREM\AppData\Local\Python\bin\python.exe -m uvicorn ml.api.app:app --port 8000), React (cd frontend; npm start).

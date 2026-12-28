@@ -57,7 +57,8 @@ exports.getMyPlanRequests = asyncHandler(async (req, res) => {
 
 // GET /api/workout-plans/requests/member/:memberId — trainer or owner views member's plan requests
 exports.getMemberPlanRequests = asyncHandler(async (req, res) => {
-  const member = await User.findById(req.params.memberId);
+  const memberId = req.params.memberId || req.params.id;
+  const member = await User.findById(memberId);
   if (!member) throw httpError(404, "Member not found");
 
   if (req.user.role === "trainer" && (!member.assignedTrainer || !member.assignedTrainer.equals(req.user._id))) {
@@ -75,13 +76,16 @@ exports.getMemberPlanRequests = asyncHandler(async (req, res) => {
 
 // POST /api/workout-plans/generate/:memberId — Trainer clicks "Generate New Plan" (§F2, §F3)
 exports.generatePlan = asyncHandler(async (req, res) => {
-  const { memberId } = req.params;
+  const memberId = req.params.memberId || req.params.id;
   const member = await User.findById(memberId);
   if (!member || member.role !== "member") {
     throw httpError(404, "Member not found");
   }
 
-  // §F2: Verify access: must be assigned trainer (Owner and other trainers cannot generate)
+  // §F2, P3: Owner has read-only access to plans
+  if (req.user.role === "owner") {
+    throw httpError(403, "Owner has read-only access to plans.");
+  }
   if (req.user.role !== "trainer" || !member.assignedTrainer || !member.assignedTrainer.equals(req.user._id)) {
     throw httpError(403, "Access denied. You can only generate plans for your assigned members.");
   }
@@ -213,11 +217,20 @@ exports.generatePlan = asyncHandler(async (req, res) => {
     throw httpError(503, "Recommendation service is not running. Please start the ML microservice on port 8000.");
   }
 
+  // 3b. Hard server-side injury day replacement & varied sets/reps/rest
+  const { replaceInjuredDays } = require("../helper/workoutSafety");
+  const safeRes = replaceInjuredDays(mlResponse.weeklyPlan, memberSnapshot.injuries, {
+    goal: memberSnapshot.fitnessGoal,
+    fitnessLevel: memberSnapshot.fitnessLevel,
+    age: memberSnapshot.age,
+  });
+
   // 4. Compute next version number based on approved history
   const maxVersion = approvedPlans.length > 0 ? Math.max(...approvedPlans.map(p => p.version || 1)) : 0;
   const nextVersion = maxVersion + 1;
 
   // 5. Create NEW single WorkoutPlan document (status = "Draft", isActive = false)
+  const notesParts = [mlResponse.varietyNote, safeRes.injuryNote].filter(Boolean);
   const newPlan = await WorkoutPlan.create({
     member: member._id,
     trainer: req.user._id,
@@ -234,8 +247,8 @@ exports.generatePlan = asyncHandler(async (req, res) => {
     varietyNote: mlResponse.varietyNote || null,
     isActive: false,
     splitType: mlResponse.splitType || "Push / Pull / Legs",
-    weeklyPlan: mlResponse.weeklyPlan,
-    notes: mlResponse.varietyNote || "",
+    weeklyPlan: safeRes.days,
+    notes: notesParts.join(" | "),
   });
 
   const populated = await WorkoutPlan.findById(newPlan._id)
@@ -247,7 +260,8 @@ exports.generatePlan = asyncHandler(async (req, res) => {
 
 // GET /api/workout-plans/member/:memberId — Trainer/Owner views member's draft, active plan, history and request status (§F3)
 exports.getPlansForMember = asyncHandler(async (req, res) => {
-  const member = await User.findById(req.params.memberId);
+  const memberId = req.params.memberId || req.params.id;
+  const member = await User.findById(memberId);
   if (!member) throw httpError(404, "Member not found");
 
   if (req.user.role === "trainer" && (!member.assignedTrainer || !member.assignedTrainer.equals(req.user._id))) {
@@ -300,6 +314,9 @@ exports.getPlansForMember = asyncHandler(async (req, res) => {
 
 // PUT /api/workout-plans/:id — Trainer edits a draft plan (§F2)
 exports.updatePlan = asyncHandler(async (req, res) => {
+  if (req.user.role === "owner") {
+    throw httpError(403, "Owner has read-only access to plans.");
+  }
   const plan = await WorkoutPlan.findById(req.params.id);
   if (!plan) throw httpError(404, "Plan not found");
 
@@ -333,6 +350,9 @@ exports.updatePlan = asyncHandler(async (req, res) => {
 
 // POST /api/workout-plans/:id/approve — Trainer approves draft plan (§F2, §F3)
 exports.approvePlan = asyncHandler(async (req, res) => {
+  if (req.user.role === "owner") {
+    throw httpError(403, "Owner has read-only access to plans.");
+  }
   const plan = await WorkoutPlan.findById(req.params.id);
   if (!plan) throw httpError(404, "Plan not found");
 
@@ -516,17 +536,42 @@ exports.markProgress = asyncHandler(async (req, res) => {
 });
 
 // GET /api/workout-plans — Owner views all plans
-exports.getAllPlans = asyncHandler(async (_req, res) => {
-  const plans = await WorkoutPlan.find({})
+exports.getAllPlans = asyncHandler(async (req, res) => {
+  const filter = req.user.role === "trainer"
+    ? { trainer: req.user._id, status: { $in: ["Approved", "approved", "Archived", "archived"] } }
+    : {};
+  const plans = await WorkoutPlan.find(filter)
     .populate("member", "name surname userId")
     .populate("trainer", "name surname userId")
-    .sort({ createdAt: -1 });
-  res.json({ count: plans.length, plans });
+    .sort({ approvedAt: -1, createdAt: -1 });
+
+  // P3/Q2: Owner sees draft existence/status only (no unapproved draft content)
+  const sanitized = plans.map((p) => {
+    const obj = p.toJSON();
+    if (req.user.role === "owner" && ["Draft", "draft", "pending", "under_review"].includes(obj.status)) {
+      return {
+        _id: obj._id,
+        member: obj.member,
+        trainer: obj.trainer,
+        version: obj.version,
+        status: "Draft in progress",
+        source: obj.source,
+        healthRecordVersion: obj.healthRecordVersion,
+        createdAt: obj.createdAt,
+        isDraftPlaceholder: true,
+      };
+    }
+    return obj;
+  });
+  res.json({ count: sanitized.length, plans: sanitized });
 });
 
 // Fallback legacy methods for existing tests
 exports.getMyPlan = exports.getMyApprovedPlan;
 exports.createPlan = asyncHandler(async (req, res) => {
+  if (req.user.role === "owner") {
+    throw httpError(403, "Owner has read-only access to plans.");
+  }
   const { memberId, weeklyPlan, notes } = req.body;
   if (!memberId) throw httpError(400, "memberId is required");
   const plan = await WorkoutPlan.create({

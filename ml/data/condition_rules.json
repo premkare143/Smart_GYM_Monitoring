@@ -1,0 +1,29 @@
+{
+  "diabetes": {
+    "description": "Soft limits for diabetes management: prefer lower carbs/higher fiber and avoid added sugars.",
+    "avoidKeywords": ["sugar", "jaggery", "gur", "honey", "syrup", "candy", "sweet", "mithai", "jam", "jelly", "soft drink", "soda", "maida", "white bread"],
+    "maxCarbsPer100g": 55,
+    "minFiberPreference": true,
+    "proteinFactor": 1.0
+  },
+  "hypertension": {
+    "description": "Soft limits for hypertension: avoid high-sodium pickles, papad, processed/canned foods.",
+    "avoidKeywords": ["pickle", "achaar", "papad", "salt", "namkeen", "chips", "salted", "cured", "bacon", "sausage", "instant noodle", "soy sauce"],
+    "proteinFactor": 1.0
+  },
+  "kidney": {
+    "description": "Soft limits for kidney conditions: moderate protein target and avoid high-sodium processed items.",
+    "avoidKeywords": ["pickle", "papad", "salt", "processed", "protein powder", "creatine"],
+    "proteinFactor": 0.75,
+    "maxProteinPerKg": 0.8
+  },
+  "high cholesterol": {
+    "description": "Soft limits for dyslipidemia/high cholesterol: limit high saturated fat items.",
+    "avoidKeywords": ["ghee", "butter", "cream", "lard", "deep fried", "pakora", "samosa", "bacon", "sausage"],
+    "maxFatPer100g": 20
+  },
+  "thyroid": {
+    "description": "Soft note for thyroid conditions: balanced iodine/selenium and avoid excessive soy.",
+    "avoidKeywords": ["soy chunk", "raw cabbage"]
+  }
+}

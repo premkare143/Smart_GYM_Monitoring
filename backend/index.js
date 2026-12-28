@@ -23,6 +23,10 @@ app.use("/api/diet-plans", require("./routes/dietPlanRoutes"));
 app.use("/api/assignments", require("./routes/assignmentRoutes"));
 app.use("/api/documents", require("./routes/documentRoutes"));
 app.use("/api/recommendations", require("./routes/recommendationRoutes"));
+app.use("/api/memberships", require("./routes/membershipRoutes"));
+app.use("/api/notifications", require("./routes/notificationRoutes"));
+app.use("/api/adherence", require("./routes/adherenceRoutes"));
+app.use("/api/handovers", require("./routes/handoverRoutes"));
 
 app.use(notFound);
 app.use(errorHandler);
@@ -39,11 +43,15 @@ if (require.main === module) {
       initGridFS(); // initialise GridFS bucket after mongoose connects
       return seedOwner();
     })
-    .then(() =>
+    .then(async () => {
+      const { ensureDefaultPlans, syncAllMembershipStatuses } = require("./controllers/membershipController");
+      await ensureDefaultPlans();
+      await syncAllMembershipStatuses();
+      setInterval(() => syncAllMembershipStatuses().catch(() => {}), 60 * 60 * 1000);
       app.listen(process.env.PORT || 5000, () =>
         console.log(`Server running on port ${process.env.PORT || 5000}`),
-      ),
-    )
+      );
+    })
     .catch((e) => {
       console.error(e.message);
       process.exit(1);

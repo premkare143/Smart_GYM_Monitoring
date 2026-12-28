@@ -4,6 +4,8 @@ import '../providers/auth_provider.dart';
 import '../providers/member_provider.dart';
 import '../services/api_service.dart';
 import '../utils/constants.dart';
+import 'diet_plan_screen.dart';
+import 'membership_screen.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
@@ -691,6 +693,53 @@ class _DashboardScreenState extends State<DashboardScreen> with WidgetsBindingOb
                       const Text('Diet Plan:',
                           style: TextStyle(fontWeight: FontWeight.bold)),
                       Text(_planStatus(dietPlan)),
+                      const SizedBox(height: 8),
+                      Card(
+                        elevation: 1,
+                        child: Padding(
+                          padding: const EdgeInsets.all(14),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Text(
+                                'Diet Plan & Requests',
+                                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
+                              ),
+                              const SizedBox(height: 6),
+                              if (member?['assignedDietitian'] == null)
+                                const Text('Dietitian not assigned yet.')
+                              else
+                                Wrap(
+                                  spacing: 8,
+                                  children: [
+                                    ElevatedButton(
+                                      onPressed: () {
+                                        Navigator.push(
+                                          context,
+                                          MaterialPageRoute(
+                                            builder: (_) => const DietPlanScreen(),
+                                          ),
+                                        ).then((_) => _refreshAll());
+                                      },
+                                      child: const Text('Request diet plan / View Diet'),
+                                    ),
+                                    OutlinedButton(
+                                      onPressed: () {
+                                        Navigator.push(
+                                          context,
+                                          MaterialPageRoute(
+                                            builder: (_) => const MembershipScreen(),
+                                          ),
+                                        ).then((_) => _refreshAll());
+                                      },
+                                      child: const Text('Membership & Payments'),
+                                    ),
+                                  ],
+                                ),
+                            ],
+                          ),
+                        ),
+                      ),
                       const Divider(height: 24),
                       Card(
                         elevation: 1,

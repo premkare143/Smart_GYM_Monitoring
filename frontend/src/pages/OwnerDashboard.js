@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { api, viewFileBlob } from "../api";
+import PaymentsPanel from "../components/PaymentsPanel";
 
 const QUESTIONS = [
   "What is your mother's maiden name?",
@@ -17,7 +18,9 @@ const TABS = [
   ["change_requests", "Change Requests"],
   ["reassignments", "Pending Reassignments"],
   ["plans", "Workout & Diet Plans"],
+  ["handovers", "Handovers"],
   ["time_slots", "Time Slots"],
+  ["payments", "Payments"],
 ];
 
 const DAYS = [
@@ -119,6 +122,8 @@ export default function OwnerDashboard({ user, onLogout }) {
   const [planType, setPlanType] = useState("workout");
   const [workoutPlans, setWorkoutPlans] = useState([]);
   const [dietPlans, setDietPlans] = useState([]);
+  const [supplementPlans, setSupplementPlans] = useState([]);
+  const [handovers, setHandovers] = useState([]);
 
   // Time Slots state
   const [timeSlots, setTimeSlots] = useState([]);
@@ -142,9 +147,13 @@ export default function OwnerDashboard({ user, onLogout }) {
           api("/owner/health-requests?status=pending").catch(() => ({ count: 0 })),
           api("/owner/pending-reassignments").catch(() => ({ count: 0 })),
         ]);
+        const pendingIds = new Set();
+        for (const r of [...(crData.requests || []), ...(hrData.requests || [])]) {
+          if (r?._id) pendingIds.add(String(r._id));
+        }
         setCounts({
           ...dashCounts,
-          pendingChangeRequests: (crData.count || 0) + (hrData.count || 0),
+          pendingChangeRequests: pendingIds.size,
           pendingReassignments: reassignData.count || 0,
         });
       } else if (tab === "trainer" || tab === "dietitian" || tab === "member") {
@@ -164,10 +173,12 @@ export default function OwnerDashboard({ user, onLogout }) {
           api("/owner/users?role=trainer"),
           api("/owner/users?role=dietitian"),
         ]);
-        const combined = [
-          ...(crRes.requests || []),
-          ...(hrRes.requests || []).map((r) => ({ ...r, type: "health" })),
-        ].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+        // Deduplicate by _id so health requests returned by both endpoints appear exactly ONCE
+        const byId = new Map();
+        for (const r of [...(crRes.requests || []), ...(hrRes.requests || []).map((x) => ({ ...x, type: "health" }))]) {
+          if (r?._id) byId.set(String(r._id), r);
+        }
+        const combined = Array.from(byId.values()).sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
         setChangeRequests(combined);
         setStaff({ trainers: tRes.users || [], dietitians: dRes.users || [] });
       } else if (tab === "reassignments") {
@@ -179,12 +190,17 @@ export default function OwnerDashboard({ user, onLogout }) {
         setPendingReassigns(reRes.members || []);
         setStaff({ trainers: tRes.users || [], dietitians: dRes.users || [] });
       } else if (tab === "plans") {
-        const [wRes, dRes] = await Promise.all([
+        const [wRes, dRes, sRes] = await Promise.all([
           api("/workout-plans"),
           api("/diet-plans"),
+          api("/diet-plans/supplements/all"),
         ]);
         setWorkoutPlans(wRes.plans || []);
         setDietPlans(dRes.plans || []);
+        setSupplementPlans(sRes.supplements || []);
+      } else if (tab === "handovers") {
+        const hRes = await api("/handovers");
+        setHandovers(hRes.handovers || []);
       } else if (tab === "time_slots") {
         const [slotsRes, tRes] = await Promise.all([
           api("/owner/time-slots"),
@@ -398,7 +414,7 @@ export default function OwnerDashboard({ user, onLogout }) {
   };
 
   // ── Change Requests Workflow ─────────────────────────────────────────────────
-  const approveChangeRequest = (cr) => {
+  const approveChangeRequest = async (cr) => {
     if (cr.type === "health") {
       setActiveModal({
         type: "approve_health_cr",
@@ -406,6 +422,18 @@ export default function OwnerDashboard({ user, onLogout }) {
         editedValues: { ...(cr.proposedValues || {}) },
         decisionNote: "",
       });
+      return;
+    }
+    if (cr.type === "personal") {
+      try {
+        await api(`/assignments/change-requests/${cr._id}/approve`, "PUT", {
+          decisionNote: "Approved by owner.",
+        });
+        setMsg("Personal information edit request approved (unlocked for 7 days).");
+        await load();
+      } catch (e) {
+        setError(e.message);
+      }
       return;
     }
     const list = cr.type === "trainer" ? staff.trainers : staff.dietitians;
@@ -595,6 +623,8 @@ export default function OwnerDashboard({ user, onLogout }) {
 
       {error && <p className="error">{error}</p>}
       {msg && <p className="ok">{msg}</p>}
+
+      {tab === "payments" && <PaymentsPanel />}
 
       {/* Generated credentials modal/card */}
       {creds && (
@@ -1020,33 +1050,41 @@ export default function OwnerDashboard({ user, onLogout }) {
                 <th>Member</th>
                 <th>Request Type</th>
                 <th>Reason</th>
-                <th>Current Assignee</th>
-                <th>New Assignee</th>
+                <th>Details</th>
                 <th>Status</th>
                 <th>Actions</th>
               </tr>
             </thead>
             <tbody>
-              {changeRequests.map((cr) => (
+              {changeRequests.map((cr) => {
+                const unlockStatus =
+                  cr.type === "health" || cr.type === "personal"
+                    ? cr.consumedAt
+                      ? "Used"
+                      : cr.editUnlocked
+                      ? `Unlocked until ${cr.unlockExpiresAt ? new Date(cr.unlockExpiresAt).toLocaleDateString() : "-"}`
+                      : cr.status?.toLowerCase() === "expired"
+                      ? "Expired"
+                      : "Waiting"
+                    : null;
+                return (
                 <tr key={cr._id}>
                   <td>{cr.createdAt ? new Date(cr.createdAt).toLocaleDateString() : "-"}</td>
                   <td>{fullName(cr.member)} ({cr.member?.userId})</td>
                   <td><b>{cr.type?.toUpperCase()}</b></td>
                   <td>{cr.reason}</td>
                   <td>
-                    {cr.type === "health" ? (
-                      <span style={{ fontSize: 12 }}>Health Record v{cr.member?.healthRecordVersion || 1}</span>
+                    {cr.type === "health" || cr.type === "personal" ? (
+                      <div style={{ fontSize: 12 }}>
+                        <div>{cr.type === "health" ? `Health Record v${cr.member?.healthRecordVersion || 1}` : "Personal info"}</div>
+                        {cr.areas && <div>Areas: {Array.isArray(cr.areas) ? cr.areas.join(", ") : String(cr.areas)}</div>}
+                        <div>Permission: {unlockStatus}</div>
+                      </div>
                     ) : (
-                      fullName(cr.oldAssignee)
-                    )}
-                  </td>
-                  <td>
-                    {cr.type === "health" ? (
-                      <span style={{ fontSize: 11, color: "#1565c0" }}>
-                        {cr.proposedValues ? Object.entries(cr.proposedValues).map(([k, v]) => `${k}: ${v}`).join(", ") : "Proposed updates"}
-                      </span>
-                    ) : (
-                      cr.newAssignee ? fullName(cr.newAssignee) : "-"
+                      <div style={{ fontSize: 12 }}>
+                        <div>Current: {fullName(cr.oldAssignee)}</div>
+                        <div>New: {cr.newAssignee ? fullName(cr.newAssignee) : "-"}</div>
+                      </div>
                     )}
                   </td>
                   <td>
@@ -1066,7 +1104,7 @@ export default function OwnerDashboard({ user, onLogout }) {
                           onClick={() => approveChangeRequest(cr)}
                           style={{ background: "#2e7d32", color: "#fff", borderColor: "#2e7d32" }}
                         >
-                          Approve...
+                          Approve
                         </button>
                         <button
                           onClick={() => rejectChangeRequest(cr)}
@@ -1080,10 +1118,11 @@ export default function OwnerDashboard({ user, onLogout }) {
                     )}
                   </td>
                 </tr>
-              ))}
+                );
+              })}
               {changeRequests.length === 0 && (
                 <tr>
-                  <td colSpan="8" style={{ textAlign: "center", padding: 20 }}>
+                  <td colSpan="7" style={{ textAlign: "center", padding: 20 }}>
                     No change requests in this status
                   </td>
                 </tr>
@@ -1167,23 +1206,34 @@ export default function OwnerDashboard({ user, onLogout }) {
         </>
       )}
 
-      {/* ── TAB 7: WORKOUT & DIET PLANS ── */}
+      {/* ── TAB 7: WORKOUT & DIET PLANS (READ-ONLY) ── */}
       {tab === "plans" && (
         <>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-            <h3>Plans Review</h3>
+            <div>
+              <h3>Workout & Diet Plans</h3>
+              <p style={{ fontSize: 13, color: "#555", margin: "2px 0 8px 0" }}>
+                Owner view is read-only. Plans are approved by the assigned trainer or dietitian.
+              </p>
+            </div>
             <div className="subnav">
               <button
                 className={planType === "workout" ? "active" : ""}
                 onClick={() => setPlanType("workout")}
               >
-                Workout Plans ({workoutPlans.length})
+                Workout plans ({workoutPlans.length})
               </button>
               <button
                 className={planType === "diet" ? "active" : ""}
                 onClick={() => setPlanType("diet")}
               >
-                Diet Plans ({dietPlans.length})
+                Diet plans ({dietPlans.length})
+              </button>
+              <button
+                className={planType === "supplements" ? "active" : ""}
+                onClick={() => setPlanType("supplements")}
+              >
+                Supplement lists ({supplementPlans.length})
               </button>
             </div>
           </div>
@@ -1191,57 +1241,90 @@ export default function OwnerDashboard({ user, onLogout }) {
           <table>
             <thead>
               <tr>
-                <th>Created Date</th>
                 <th>Member</th>
-                <th>Staff ({planType === "workout" ? "Trainer" : "Dietitian"})</th>
+                <th>Staff</th>
+                <th>Version</th>
                 <th>Status</th>
-                <th>Plan Details</th>
-                <th>Actions</th>
+                <th>Approved On</th>
+                <th>Source</th>
+                <th>Health Record</th>
+                <th>View</th>
               </tr>
             </thead>
             <tbody>
-              {(planType === "workout" ? workoutPlans : dietPlans).map((p) => (
-                <tr key={p._id}>
-                  <td>{p.createdAt ? new Date(p.createdAt).toLocaleDateString() : "-"}</td>
-                  <td>{fullName(p.member)} ({p.member?.userId})</td>
-                  <td>
-                    {planType === "workout" ? fullName(p.trainer) : fullName(p.dietitian)}
+              {(planType === "workout" ? workoutPlans : planType === "diet" ? dietPlans : supplementPlans).map((p) => {
+                const staffObj = planType === "workout" ? p.trainer : (planType === "diet" ? p.dietitian : p.dietitianId);
+                const approvedDate = p.approvedAt || p.finalizedAt || p.createdAt;
+                const isDraft = p.isDraftPlaceholder || p.status === "Draft in progress";
+                return (
+                  <tr key={p._id}>
+                    <td>{fullName(p.member)} ({p.member?.userId || "-"})</td>
+                    <td>{isDraft ? `Draft in progress by ${fullName(staffObj)}` : fullName(staffObj)}</td>
+                    <td>{p.version ? `v${p.version}` : "-"}</td>
+                    <td><span className={`badge ${p.status}`}>{p.status}</span></td>
+                    <td>{isDraft ? "-" : (approvedDate ? new Date(approvedDate).toLocaleDateString() : "-")}</td>
+                    <td>{p.source || "-"}</td>
+                    <td>v{p.healthRecordVersion || 1}</td>
+                    <td>
+                      {isDraft ? (
+                        <span style={{ fontSize: 12, color: "#777" }}>Draft (hidden)</span>
+                      ) : (
+                        <button onClick={() => setActiveModal({ type: "plan_view", plan: p, planType })}>
+                          View
+                        </button>
+                      )}
+                    </td>
+                  </tr>
+                );
+              })}
+              {(planType === "workout" ? workoutPlans : planType === "diet" ? dietPlans : supplementPlans).length === 0 && (
+                <tr>
+                  <td colSpan="8" style={{ textAlign: "center", padding: 20 }}>
+                    No records yet
                   </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </>
+      )}
+
+      {/* ── HANDOVERS TAB (READ-ONLY) ── */}
+      {tab === "handovers" && (
+        <>
+          <h3>Handovers (Read-Only Snapshots)</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Member</th>
+                <th>Kind</th>
+                <th>From Staff</th>
+                <th>To Staff</th>
+                <th>Reason</th>
+                <th>View</th>
+              </tr>
+            </thead>
+            <tbody>
+              {handovers.map((h) => (
+                <tr key={h._id}>
+                  <td>{h.asOfDate ? new Date(h.asOfDate).toLocaleDateString() : "-"}</td>
+                  <td>{fullName(h.memberId)} ({h.memberId?.userId || "-"})</td>
+                  <td>{String(h.kind || "").toUpperCase()}</td>
+                  <td>{fullName(h.fromStaffId)}</td>
+                  <td>{fullName(h.toStaffId)}</td>
+                  <td>{h.reason || "-"}</td>
                   <td>
-                    <span className={`badge ${p.status}`}>
-                      {p.status}
-                    </span>
-                  </td>
-                  <td>
-                    <button
-                      onClick={() => setActiveModal({ type: "plan_view", plan: p, planType })}
-                    >
-                      View Details ({planType === "workout" ? `${p.weeklyPlan?.length || 0} Days` : `${p.meals?.length || 0} Meals`})
+                    <button onClick={() => setActiveModal({ type: "plan_view", plan: { member: h.memberId, status: "Read-only snapshot", notes: h.reason, ...h.content }, planType: "handover" })}>
+                      View
                     </button>
-                  </td>
-                  <td className="actions">
-                    {p.status !== "approved" && (
-                      <button
-                        onClick={() => updatePlanStatus(p._id, planType, "approved")}
-                        style={{ background: "#2e7d32", color: "#fff", borderColor: "#2e7d32" }}
-                      >
-                        Approve Plan
-                      </button>
-                    )}
-                    {p.status === "pending" && (
-                      <button
-                        onClick={() => updatePlanStatus(p._id, planType, "under_review")}
-                      >
-                        Mark Under Review
-                      </button>
-                    )}
                   </td>
                 </tr>
               ))}
-              {(planType === "workout" ? workoutPlans : dietPlans).length === 0 && (
+              {handovers.length === 0 && (
                 <tr>
-                  <td colSpan="6" style={{ textAlign: "center", padding: 20 }}>
-                    No {planType} plans created yet
+                  <td colSpan="7" style={{ textAlign: "center", padding: 20 }}>
+                    No handover records yet
                   </td>
                 </tr>
               )}
@@ -2007,17 +2090,64 @@ export default function OwnerDashboard({ user, onLogout }) {
 
             {activeModal.planType === "diet" && (
               <div>
-                <h4>Daily Meal Plan</h4>
-                {activeModal.plan.meals?.map((m, idx) => (
-                  <div key={idx} style={{ background: "#f8f9fa", padding: 10, borderRadius: 4, marginBottom: 8 }}>
-                    <b>{m.mealType?.toUpperCase()} ({m.time || "Scheduled"})</b>
-                    {m.items?.map((it, itIdx) => (
-                      <div key={itIdx} style={{ fontSize: 13, marginLeft: 10 }}>
-                        • {it.food}: {it.portion} ({it.calories || 0} kcal, {it.protein || 0}g protein)
+                <h4>Weekly Diet Plan (Read-Only)</h4>
+                {activeModal.plan.targets && (
+                  <p style={{ fontSize: 13 }}>
+                    Target: {activeModal.plan.targets.dailyCalories} kcal | P {activeModal.plan.targets.dailyProteinG}g · C {activeModal.plan.targets.dailyCarbsG}g · F {activeModal.plan.targets.dailyFatG}g
+                  </p>
+                )}
+                {(activeModal.plan.days || []).map((d, dIdx) => (
+                  <div key={dIdx} style={{ background: "#f8f9fa", padding: 10, borderRadius: 4, marginBottom: 8 }}>
+                    <b>{d.day} — {d.totalCalories} kcal (P {d.totalProteinG}g / C {d.totalCarbsG}g / F {d.totalFatG}g)</b>
+                    {(d.meals || []).map((m, mIdx) => (
+                      <div key={mIdx} style={{ fontSize: 13, marginLeft: 10, marginTop: 4 }}>
+                        <b>{m.mealName} ({m.mealTime || "Scheduled"}) — {m.totalCalories} kcal</b>
+                        {(m.items || []).map((it, itIdx) => (
+                          <div key={itIdx} style={{ marginLeft: 10 }}>
+                            • {it.food}: {it.quantityGrams || it.portion || "-"}g ({it.calories || 0} kcal, P {it.proteinG ?? it.protein ?? 0}g)
+                          </div>
+                        ))}
                       </div>
                     ))}
                   </div>
                 ))}
+                {(!activeModal.plan.days || activeModal.plan.days.length === 0) &&
+                  (activeModal.plan.meals || []).map((m, idx) => (
+                    <div key={idx} style={{ background: "#f8f9fa", padding: 10, borderRadius: 4, marginBottom: 8 }}>
+                      <b>{m.mealName || m.mealType} ({m.mealTime || m.time || "Scheduled"})</b>
+                      {(m.items || []).map((it, itIdx) => (
+                        <div key={itIdx} style={{ fontSize: 13, marginLeft: 10 }}>
+                          • {it.food}: {it.quantityGrams || it.portion} ({it.calories || 0} kcal, {it.proteinG ?? it.protein ?? 0}g protein)
+                        </div>
+                      ))}
+                    </div>
+                  ))}
+              </div>
+            )}
+
+            {activeModal.planType === "supplements" && (
+              <div>
+                <h4>Supplement Suggestions (Read-Only)</h4>
+                {activeModal.plan.consultDoctor && (
+                  <p style={{ color: "#c62828", fontWeight: "bold" }}>
+                    {activeModal.plan.doctorMessage || "Please consult your doctor or dietitian before taking supplements."}
+                  </p>
+                )}
+                {(activeModal.plan.items || []).map((it, idx) => (
+                  <div key={idx} style={{ background: "#f8f9fa", padding: 8, borderRadius: 4, marginBottom: 6 }}>
+                    <b>{it.name}</b> — {it.reason}
+                    <div style={{ fontSize: 12, color: "#555" }}>Dose: {it.doseRange} | When: {it.whenToTake}</div>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {activeModal.planType === "handover" && (
+              <div style={{ fontSize: 13 }}>
+                <h4>Handover Snapshot (Read-Only)</h4>
+                <pre style={{ maxHeight: 350, overflow: "auto", background: "#f5f5f5", padding: 10 }}>
+                  {JSON.stringify(activeModal.plan, null, 2)}
+                </pre>
               </div>
             )}
           </div>

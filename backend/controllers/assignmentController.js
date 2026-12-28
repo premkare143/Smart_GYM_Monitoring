@@ -6,6 +6,7 @@ const WorkoutPlan = require("../models/WorkoutPlan");
 const DietPlan = require("../models/DietPlan");
 const { asyncHandler, httpError } = require("../helper/utils");
 const { autoAssignDietitian } = require("./memberController");
+const { createHandoverSnapshot } = require("../helper/handover");
 
 // ── Owner: Change Requests ────────────────────────────────────────────────────
 
@@ -34,6 +35,19 @@ exports.approveChangeRequest = asyncHandler(async (req, res) => {
     status: { $in: ["pending", "Pending"] },
   });
   if (!cr) throw httpError(404, "Change request not found or already decided");
+
+  // Handle permission-only requests (personal / health) — unlock for 7 days, no replacement staff needed
+  if (cr.type === "personal" || cr.type === "health") {
+    const days = 7;
+    cr.status = "Approved";
+    cr.editUnlocked = true;
+    cr.unlockExpiresAt = new Date(Date.now() + days * 24 * 60 * 60 * 1000);
+    cr.decidedBy = req.user._id;
+    cr.decidedAt = new Date();
+    cr.decisionNote = req.body.decisionNote || "Approved by owner.";
+    await cr.save();
+    return res.json({ message: `${cr.type} edit permission approved`, changeRequest: cr });
+  }
 
   const { newAssigneeId } = req.body;
   if (!newAssigneeId) throw httpError(400, "newAssigneeId is required");
@@ -65,6 +79,14 @@ exports.approveChangeRequest = asyncHandler(async (req, res) => {
       toDate: new Date(),
       reason: `Change request approved: ${cr.reason}`,
       changeRequest: cr._id,
+    });
+    await createHandoverSnapshot({
+      memberId: member._id,
+      kind: cr.type,
+      fromStaffId: oldPersonId,
+      toStaffId: newPerson._id,
+      requestId: cr._id,
+      reason: `Change request approved: ${cr.reason}`,
     });
   }
 
@@ -237,6 +259,13 @@ exports.confirmReassignment = asyncHandler(async (req, res) => {
       timeSlot: role === "trainer" ? member.assignedTimeSlot : undefined,
       fromDate: member.createdAt,
       toDate: new Date(),
+      reason: `${role} left the gym — reassigned by owner`,
+    });
+    await createHandoverSnapshot({
+      memberId: member._id,
+      kind: role,
+      fromStaffId: oldPersonId,
+      toStaffId: newPerson._id,
       reason: `${role} left the gym — reassigned by owner`,
     });
   }

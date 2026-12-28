@@ -1,0 +1,26 @@
+{
+  "description": "Indian non-veg diet ALLOWLIST policy. Only listed animal flesh classes are permitted; all other animal flesh and organ meats are classified as other_meat and excluded for everyone.",
+  "allowed": {
+    "chicken": ["chicken", "hen", "poultry", "murgh", "murg", "broiler"],
+    "goat": ["goat", "mutton", "bakra", "bakri", "chevon"],
+    "sheep": ["sheep", "lamb", "bhed"],
+    "fish": ["fish", "machli", "macchi", "rohu", "hilsa", "ilish", "pomfret", "paplet", "mackerel", "bangda", "sardine", "tuna", "salmon", "surmai", "bombil", "katla", "catla", "tilapia", "rawas", "basa", "cod", "trout", "anchovy"],
+    "seafood": ["prawn", "shrimp", "jhinga", "crab", "kekda", "squid", "calamari", "lobster", "mussel", "oyster", "clam", "shellfish", "scallop"]
+  },
+  "egg_allowed_keywords": ["egg", "anda", "omlet", "omelet", "omelette", "poultry", "hen"],
+  "banned_keywords": [
+    "beef", "veal", "calf", "mithun", "pork", "ham", "bacon", "sausage", "salami", "pepperoni",
+    "buffalo", "rabbit", "hare", "venison", "deer", "camel", "horse", "turkey", "duck", "goose",
+    "quail", "quial", "frog", "snail", "game", "kangaroo", "bison", "boar", "wild boar", "emu", "ostrich"
+  ],
+  "organ_keywords": [
+    "brain", "tongue", "lungs", "lung", "heart", "liver", "tripe", "spleen", "kidneys", "kidney",
+    "tube", "intestine", "testis", "stomach", "gizzard", "offal", "blood"
+  ],
+  "ambiguous_meat_keywords": [
+    "meat curry", "mixed meat", "minced meat", "keema", "red meat", "processed meat", "canned meat", "meat meal"
+  ],
+  "allowed_non_veg_sources": ["veg", "egg", "dairy", "chicken", "goat", "sheep", "fish", "seafood"],
+  "allowed_veg_sources": ["veg", "dairy"],
+  "allowed_vegan_sources": ["veg"]
+}

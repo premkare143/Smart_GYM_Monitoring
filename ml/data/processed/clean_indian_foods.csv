@@ -1,619 +1,539 @@
-name,name_hindi,category,energy_kcal,protein_g,fat_g,carbs_g,fiber_g,is_veg,is_vegan,is_non_veg,is_dairy,is_egg
-"Goat, shoulder, meat",,Animal Meat,188.0,20.3,11.9,0.0,0.0,False,False,True,False,False
-"Goat, chops",,Animal Meat,136.0,20.4,6.0,0.0,0.0,False,False,True,False,False
-"Goat, legs",,Animal Meat,160.0,22.1,7.9,0.0,0.0,False,False,True,False,False
-"Goat, brain",,Animal Meat,127.0,13.8,8.1,0.0,0.0,False,False,True,False,False
-"Goat, tongue",,Animal Meat,189.0,16.6,13.7,0.0,0.0,False,False,True,False,False
-"Goat, lungs",,Animal Meat,96.0,16.9,3.1,0.0,0.0,False,False,True,False,False
-"Goat, heart",,Animal Meat,118.0,19.4,4.4,0.0,0.0,False,False,True,False,False
-"Goat, liver",,Animal Meat,126.0,20.3,4.9,0.0,0.0,False,False,True,False,False
-"Goat, tripe",,Animal Meat,92.0,15.4,3.4,0.0,0.0,False,False,True,False,False
-"Goat, spleen",,Animal Meat,96.0,18.4,2.4,0.0,0.0,False,False,True,False,False
-"Goat, kidneys",,Animal Meat,89.0,15.6,2.9,0.0,0.0,False,False,True,False,False
-"Goat, tube (small intestine)",,Animal Meat,125.0,12.9,8.3,0.0,0.0,False,False,True,False,False
-"Goat, testis",,Animal Meat,71.0,12.3,2.4,0.0,0.0,False,False,True,False,False
-"Sheep, shoulder",,Animal Meat,201.0,18.2,14.3,0.0,0.0,False,False,True,False,False
-"Sheep, chops",,Animal Meat,119.0,18.0,5.2,0.0,0.0,False,False,True,False,False
-"Sheep, leg",,Animal Meat,164.0,21.4,8.7,0.0,0.0,False,False,True,False,False
-"Sheep, brain",,Animal Meat,118.0,13.1,7.3,0.0,0.0,False,False,True,False,False
-"Sheep, tongue",,Animal Meat,187.0,16.6,13.5,0.0,0.0,False,False,True,False,False
-"Sheep, lungs",,Animal Meat,87.0,16.1,2.4,0.0,0.0,False,False,True,False,False
-"Sheep, heart",,Animal Meat,106.0,18.2,3.7,0.0,0.0,False,False,True,False,False
-"Sheep, liver",,Animal Meat,134.0,22.3,4.9,0.0,0.0,False,False,True,False,False
-"Sheep, tripe",,Animal Meat,104.0,16.8,4.0,0.0,0.0,False,False,True,False,False
-"Sheep, spleen",,Animal Meat,92.0,16.0,3.0,0.0,0.0,False,False,True,False,False
-"Sheep, kidneys",,Animal Meat,92.0,16.2,2.9,0.0,0.0,False,False,True,False,False
-"Beef, shoulder",,Animal Meat,212.0,20.6,14.6,0.0,0.0,False,False,True,False,False
-"Beef, chops",,Animal Meat,140.0,19.8,6.7,0.0,0.0,False,False,True,False,False
-"Beef, round (leg)",,Animal Meat,157.0,22.6,7.4,0.0,0.0,False,False,True,False,False
-"Beef, brain",,Animal Meat,125.0,10.6,9.3,0.0,0.0,False,False,True,False,False
-"Beef, tongue",,Animal Meat,175.0,15.6,12.6,0.0,0.0,False,False,True,False,False
-"Beef, lungs",,Animal Meat,84.0,15.7,2.3,0.0,0.0,False,False,True,False,False
-"Beef, heart",,Animal Meat,103.0,17.7,3.6,0.0,0.0,False,False,True,False,False
-"Beef, liver",,Animal Meat,119.0,20.7,4.0,0.0,0.0,False,False,True,False,False
-"Beef, tripe",,Animal Meat,76.0,13.1,2.5,0.0,0.0,False,False,True,False,False
-"Beef, spleen",,Animal Meat,90.0,17.4,2.2,0.0,0.0,False,False,True,False,False
-"Beef, kidneys",,Animal Meat,105.0,17.1,4.0,0.0,0.0,False,False,True,False,False
-"Calf, shoulder",,Animal Meat,151.0,21.0,7.5,0.0,0.0,False,False,True,False,False
-"Calf, chops",,Animal Meat,125.0,22.5,3.9,0.0,0.0,False,False,True,False,False
-"Calf, round (leg)",,Animal Meat,147.0,21.1,6.9,0.0,0.0,False,False,True,False,False
-"Calf, brain",,Animal Meat,107.0,9.8,7.6,0.0,0.0,False,False,True,False,False
-"Calf, tongue",,Animal Meat,176.0,17.8,11.8,0.0,0.0,False,False,True,False,False
-"Calf, heart",,Animal Meat,110.0,18.8,3.8,0.0,0.0,False,False,True,False,False
-"Calf, liver",,Animal Meat,120.0,21.0,4.0,0.0,0.0,False,False,True,False,False
-"Calf, spleen",,Animal Meat,91.0,17.7,2.1,0.0,0.0,False,False,True,False,False
-"Calf, kidneys",,Animal Meat,92.0,15.2,3.5,0.0,0.0,False,False,True,False,False
-"Mithun, shoulder",,Animal Meat,176.0,19.1,11.1,0.0,0.0,False,False,True,False,False
-"Mithun, chops",,Animal Meat,128.0,18.2,6.1,0.0,0.0,False,False,True,False,False
-"Mithun, round (leg)",,Animal Meat,116.0,19.6,4.1,0.0,0.0,False,False,True,False,False
-"Pork, shoulder",,Animal Meat,237.0,17.4,18.8,0.0,0.0,False,False,True,False,False
-"Pork, chops",,Animal Meat,179.0,19.4,11.3,0.0,0.0,False,False,True,False,False
-"Pork, ham",,Animal Meat,240.0,18.8,18.6,0.0,0.0,False,False,True,False,False
-"Pork, lungs",,Animal Meat,86.0,15.1,2.7,0.0,0.0,False,False,True,False,False
-"Pork, heart",,Animal Meat,109.0,16.3,4.9,0.0,0.0,False,False,True,False,False
-"Pork, liver",,Animal Meat,116.0,19.9,3.9,0.0,0.0,False,False,True,False,False
-"Pork, stomach",,Animal Meat,131.0,15.4,7.8,0.0,0.0,False,False,True,False,False
-"Pork, spleen",,Animal Meat,85.0,15.1,2.7,0.0,0.0,False,False,True,False,False
-"Pork, kidneys",,Animal Meat,91.0,14.3,3.6,0.0,0.0,False,False,True,False,False
-"Pork, tube (small intestine)",,Animal Meat,140.0,15.0,9.0,0.0,0.0,False,False,True,False,False
-"Hare, shoulder",,Animal Meat,144.0,21.1,6.6,0.0,0.0,False,False,True,False,False
-"Hare, chops",,Animal Meat,106.0,20.6,2.5,0.0,0.0,False,False,True,False,False
-"Hare, leg",,Animal Meat,120.0,20.5,4.2,0.0,0.0,False,False,True,False,False
-"Rabbit, shoulder",,Animal Meat,152.0,20.0,8.0,0.0,0.0,False,False,True,False,False
-"Rabbit, chops",,Animal Meat,135.0,22.6,4.9,0.0,0.0,False,False,True,False,False
-"Rabbit, leg",,Animal Meat,140.0,21.3,6.0,0.0,0.0,False,False,True,False,False
-Beef Muscle,गोमांस,Animal Meat,114.0,22.6,2.6,0.0,0.0,False,False,True,False,False
-Buffalo Meat,भैंस का मांस,Animal Meat,86.0,18.7,0.9,0.0,0.0,False,False,True,False,False
-Egg Hen,अंडा,Animal Meat,173.0,13.3,13.3,0.0,0.0,False,False,True,False,False
-Goat Meat (Mutton),बकरे का मांस,Animal Meat,118.0,21.4,3.6,0.0,0.0,False,False,True,False,False
-Liver Goat,बकरे का कलेजा,Animal Meat,107.0,18.5,3.5,0.5,0.0,False,False,True,False,False
-Liver Sheep,भेड़ का कलेजा,Animal Meat,150.0,19.3,7.5,1.3,0.0,False,False,True,False,False
-Mutton Muscle,मटन,Animal Meat,194.0,18.5,13.3,0.0,0.0,False,False,True,False,False
-Pork Muscle,सूअर का मांस,Animal Meat,114.0,18.7,4.4,0.0,0.0,False,False,True,False,False
-Venison (Deer),हिरण का मांस,Animal Meat,97.0,21.4,1.3,0.0,0.0,False,False,True,False,False
-BEEF meal,,Animal Meat,410.0,79.2,10.3,0.2,0.5,False,False,True,False,False
-"Amaranth seed, black",Ramdana,Cereals and Millets,356.0,14.6,5.7,60.0,7.0,True,True,False,False,False
-"Amaranth seed, pale brown",Ramdana,Cereals and Millets,356.0,13.3,5.6,61.5,7.5,True,True,False,False,False
-Bajra,Bajra,Cereals and Millets,348.0,11.0,5.4,61.8,11.5,True,True,False,False,False
-Barley,Jau,Cereals and Millets,316.0,10.9,1.3,61.3,15.6,True,True,False,False,False
-Jowar,Jowar,Cereals and Millets,334.0,10.0,1.7,67.7,10.2,True,True,False,False,False
-"Maize, dry",Makka,Cereals and Millets,334.0,8.8,3.8,64.8,12.2,True,True,False,False,False
-"Maize, tender, local",Makka,Cereals and Millets,120.0,3.6,1.4,22.7,3.7,True,True,False,False,False
-"Maize, tender, sweet",Makka,Cereals and Millets,97.0,4.2,1.4,16.4,3.3,True,True,False,False,False
-Quinoa,,Cereals and Millets,328.0,13.1,5.5,53.6,14.7,True,True,False,False,False
-Ragi,Ragi,Cereals and Millets,321.0,7.2,1.9,66.8,11.2,True,True,False,False,False
-Rice flakes,Poha,Cereals and Millets,354.0,7.4,1.1,76.8,3.5,True,True,False,False,False
-Rice puffed,Muramure,Cereals and Millets,362.0,7.5,1.6,77.7,2.6,True,True,False,False,False
-"Rice, raw, brown",Chawal,Cereals and Millets,354.0,9.2,1.2,74.8,4.4,True,True,False,False,False
-"Rice, parboiled, milled",Usna chawal,Cereals and Millets,352.0,7.8,0.6,77.2,3.7,True,True,False,False,False
-"Rice, raw, milled",Chawal,Cereals and Millets,356.0,7.9,0.5,78.2,2.8,True,True,False,False,False
-Samai,Shavan,Cereals and Millets,346.0,10.1,3.9,65.5,7.7,True,True,False,False,False
-Varagu,,Cereals and Millets,332.0,8.9,2.5,66.2,6.4,True,True,False,False,False
-"Wheat flour, refined",Maida,Cereals and Millets,352.0,10.4,0.8,74.3,2.8,True,True,False,False,False
-"Wheat flour, atta",Atta,Cereals and Millets,320.0,10.6,1.5,64.2,11.4,True,True,False,False,False
-"Wheat, whole",Gehun,Cereals and Millets,322.0,10.6,1.5,64.7,11.2,True,True,False,False,False
-"Wheat, bulgur",Dalia,Cereals and Millets,342.0,10.8,1.4,69.1,8.8,True,True,False,False,False
-"Wheat, semolina",Gehun suji,Cereals and Millets,334.0,11.4,0.7,68.4,9.7,True,True,False,False,False
-"Wheat, vermicelli",Siwain,Cereals and Millets,333.0,9.7,0.5,70.4,9.3,True,True,False,False,False
-"Wheat, vermicelli, roasted",Siwain,Cereals and Millets,340.0,10.4,0.5,71.4,9.6,True,True,False,False,False
-Italian Millet (Kangni),कंगनी,Cereals and Millets,331.0,12.3,4.3,60.9,8.0,True,True,False,False,False
-Rice Parboiled Hand-pounded,उसना चावल,Cereals and Millets,349.0,8.5,0.6,77.4,0.6,True,True,False,False,False
-Rice Raw Hand-pounded,कच्चा चावल (हाथ कूटा),Cereals and Millets,346.0,7.5,1.0,76.7,0.6,True,True,False,False,False
-Rice Bran,चावल की भूसी,Cereals and Millets,393.0,13.5,16.2,48.4,4.3,True,True,False,False,False
-Sanwa Millet (Barnyard),सांवा,Cereals and Millets,307.0,6.2,2.2,65.5,9.8,True,True,False,False,False
-Oats,जई,Cereals and Millets,374.0,13.6,7.6,62.8,3.7,True,True,False,False,False
-"Chillies, green-1",Hara Mirchi,Condiments and Spices,46.0,2.6,0.7,6.3,4.9,True,True,False,False,False
-"Chillies, green-2",Hara Mirchi,Condiments and Spices,40.0,2.3,0.8,5.3,5.1,True,True,False,False,False
-"Chillies, green-3",Hara Mirchi,Condiments and Spices,40.0,2.4,0.8,5.2,5.1,True,True,False,False,False
-"Chillies, green-4",Hara Mirchi,Condiments and Spices,45.0,2.3,0.7,6.6,4.2,True,True,False,False,False
-"Chillies, green-5",Hara Mirchi,Condiments and Spices,43.0,2.0,0.7,6.6,4.0,True,True,False,False,False
-"Chillies, green-6",Hara Mirchi,Condiments and Spices,42.0,3.0,0.6,5.3,5.2,True,True,False,False,False
-"Chillies, green-7",Hara Mirchi,Condiments and Spices,39.0,2.1,0.6,5.6,5.0,True,True,False,False,False
-"Chillies, green - all varieties",Hara Mirchi,Condiments and Spices,42.0,2.4,0.7,5.9,4.8,True,True,False,False,False
-Coriander leaves,Hara dhania,Condiments and Spices,31.0,3.5,0.7,1.9,4.7,True,True,False,False,False
-Curry leaves,Gandhela,Condiments and Spices,64.0,7.4,1.1,4.5,16.8,True,True,False,False,False
-"Garlic, big clove",Lehsan,Condiments and Spices,124.0,6.9,0.2,21.9,5.2,True,True,False,False,False
-"Garlic, small clove",Lehsan,Condiments and Spices,123.0,6.8,0.1,21.8,5.5,True,True,False,False,False
-"Garlic, single clove, Kashmir",Lehsan,Condiments and Spices,125.0,6.1,0.2,23.5,4.0,True,True,False,False,False
-"Ginger, fresh",Adrak,Condiments and Spices,55.0,2.2,0.8,9.0,5.4,True,True,False,False,False
-Mango ginger,Aam adhrak,Condiments and Spices,42.0,1.4,0.7,7.0,4.7,True,True,False,False,False
-Mint leaves,Pudina,Condiments and Spices,37.0,4.7,0.7,2.4,5.9,True,True,False,False,False
-"Onion, big",Pyaz,Condiments and Spices,48.0,1.5,0.2,9.6,2.5,True,True,False,False,False
-"Onion, small",Pyaaz Kali,Condiments and Spices,57.0,1.8,0.2,11.6,1.2,True,True,False,False,False
-Asafoetida,Hing,Condiments and Spices,332.0,6.3,1.3,72.0,5.1,True,True,False,False,False
-"Cardamom, green",Elaychi,Condiments and Spices,255.0,8.1,2.6,47.8,23.1,True,True,False,False,False
-"Cardamom, black",Badi elaychi,Condiments and Spices,271.0,6.7,2.8,52.5,23.5,True,True,False,False,False
-"Chillies, red",Mirchi,Condiments and Spices,237.0,12.7,6.4,29.5,31.1,True,True,False,False,False
-Cloves,Lavang,Condiments and Spices,187.0,5.9,8.4,18.7,34.5,True,True,False,False,False
-Coriander seeds,Dhania,Condiments and Spices,269.0,10.7,17.5,13.0,44.8,True,True,False,False,False
-Cumin seeds,Jira,Condiments and Spices,304.0,13.9,16.6,22.6,30.4,True,True,False,False,False
-Fenugreek seeds,Methi,Condiments and Spices,235.0,25.4,5.7,10.6,47.5,True,True,False,False,False
-Mace,Avithri,Condiments and Spices,356.0,6.2,24.4,26.5,20.3,True,True,False,False,False
-Nutmeg,Jaiphal,Condiments and Spices,464.0,6.3,36.5,27.6,12.0,True,True,False,False,False
-Omum,Ajwan,Condiments and Spices,357.0,15.9,21.1,24.5,20.6,True,True,False,False,False
-Pippali,Pipli,Condiments and Spices,217.0,10.5,2.3,35.7,34.1,True,True,False,False,False
-"Pepper, black",Kalimirchi,Condiments and Spices,217.0,10.1,2.7,36.2,33.2,True,True,False,False,False
-Poppy seeds,Postdana,Condiments and Spices,423.0,20.3,30.4,12.4,26.7,True,True,False,False,False
-Turmeric powder,Haldi,Condiments and Spices,281.0,7.7,5.0,49.2,21.4,True,True,False,False,False
-ARISITHIPPILI,,Condiments and Spices,329.0,13.2,47.0,58.4,5.2,True,True,False,False,False
-Coconut Oil,नारियल तेल,Edible Oils and Fats,900.0,0.0,100.0,0.0,0.0,True,True,False,False,False
-Gingelly Oil (Sesame),तिल तेल,Edible Oils and Fats,900.0,0.0,100.0,0.0,0.0,True,True,False,False,False
-Mustard Oil,सरसों तेल,Edible Oils and Fats,900.0,0.0,100.0,0.0,0.0,True,True,False,False,False
-Sunflower Oil,सूरजमुखी तेल,Edible Oils and Fats,900.0,0.0,100.0,0.0,0.0,True,True,False,False,False
-"Egg, poultry, whole, raw",,Egg and Egg Products,135.0,13.3,9.2,0.0,0.0,False,False,True,False,True
-"Egg, poultry, white, raw",,Egg and Egg Products,45.0,10.8,0.1,0.0,0.0,False,False,True,False,True
-"Egg, poultry, yolk, raw",,Egg and Egg Products,297.0,15.7,26.3,0.0,0.0,False,False,True,False,True
-"Egg, poultry, whole, boiled",,Egg and Egg Products,148.0,13.4,10.5,0.0,0.0,False,False,True,False,True
-"Egg, poultry, white, boiled",,Egg and Egg Products,53.0,12.4,0.3,0.0,0.0,False,False,True,False,True
-"Egg, poultry, yolk, boiled",,Egg and Egg Products,308.0,16.1,27.5,0.0,0.0,False,False,True,False,True
-"Egg, poultry, omlet",,Egg and Egg Products,170.0,16.5,11.6,0.0,0.0,False,False,True,False,True
-"Egg, country hen, whole, raw",,Egg and Egg Products,168.0,13.1,13.0,0.0,0.0,False,False,True,False,True
-"Egg, country hen, whole, boiled",,Egg and Egg Products,183.0,14.4,14.1,0.0,0.0,False,False,True,False,True
-"Egg, country hen, omlet",,Egg and Egg Products,204.0,14.8,16.3,0.0,0.0,False,False,True,False,True
-"Egg, duck, whole, boiled",,Egg and Egg Products,176.0,13.8,13.6,0.0,0.0,False,False,True,False,True
-"Egg, duck, whole, raw",,Egg and Egg Products,182.0,14.6,13.8,0.0,0.0,False,False,True,False,True
-"Egg, duck, whole, omlet",,Egg and Egg Products,192.0,15.1,14.8,0.0,0.0,False,False,True,False,True
-"Egg, quial, whole, raw",,Egg and Egg Products,152.0,12.4,11.5,0.0,0.0,False,False,True,False,True
-"Egg, quial, whole, boiled",,Egg and Egg Products,155.0,13.0,11.5,0.0,0.0,False,False,True,False,True
-"Bengal gram, dal",,,0.0,0.0,5.3,0.0,0.0,True,True,False,False,False
-"Bengal gram, whole",,,0.0,0.0,5.1,0.0,0.0,True,True,False,False,False
-"Black gram, dal",,,0.0,0.0,1.7,0.0,0.0,True,True,False,False,False
-"Black gram, whole",,,0.0,0.0,1.6,0.0,0.0,True,True,False,False,False
-"Cowpea, brown",,,0.0,0.0,1.1,0.0,0.0,True,True,False,False,False
-"Cowpea, white",,,0.0,0.0,1.1,0.0,0.0,True,True,False,False,False
-"Field bean, black",,,0.0,0.0,0.9,0.0,0.0,True,True,False,False,False
-"Field bean, brown",,,0.0,0.0,1.0,0.0,0.0,True,True,False,False,False
-"Field bean, white",,,0.0,0.0,0.9,0.0,0.0,True,True,False,False,False
-"Green gram, dal",,,0.0,0.0,1.4,0.0,0.0,True,True,False,False,False
-"Green gram, whole",,,0.0,0.0,1.1,0.0,0.0,True,True,False,False,False
-"Horse gram, whole",,,0.0,0.0,0.6,0.0,0.0,True,True,False,False,False
-Lentil dal,,,0.0,0.0,0.8,0.0,0.0,True,True,False,False,False
-"Lentil whole, brown",,,0.0,0.0,0.6,0.0,0.0,True,True,False,False,False
-"Lentil whole, yellowish",,,0.0,0.0,0.6,0.0,0.0,True,True,False,False,False
-Moth bean,,,0.0,0.0,1.8,0.0,0.0,True,True,False,False,False
-"Peas, dry",,,0.0,0.0,1.9,0.0,0.0,True,True,False,False,False
-"Rajmah, black",,,0.0,0.0,1.6,0.0,0.0,True,True,False,False,False
-"Rajmah, brown",,,0.0,0.0,1.7,0.0,0.0,True,True,False,False,False
-"Rajmah, red",,,0.0,0.0,1.8,0.0,0.0,True,True,False,False,False
-"Red gram, dal",,,0.0,0.0,1.6,0.0,0.0,True,True,False,False,False
-"Red gram, whole",,,0.0,0.0,1.4,0.0,0.0,True,True,False,False,False
-Ricebean,,,0.0,0.0,0.7,0.0,0.0,True,True,False,False,False
-"Soya bean, brown",,,0.0,0.0,19.8,0.0,0.0,True,True,False,False,False
-"Soya bean, white",,,0.0,0.0,19.4,0.0,0.0,True,True,False,False,False
-Agathi leaves,,,0.0,0.0,1.4,0.0,0.0,True,True,False,False,False
-"Amaranth leaves, green",,,0.0,0.0,0.7,0.0,0.0,True,True,False,False,False
-"Amaranth leaves, red mix",,,0.0,0.0,0.6,0.0,0.0,True,True,False,False,False
-"Amaranth leaves, red and green mix",,,0.0,0.0,0.5,0.0,0.0,True,True,False,False,False
-"Amaranth spinosus, leaves, green mix",,,0.0,0.0,0.4,0.0,0.0,True,True,False,False,False
-"Amaranth spinosus, leaves, red and green mix",,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False
-Basella leaves,,,0.0,0.0,0.5,0.0,0.0,True,True,False,False,False
-Bathua leaves,,,0.0,0.0,0.4,0.0,0.0,True,True,False,False,False
-Beet greens,,,0.0,0.0,0.8,0.0,0.0,True,True,False,False,False
-"Betel leaves, big (kolkata)",,,0.0,0.0,0.8,0.0,0.0,True,True,False,False,False
-"Betel leaves, small",,,0.0,0.0,0.8,0.0,0.0,True,True,False,False,False
-Brussels sprouts,,,0.0,0.0,0.5,0.0,0.0,True,True,False,False,False
-"Cabbage, Chinese",,,0.0,0.0,0.1,0.0,0.0,True,True,False,False,False
-"Cabbage, collard greens",,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False
-"Cabbage, green",,,0.0,0.0,0.1,0.0,0.0,True,True,False,False,False
-"Cabbage, violet",,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False
-Cauliflower leaves,,,0.0,0.0,0.4,0.0,0.0,True,True,False,False,False
-"Colocasia leaves, green",,,0.0,0.0,1.4,0.0,0.0,True,True,False,False,False
-Drumstick leaves,,,0.0,0.0,1.6,0.0,0.0,True,True,False,False,False
-Fenugreek leaves,,,0.0,0.0,0.8,0.0,0.0,True,True,False,False,False
-Garden cress,,,0.0,0.0,0.8,0.0,0.0,True,True,False,False,False
-"Gogu leaves, green",,,0.0,0.0,1.1,0.0,0.0,True,True,False,False,False
-"Gogu leaves, red",,,0.0,0.0,1.1,0.0,0.0,True,True,False,False,False
-"Knol-Khol, leaves",,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False
-Lettuce,,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False
-Mustard leaves,,,0.0,0.0,0.5,0.0,0.0,True,True,False,False,False
-Pak Choi leaves,,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False
-Parsley,,,0.0,0.0,1.1,0.0,0.0,True,True,False,False,False
-Ponnaganni,,,0.0,0.0,0.7,0.0,0.0,True,True,False,False,False
-"Pumpkin leaves, tender",,,0.0,0.0,0.7,0.0,0.0,True,True,False,False,False
-Radish leaves,,,0.0,0.0,0.5,0.0,0.0,True,True,False,False,False
-Rumex leaves,,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False
-Spinach,,,0.0,0.0,0.6,0.0,0.0,True,True,False,False,False
-"Tamarind leaves, tender",,,0.0,0.0,0.5,0.0,0.0,True,True,False,False,False
-Ash gourd,,,0.0,0.0,0.1,0.0,0.0,True,True,False,False,False
-"Bamboo shoot, tender",,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False
-"Bean scarlet, tender",,,0.0,0.0,1.0,0.0,0.0,True,True,False,False,False
-"Bitter gourd, jagged, teeth ridges, elongate",,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False
-"Bitter gourd, jagged, teeth ridges, short",,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False
-"Bitter gourd, jagged, smooth ridges, elongate",,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False
-"Bottle gourd, elongate, pale green",,,0.0,0.0,0.1,0.0,0.0,True,True,False,False,False
-"Bottle gourd, round, pale green",,,0.0,0.0,0.1,0.0,0.0,True,True,False,False,False
-"Bottle gourd, elongate, dark green",,,0.0,0.0,0.1,0.0,0.0,True,True,False,False,False
-Brinjal-1,,,0.0,0.0,0.4,0.0,0.0,True,True,False,False,False
-Brinjal-2,,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False
-Brinjal-3,,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False
-Brinjal-4,,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False
-Brinjal-5,,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False
-Brinjal-6,,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False
-Brinjal-7,,,0.0,0.0,0.4,0.0,0.0,True,True,False,False,False
-Brinjal-8,,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False
-Brinjal-9,,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False
-Brinjal-10,,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False
-Brinjal-11,,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False
-Brinjal-12,,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False
-Brinjal-13,,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False
-Brinjal-14,,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False
-Brinjal-15,,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False
-Brinjal-16,,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False
-Brinjal-17,,,0.0,0.0,0.4,0.0,0.0,True,True,False,False,False
-Brinjal-18,,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False
-Brinjal-19,,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False
-Brinjal-20,,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False
-Brinjal-21,,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False
-Brinjal - all varieties,,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False
-Broad beans,,,0.0,0.0,0.1,0.0,0.0,True,True,False,False,False
-"Capsicum, green",,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False
-"Capsicum, red",,,0.0,0.0,0.5,0.0,0.0,True,True,False,False,False
-"Capsicum, yellow",,,0.0,0.0,0.4,0.0,0.0,True,True,False,False,False
-Cauliflower,,,0.0,0.0,0.4,0.0,0.0,True,True,False,False,False
-Celery stalk,,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False
-Cho-cho-marrow,,,0.0,0.0,0.1,0.0,0.0,True,True,False,False,False
-Cluster beans,,,0.0,0.0,0.4,0.0,0.0,True,True,False,False,False
-"Colocasia, stem, black",,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False
-"Colocasia, stem, green",,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False
-"Corn, Baby",,,0.0,0.0,1.3,0.0,0.0,True,True,False,False,False
-"Cucumber, green, elongate",,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False
-"Cucumber, green, short",,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False
-"Cucumber, orange, round",,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False
-Drumstick,,,0.0,0.0,0.1,0.0,0.0,True,True,False,False,False
-"Field beans, tender, broad",,,0.0,0.0,0.6,0.0,0.0,True,True,False,False,False
-"Field beans, tender, lean",,,0.0,0.0,0.6,0.0,0.0,True,True,False,False,False
-"French beans, country",,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False
-"French beans, hybrid",,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False
-"Jack fruit, raw",,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False
-"Jack fruit, seed, mature",,,0.0,0.0,0.4,0.0,0.0,True,True,False,False,False
-Knol - Khol,,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False
-"Kovai, big",,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False
-"Kovai, small",,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False
-Ladies finger,,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False
-"Mango, green, raw",,,0.0,0.0,0.1,0.0,0.0,True,True,False,False,False
-"Onion, stalk",,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False
-"Papaya, raw",,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False
-Parwar,,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False
-"Peas, fresh",,,0.0,0.0,0.1,0.0,0.0,True,True,False,False,False
-"Plantain, flower",,,0.0,0.0,0.6,0.0,0.0,True,True,False,False,False
-"Plantain, green",,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False
-"Plantain, stem",,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False
-"Pumpkin, green, cylindrical",,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False
-"Pumpkin, orange, round",,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False
-"Red gram, tender, fresh",,,0.0,0.0,0.9,0.0,0.0,True,True,False,False,False
-Ridge gourd,,,0.0,0.0,0.1,0.0,0.0,True,True,False,False,False
-"Ridge gourd, smooth skin",,,0.0,0.0,0.1,0.0,0.0,True,True,False,False,False
-"Snake gourd, long, pale green",,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False
-"Snake gourd, long, dark green",,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False
-"Snake gourd, short",,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False
-"Tinda, tender",,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False
-"Tomato, green",,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False
-"Tomato, ripe, hybrid",,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False
-"Tomato, ripe, local",,,0.0,0.0,0.5,0.0,0.0,True,True,False,False,False
-"Zucchini, green",,,0.0,0.0,0.5,0.0,0.0,True,True,False,False,False
-"Zucchini, yellow",,,0.0,0.0,0.4,0.0,0.0,True,True,False,False,False
-"Apple, big",,,0.0,0.0,0.6,0.0,0.0,True,True,False,False,False
-"Apple, green",,,0.0,0.0,0.5,0.0,0.0,True,True,False,False,False
-"Apple, small",,,0.0,0.0,0.5,0.0,0.0,True,True,False,False,False
-"Apple, small, Kashmir",,,0.0,0.0,0.6,0.0,0.0,True,True,False,False,False
-"Apricot, dried",,,0.0,0.0,0.7,0.0,0.0,True,True,False,False,False
-"Apricot, processed",,,0.0,0.0,0.6,0.0,0.0,True,True,False,False,False
-Avocado fruit,,,0.0,0.0,13.9,0.0,0.0,True,True,False,False,False
-Bael fruit,,,0.0,0.0,0.6,0.0,0.0,True,True,False,False,False
-"Banana, ripe, montham",,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False
-"Banana, ripe, poovam",,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False
-"Banana, ripe, red",,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False
-"Banana, ripe, robusta",,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False
-Black berry,,,0.0,0.0,0.6,0.0,0.0,True,True,False,False,False
-"Cherries, red",,,0.0,0.0,0.5,0.0,0.0,True,True,False,False,False
-"Currants, black",,,0.0,0.0,0.5,0.0,0.0,True,True,False,False,False
-Custard apple,,,0.0,0.0,0.7,0.0,0.0,True,True,False,False,False
-"Dates, dry, pale brown",,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False
-"Dates, dry, dark brown",,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False
-"Dates, processed",,,0.0,0.0,0.4,0.0,0.0,True,True,False,False,False
-Fig,,,0.0,0.0,0.4,0.0,0.0,True,True,False,False,False
-Goosberry,,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False
-"Grapes, seeded, round, black",,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False
-"Grapes, seeded, round, green",,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False
-"Grapes, seeded, round, red",,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False
-"Grapes, seedless, oval, black",,,0.0,0.0,0.5,0.0,0.0,True,True,False,False,False
-"Grapes, seedless, round, green",,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False
-"Grapes, seedless, round, black",,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False
-"Guava, white flesh",,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False
-"Guava, pink flesh",,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False
-"Jack fruit, ripe",,,0.0,0.0,0.1,0.0,0.0,True,True,False,False,False
-"Jambu fruit, ripe",,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False
-Karonda fruit,,,0.0,0.0,1.7,0.0,0.0,True,True,False,False,False
-"Lemon, juice",,,0.0,0.0,0.8,0.0,0.0,True,True,False,False,False
-"Lime, sweet, pulp",,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False
-Litchi,,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False
-"Mango, ripe, banganapalli",,,0.0,0.0,0.6,0.0,0.0,True,True,False,False,False
-"Mango, ripe, gulabkhas",,,0.0,0.0,0.5,0.0,0.0,True,True,False,False,False
-"Mango, ripe, himsagar",,,0.0,0.0,0.5,0.0,0.0,True,True,False,False,False
-"Mango, ripe, kesar",,,0.0,0.0,0.6,0.0,0.0,True,True,False,False,False
-"Mango, ripe, neelam",,,0.0,0.0,0.6,0.0,0.0,True,True,False,False,False
-"Mango, ripe, paheri",,,0.0,0.0,0.6,0.0,0.0,True,True,False,False,False
-"Mango, ripe, totapari",,,0.0,0.0,0.5,0.0,0.0,True,True,False,False,False
-Mangosteen,,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False
-Manila tamarind,,,0.0,0.0,1.1,0.0,0.0,True,True,False,False,False
-"Musk melon, orange flesh",,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False
-"Musk melon, yellow flesh",,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False
-"Orange, pulp",,,0.0,0.0,0.1,0.0,0.0,True,True,False,False,False
-"Palm fruit, tender",,,0.0,0.0,0.1,0.0,0.0,True,True,False,False,False
-"Papaya, ripe",,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False
-Peach,,,0.0,0.0,0.4,0.0,0.0,True,True,False,False,False
-Pear,,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False
-Phalsa,,,0.0,0.0,0.1,0.0,0.0,True,True,False,False,False
-Pineapple,,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False
-Plum,,,0.0,0.0,0.4,0.0,0.0,True,True,False,False,False
-"Pomegranate, maroon seeds",,,0.0,0.0,0.1,0.0,0.0,True,True,False,False,False
-Pummelo,,,0.0,0.0,0.4,0.0,0.0,True,True,False,False,False
-"Raisins, dried, black",,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False
-"Raisins, dried, golden",,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False
-Rambutan,,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False
-Sapota,,,0.0,0.0,1.3,0.0,0.0,True,True,False,False,False
-Soursop,,,0.0,0.0,0.9,0.0,0.0,True,True,False,False,False
-Star fruit,,,0.0,0.0,0.4,0.0,0.0,True,True,False,False,False
-Strawberry,,,0.0,0.0,0.6,0.0,0.0,True,True,False,False,False
-"Tamarind, pulp",,,0.0,0.0,0.1,0.0,0.0,True,True,False,False,False
-"Water melon, dark green (sugar baby)",,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False
-"Water melon, pale green",,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False
-Wood Apple,,,0.0,0.0,3.6,0.0,0.0,True,True,False,False,False
-Zizyphus,,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False
-Beet root,,,0.0,0.0,0.1,0.0,0.0,True,True,False,False,False
-"Carrot, orange",,,0.0,0.0,0.5,0.0,0.0,True,True,False,False,False
-"Carrot, red",,,0.0,0.0,0.5,0.0,0.0,True,True,False,False,False
-Colocasia,,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False
-Lotus root,,,0.0,0.0,0.9,0.0,0.0,True,True,False,False,False
-"Potato, brown skin, big",,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False
-"Potato, brown skin, small",,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False
-"Potato, red skin",,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False
-"Radish, elongate, red skin",,,0.0,0.0,0.1,0.0,0.0,True,True,False,False,False
-"Radish, elongate, white skin",,,0.0,0.0,0.1,0.0,0.0,True,True,False,False,False
-"Radish, round, red skin",,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False
-"Radish, round, white skin",,,0.0,0.0,0.1,0.0,0.0,True,True,False,False,False
-"Sweet potato, brown skin",,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False
-"Sweet potato, pink skin",,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False
-Tapioca,,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False
-Water Chestnut,,,0.0,0.0,0.4,0.0,0.0,True,True,False,False,False
-"Yam, elephant",,,0.0,0.0,0.1,0.0,0.0,True,True,False,False,False
-"Yam, ordinary",,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False
-"Yam, wild",,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False
-Almond,,,0.0,0.0,58.5,0.0,0.0,True,True,False,False,False
-"Arecanut, dried, brown",,,0.0,0.0,4.3,0.0,0.0,True,True,False,False,False
-"Arecanut, dried, red color",,,0.0,0.0,4.5,0.0,0.0,True,True,False,False,False
-"Arecanut, fresh",,,0.0,0.0,5.5,0.0,0.0,True,True,False,False,False
-Cashew nut,,,0.0,0.0,45.2,0.0,0.0,True,True,False,False,False
-"Coconut, kernal, dry",,,0.0,0.0,63.3,0.0,0.0,True,True,False,False,False
-"Coconut, kernel, fresh",,,0.0,0.0,41.4,0.0,0.0,True,True,False,False,False
-"Garden cress, seeds",,,0.0,0.0,23.7,0.0,0.0,True,True,False,False,False
-"Gingelly seeds, black",,,0.0,0.0,43.1,0.0,0.0,True,True,False,False,False
-"Gingelly seeds, brown",,,0.0,0.0,43.2,0.0,0.0,True,True,False,False,False
-"Gingelly seeds, white",,,0.0,0.0,43.0,0.0,0.0,True,True,False,False,False
-Ground nut,,,0.0,0.0,39.6,0.0,0.0,True,True,False,False,False
-Mustard seeds,,,0.0,0.0,40.2,0.0,0.0,True,True,False,False,False
-Linseeds,,,0.0,0.0,35.7,0.0,0.0,True,True,False,False,False
-"Niger seeds, black",,,0.0,0.0,38.6,0.0,0.0,True,True,False,False,False
-"Niger seeds, gray",,,0.0,0.0,39.5,0.0,0.0,True,True,False,False,False
-Pine seed,,,0.0,0.0,48.8,0.0,0.0,True,True,False,False,False
-Pistachio nuts,,,0.0,0.0,42.5,0.0,0.0,True,True,False,False,False
-Safflower seeds,,,0.0,0.0,30.9,0.0,0.0,True,True,False,False,False
-Sunflower seeds,,,0.0,0.0,51.9,0.0,0.0,True,True,False,False,False
-Walnut,,,0.0,0.0,64.3,0.0,0.0,True,True,False,False,False
-"Jaggery, cane",,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False
-"Sugarcane, juice",,,0.0,0.0,0.4,0.0,0.0,True,True,False,False,False
-"Button mushroom, fresh",,,0.0,0.0,0.4,0.0,0.0,True,True,False,False,False
-"Chicken mushroom, fresh",,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False
-"Shiitake mushroom, fresh",,,0.0,0.0,0.8,0.0,0.0,True,True,False,False,False
-"Oyster mushroom, dried",,,0.0,0.0,2.9,0.0,0.0,True,True,False,False,False
-Toddy,,,0.0,0.0,0.0,0.0,0.0,True,True,False,False,False
-Coconut Water,,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False
-"Milk, whole, Buffalo",,,0.0,0.0,6.6,0.0,0.0,True,True,False,False,False
-"Milk, whole, Cow",,,0.0,0.0,4.5,0.0,0.0,True,True,False,False,False
-Paneer,,,0.0,0.0,14.8,0.0,0.0,True,True,False,False,False
-Khoa,,,0.0,0.0,20.6,0.0,0.0,True,True,False,False,False
-"Chicken, poultry, leg, skinless",,,0.0,0.0,12.6,0.0,0.0,True,True,False,False,False
-"Chicken, poultry, thigh, skinless",,,0.0,0.0,14.2,0.0,0.0,True,True,False,False,False
-"Chicken, poultry, breast, skinless",,,0.0,0.0,9.0,0.0,0.0,True,True,False,False,False
-"Chicken, poultry, wing, skinless",,,0.0,0.0,13.8,0.0,0.0,True,True,False,False,False
-"Poultry, chicken, liver",,,0.0,0.0,4.1,0.0,0.0,True,True,False,False,False
-"Poultry, chicken, gizzard",,,0.0,0.0,2.1,0.0,0.0,True,True,False,False,False
-"Country hen, leg, with skin",,,0.0,0.0,11.7,0.0,0.0,True,True,False,False,False
-"Country hen, thigh, with skin",,,0.0,0.0,12.8,0.0,0.0,True,True,False,False,False
-"Country hen, breast, with skin",,,0.0,0.0,10.2,0.0,0.0,True,True,False,False,False
-"Country hen, wing, with skin",,,0.0,0.0,12.1,0.0,0.0,True,True,False,False,False
-"Duck, meat, with skin",,,0.0,0.0,6.0,0.0,0.0,True,True,False,False,False
-"Emu, meat, skinless",,,0.0,0.0,4.6,0.0,0.0,True,True,False,False,False
-"Guinea fowl, meat, with skin",,,0.0,0.0,3.2,0.0,0.0,True,True,False,False,False
-"Pigeon, meat, with skin",,,0.0,0.0,6.0,0.0,0.0,True,True,False,False,False
-"Quail, meat, skinless",,,0.0,0.0,6.0,0.0,0.0,True,True,False,False,False
-"Turkey, leg, with skin",,,0.0,0.0,8.2,0.0,0.0,True,True,False,False,False
-"Turkey, thigh, with skin",,,0.0,0.0,6.3,0.0,0.0,True,True,False,False,False
-"Turkey, breast, with skin",,,0.0,0.0,8.0,0.0,0.0,True,True,False,False,False
-"Turkey, wing, with skin",,,0.0,0.0,10.8,0.0,0.0,True,True,False,False,False
-Allathi,,,0.0,0.0,1.0,0.0,0.0,True,True,False,False,False
-Aluva,,,0.0,0.0,1.8,0.0,0.0,True,True,False,False,False
-Anchovy,,,0.0,0.0,0.8,0.0,0.0,True,True,False,False,False
-Ari fish,,,0.0,0.0,1.1,0.0,0.0,True,True,False,False,False
-Betki,,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False
-Black snapper,,,0.0,0.0,1.2,0.0,0.0,True,True,False,False,False
-Bombay duck,,,0.0,0.0,1.0,0.0,0.0,True,True,False,False,False
-Bommuralu,,,0.0,0.0,2.9,0.0,0.0,True,True,False,False,False
-Cat fish,,,0.0,0.0,2.1,0.0,0.0,True,True,False,False,False
-Chakla,,,0.0,0.0,1.7,0.0,0.0,True,True,False,False,False
-Chappal,,,0.0,0.0,0.7,0.0,0.0,True,True,False,False,False
-Chelu,,,0.0,0.0,0.7,0.0,0.0,True,True,False,False,False
-Chembali,,,0.0,0.0,1.8,0.0,0.0,True,True,False,False,False
-Eri meen,,,0.0,0.0,2.0,0.0,0.0,True,True,False,False,False
-Gobro,,,0.0,0.0,0.9,0.0,0.0,True,True,False,False,False
-Guitar fish,,,0.0,0.0,0.4,0.0,0.0,True,True,False,False,False
-Hilsa,,,0.0,0.0,18.5,0.0,0.0,True,True,False,False,False
-Jallal,,,0.0,0.0,1.5,0.0,0.0,True,True,False,False,False
-Jathi vela meen,,,0.0,0.0,1.9,0.0,0.0,True,True,False,False,False
-Kadal bral,,,0.0,0.0,1.3,0.0,0.0,True,True,False,False,False
-Kadali,,,0.0,0.0,4.2,0.0,0.0,True,True,False,False,False
-Kalamaara,,,0.0,0.0,4.5,0.0,0.0,True,True,False,False,False
-Kalava,,,0.0,0.0,1.2,0.0,0.0,True,True,False,False,False
-Kanamayya,,,0.0,0.0,0.7,0.0,0.0,True,True,False,False,False
-Kannadi paarai,,,0.0,0.0,1.3,0.0,0.0,True,True,False,False,False
-Karimeen,,,0.0,0.0,1.4,0.0,0.0,True,True,False,False,False
-Karnagawala,,,0.0,0.0,0.8,0.0,0.0,True,True,False,False,False
-Kayrai,,,0.0,0.0,3.0,0.0,0.0,True,True,False,False,False
-Kiriyan,,,0.0,0.0,4.7,0.0,0.0,True,True,False,False,False
-Kite fish,,,0.0,0.0,0.6,0.0,0.0,True,True,False,False,False
-Korka,,,0.0,0.0,3.4,0.0,0.0,True,True,False,False,False
-Kulam paarai,,,0.0,0.0,3.6,0.0,0.0,True,True,False,False,False
-Maagaa,,,0.0,0.0,0.7,0.0,0.0,True,True,False,False,False
-Mackerel,,,0.0,0.0,1.5,0.0,0.0,True,True,False,False,False
-Manda clathi,,,0.0,0.0,1.0,0.0,0.0,True,True,False,False,False
-Matha,,,0.0,0.0,0.8,0.0,0.0,True,True,False,False,False
-Milk fish,,,0.0,0.0,1.1,0.0,0.0,True,True,False,False,False
-Moon fish,,,0.0,0.0,4.7,0.0,0.0,True,True,False,False,False
-Mullet,,,0.0,0.0,1.3,0.0,0.0,True,True,False,False,False
-Mural,,,0.0,0.0,0.6,0.0,0.0,True,True,False,False,False
-Myil meen,,,0.0,0.0,0.6,0.0,0.0,True,True,False,False,False
-Nalla bontha,,,0.0,0.0,0.7,0.0,0.0,True,True,False,False,False
-Narba,,,0.0,0.0,1.6,0.0,0.0,True,True,False,False,False
-Paarai,,,0.0,0.0,1.8,0.0,0.0,True,True,False,False,False
-Padayappa,,,0.0,0.0,0.7,0.0,0.0,True,True,False,False,False
-Pali kora,,,0.0,0.0,1.8,0.0,0.0,True,True,False,False,False
-Pambada,,,0.0,0.0,4.4,0.0,0.0,True,True,False,False,False
-Pandukopa,,,0.0,0.0,0.7,0.0,0.0,True,True,False,False,False
-Parava,,,0.0,0.0,2.7,0.0,0.0,True,True,False,False,False
-Parcus,,,0.0,0.0,0.6,0.0,0.0,True,True,False,False,False
-Parrot fish,,,0.0,0.0,0.6,0.0,0.0,True,True,False,False,False
-Perinkilichai,,,0.0,0.0,0.9,0.0,0.0,True,True,False,False,False
-Phopat,,,0.0,0.0,1.3,0.0,0.0,True,True,False,False,False
-Piranha,,,0.0,0.0,5.4,0.0,0.0,True,True,False,False,False
-"Pomfret, black",,,0.0,0.0,4.8,0.0,0.0,True,True,False,False,False
-"Pomfret, snub nose",,,0.0,0.0,0.5,0.0,0.0,True,True,False,False,False
-"Pomfret, white",,,0.0,0.0,5.1,0.0,0.0,True,True,False,False,False
-Pranel,,,0.0,0.0,1.9,0.0,0.0,True,True,False,False,False
-Pulli paarai,,,0.0,0.0,1.6,0.0,0.0,True,True,False,False,False
-Queen fish,,,0.0,0.0,1.2,0.0,0.0,True,True,False,False,False
-Raai fish,,,0.0,0.0,1.7,0.0,0.0,True,True,False,False,False
-Raai vanthu,,,0.0,0.0,2.2,0.0,0.0,True,True,False,False,False
-Rani,,,0.0,0.0,1.5,0.0,0.0,True,True,False,False,False
-"Ray fish, bow head, spotted",,,0.0,0.0,0.7,0.0,0.0,True,True,False,False,False
-Red snapper,,,0.0,0.0,1.3,0.0,0.0,True,True,False,False,False
-"Red snapper, small",,,0.0,0.0,2.3,0.0,0.0,True,True,False,False,False
-Sadaya,,,0.0,0.0,3.0,0.0,0.0,True,True,False,False,False
-Salmon,,,0.0,0.0,9.9,0.0,0.0,True,True,False,False,False
-Sangada,,,0.0,0.0,2.7,0.0,0.0,True,True,False,False,False
-Sankata paarai,,,0.0,0.0,1.7,0.0,0.0,True,True,False,False,False
-Sardine,,,0.0,0.0,9.0,0.0,0.0,True,True,False,False,False
-Shark,,,0.0,0.0,0.8,0.0,0.0,True,True,False,False,False
-"Shark, hammer head",,,0.0,0.0,0.8,0.0,0.0,True,True,False,False,False
-"Shark, spotted",,,0.0,0.0,0.8,0.0,0.0,True,True,False,False,False
-Shelavu,,,0.0,0.0,1.7,0.0,0.0,True,True,False,False,False
-Silan,,,0.0,0.0,6.7,0.0,0.0,True,True,False,False,False
-Silk fish,,,0.0,0.0,1.5,0.0,0.0,True,True,False,False,False
-Silver carp,,,0.0,0.0,5.2,0.0,0.0,True,True,False,False,False
-Sole fish,,,0.0,0.0,1.2,0.0,0.0,True,True,False,False,False
-Stingray,,,0.0,0.0,0.7,0.0,0.0,True,True,False,False,False
-Tarlava,,,0.0,0.0,1.2,0.0,0.0,True,True,False,False,False
-Tholam,,,0.0,0.0,2.1,0.0,0.0,True,True,False,False,False
-Tilapia,,,0.0,0.0,1.1,0.0,0.0,True,True,False,False,False
-Tuna,,,0.0,0.0,1.4,0.0,0.0,True,True,False,False,False
-"Tuna, striped",,,0.0,0.0,1.1,0.0,0.0,True,True,False,False,False
-Valava,,,0.0,0.0,1.1,0.0,0.0,True,True,False,False,False
-Vanjaram,,,0.0,0.0,5.2,0.0,0.0,True,True,False,False,False
-Vela meen,,,0.0,0.0,4.3,0.0,0.0,True,True,False,False,False
-Vora,,,0.0,0.0,2.1,0.0,0.0,True,True,False,False,False
-Whale shark,,,0.0,0.0,0.8,0.0,0.0,True,True,False,False,False
-Xiphinis,,,0.0,0.0,0.9,0.0,0.0,True,True,False,False,False
-"Eggs, Cat fish",,,0.0,0.0,5.3,0.0,0.0,True,True,False,False,False
-Crab,,,0.0,0.0,1.4,0.0,0.0,True,True,False,False,False
-"Crab, sea",,,0.0,0.0,0.6,0.0,0.0,True,True,False,False,False
-"Lobster, brown",,,0.0,0.0,0.6,0.0,0.0,True,True,False,False,False
-"Lobster, king size",,,0.0,0.0,0.8,0.0,0.0,True,True,False,False,False
-Mud crab,,,0.0,0.0,0.6,0.0,0.0,True,True,False,False,False
-Oyster,,,0.0,0.0,2.4,0.0,0.0,True,True,False,False,False
-"Tiger prawns, brown",,,0.0,0.0,0.6,0.0,0.0,True,True,False,False,False
-"Tiger Prawns, orange",,,0.0,0.0,0.7,0.0,0.0,True,True,False,False,False
-"Clam, green shell",,,0.0,0.0,1.0,0.0,0.0,True,True,False,False,False
-"Clam, white shell, ribbed",,,0.0,0.0,1.3,0.0,0.0,True,True,False,False,False
-Octopus,,,0.0,0.0,1.1,0.0,0.0,True,True,False,False,False
-"Squid, black",,,0.0,0.0,1.1,0.0,0.0,True,True,False,False,False
-"Squid, hard shell",,,0.0,0.0,0.9,0.0,0.0,True,True,False,False,False
-"Squid, red",,,0.0,0.0,1.4,0.0,0.0,True,True,False,False,False
-"Squid, white, small",,,0.0,0.0,1.1,0.0,0.0,True,True,False,False,False
-Catla,,,0.0,0.0,2.1,0.0,0.0,True,True,False,False,False
-Freshwater Eel,,,0.0,0.0,2.6,0.0,0.0,True,True,False,False,False
-Gold fish,,,0.0,0.0,2.9,0.0,0.0,True,True,False,False,False
-Pangas,,,0.0,0.0,16.8,0.0,0.0,True,True,False,False,False
-Rohu,,,0.0,0.0,2.4,0.0,0.0,True,True,False,False,False
-"Prawns, big",,,0.0,0.0,0.5,0.0,0.0,True,True,False,False,False
-"Prawns, small",,,0.0,0.0,0.8,0.0,0.0,True,True,False,False,False
-Tiger prawns,,,0.0,0.0,0.7,0.0,0.0,True,True,False,False,False
-Cow Pea (Lobia),,,0.0,0.0,1.0,0.0,0.0,True,True,False,False,False
-Khesari Dal,,,0.0,0.0,0.6,0.0,0.0,True,True,False,False,False
-Soybean,,,0.0,0.0,19.5,0.0,0.0,True,True,False,False,False
-Ambat Chuka,,,0.0,0.0,0.7,0.0,0.0,True,True,False,False,False
-Bottle Gourd Leaves,,,0.0,0.0,0.5,0.0,0.0,True,True,False,False,False
-Broad Bean Leaves,,,0.0,0.0,0.7,0.0,0.0,True,True,False,False,False
-Celery Leaves,,,0.0,0.0,0.6,0.0,0.0,True,True,False,False,False
-Turnip Greens,,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False
-Arrow Root Flour,,,0.0,0.0,0.1,0.0,0.0,True,True,False,False,False
-Khamalu,,,0.0,0.0,0.1,0.0,0.0,True,True,False,False,False
-Parsnip,,,0.0,0.0,0.5,0.0,0.0,True,True,False,False,False
-Radish Pink,,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False
-Beans Scarlet Runner,,,0.0,0.0,1.0,0.0,0.0,True,True,False,False,False
-Double Beans,,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False
-Leeks,,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False
-Lotus Stem Dry,,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False
-Pumpkin Flowers,,,0.0,0.0,0.8,0.0,0.0,True,True,False,False,False
-Sword Beans,,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False
-Vegetable Marrow,,,0.0,0.0,0.1,0.0,0.0,True,True,False,False,False
-Cashewnut (Kaju),,,0.0,0.0,46.9,0.0,0.0,True,True,False,False,False
-Chilgoza,,,0.0,0.0,50.7,0.0,0.0,True,True,False,False,False
-Coconut Milk,,,0.0,0.0,41.0,0.0,0.0,True,True,False,False,False
-Groundnut (Mungfali),,,0.0,0.0,40.1,0.0,0.0,True,True,False,False,False
-Watermelon Seeds,,,0.0,0.0,28.6,0.0,0.0,True,True,False,False,False
-Amla (Indian Gooseberry),,,0.0,0.0,0.1,0.0,0.0,True,True,False,False,False
-Bread Fruit,,,0.0,0.0,0.4,0.0,0.0,True,True,False,False,False
-Cashew Fruit,,,0.0,0.0,0.5,0.0,0.0,True,True,False,False,False
-Grapes Blue,,,0.0,0.0,0.4,0.0,0.0,True,True,False,False,False
-Grapes Pale Green,,,0.0,0.0,0.5,0.0,0.0,True,True,False,False,False
-Grapefruit,,,0.0,0.0,0.1,0.0,0.0,True,True,False,False,False
-Jackfruit Ripe (Kathal),,,0.0,0.0,0.1,0.0,0.0,True,True,False,False,False
-Jamun (Java Plum),,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False
-Lichi (Litchi),,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False
-Loquat,,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False
-Melon Musk (Kharbuja),,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False
-Melon Water (Tarbuj),,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False
-Passion Fruit,,,0.0,0.0,0.7,0.0,0.0,True,True,False,False,False
-Persimmon,,,0.0,0.0,0.1,0.0,0.0,True,True,False,False,False
-Catfish (Magur),,,0.0,0.0,1.0,0.0,0.0,True,True,False,False,False
-Herring Indian,,,0.0,0.0,2.6,0.0,0.0,True,True,False,False,False
-Jew Fish (Kora),,,0.0,0.0,0.8,0.0,0.0,True,True,False,False,False
-Katla,,,0.0,0.0,2.4,0.0,0.0,True,True,False,False,False
-Mrigal (Rohu Family),,,0.0,0.0,0.8,0.0,0.0,True,True,False,False,False
-Seer Fish (Surmai),,,0.0,0.0,3.6,0.0,0.0,True,True,False,False,False
-Shrimp Dried,,,0.0,0.0,4.0,0.0,0.0,True,True,False,False,False
-Silver Belly,,,0.0,0.0,0.8,0.0,0.0,True,True,False,False,False
-White Bait,,,0.0,0.0,1.7,0.0,0.0,True,True,False,False,False
-Milk Goat,,,0.0,0.0,4.5,0.0,0.0,True,True,False,False,False
-Curd (Dahi),,,0.0,0.0,4.0,0.0,0.0,True,True,False,False,False
-Buttermilk (Chaas),,,0.0,0.0,1.1,0.0,0.0,True,True,False,False,False
-Cheese,,,0.0,0.0,25.1,0.0,0.0,True,True,False,False,False
-Channa Cow Milk (Paneer),,,0.0,0.0,20.8,0.0,0.0,True,True,False,False,False
-Skimmed Milk Powder,,,0.0,0.0,0.1,0.0,0.0,True,True,False,False,False
-Ghee Cow,,,0.0,0.0,100.0,0.0,0.0,True,True,False,False,False
-Ghee Buffalo,,,0.0,0.0,100.0,0.0,0.0,True,True,False,False,False
-Sugar Cane,,,0.0,0.0,0.0,0.0,0.0,True,True,False,False,False
-Honey (Shahad),,,0.0,0.0,0.0,0.0,0.0,True,True,False,False,False
-Jaggery Date Palm,,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False
-Jaggery Coconut Palm,,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False
-Sago (Sabudana),,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False
-"KHESARI, dhal",,,0.0,0.0,0.6,0.0,0.0,True,True,False,False,False
-SOYABEAN,,,0.0,0.0,19.5,0.0,0.0,True,True,False,False,False
-AMARANTH viridis,,,0.0,0.0,3.0,0.0,0.0,True,True,False,False,False
-CHEKKUR MANIS,,,0.0,0.0,3.2,0.0,0.0,True,True,False,False,False
-FETID CASSIA (fresh),,,0.0,0.0,8.0,0.0,0.0,True,True,False,False,False
-IPOMOEA LEAVES,,,0.0,0.0,4.0,0.0,0.0,True,True,False,False,False
-PUMPKIN fruit,,,0.0,0.0,0.1,0.0,0.0,True,True,False,False,False
-COCONUT meal,,,0.0,0.0,28.0,0.0,0.0,True,True,False,False,False
-LINSEED SEEDS,,,0.0,0.0,37.1,0.0,0.0,True,True,False,False,False
-TOMATILLO,,,0.0,0.0,6.0,0.0,0.0,True,True,False,False,False
-BHEKTI dried G,,,0.0,0.0,2.0,0.0,0.0,True,True,False,False,False
+name,name_hindi,category,energy_kcal,protein_g,fat_g,carbs_g,fiber_g,is_veg,is_vegan,is_non_veg,is_dairy,is_egg,protein_source
+"Goat, shoulder, meat",,Animal Meat,188.0,20.3,11.9,0.0,0.0,False,False,True,False,False,goat
+"Goat, chops",,Animal Meat,136.0,20.4,6.0,0.0,0.0,False,False,True,False,False,goat
+"Goat, legs",,Animal Meat,160.0,22.1,7.9,0.0,0.0,False,False,True,False,False,goat
+"Sheep, shoulder",,Animal Meat,201.0,18.2,14.3,0.0,0.0,False,False,True,False,False,sheep
+"Sheep, chops",,Animal Meat,119.0,18.0,5.2,0.0,0.0,False,False,True,False,False,sheep
+"Sheep, leg",,Animal Meat,164.0,21.4,8.7,0.0,0.0,False,False,True,False,False,sheep
+Egg Hen,अंडा,Animal Meat,173.0,13.3,13.3,0.0,0.0,False,False,True,False,False,egg
+Goat Meat (Mutton),बकरे का मांस,Animal Meat,118.0,21.4,3.6,0.0,0.0,False,False,True,False,False,goat
+Mutton Muscle,मटन,Animal Meat,194.0,18.5,13.3,0.0,0.0,False,False,True,False,False,goat
+"Amaranth seed, black",Ramdana,Cereals and Millets,356.0,14.6,5.7,60.0,7.0,True,True,False,False,False,veg
+"Amaranth seed, pale brown",Ramdana,Cereals and Millets,356.0,13.3,5.6,61.5,7.5,True,True,False,False,False,veg
+Bajra,Bajra,Cereals and Millets,348.0,11.0,5.4,61.8,11.5,True,True,False,False,False,veg
+Barley,Jau,Cereals and Millets,316.0,10.9,1.3,61.3,15.6,True,True,False,False,False,veg
+Jowar,Jowar,Cereals and Millets,334.0,10.0,1.7,67.7,10.2,True,True,False,False,False,veg
+"Maize, dry",Makka,Cereals and Millets,334.0,8.8,3.8,64.8,12.2,True,True,False,False,False,veg
+"Maize, tender, local",Makka,Cereals and Millets,120.0,3.6,1.4,22.7,3.7,True,True,False,False,False,veg
+"Maize, tender, sweet",Makka,Cereals and Millets,97.0,4.2,1.4,16.4,3.3,True,True,False,False,False,veg
+Quinoa,,Cereals and Millets,328.0,13.1,5.5,53.6,14.7,True,True,False,False,False,veg
+Ragi,Ragi,Cereals and Millets,321.0,7.2,1.9,66.8,11.2,True,True,False,False,False,veg
+Rice flakes,Poha,Cereals and Millets,354.0,7.4,1.1,76.8,3.5,True,True,False,False,False,veg
+Rice puffed,Muramure,Cereals and Millets,362.0,7.5,1.6,77.7,2.6,True,True,False,False,False,veg
+"Rice, raw, brown",Chawal,Cereals and Millets,354.0,9.2,1.2,74.8,4.4,True,True,False,False,False,veg
+"Rice, parboiled, milled",Usna chawal,Cereals and Millets,352.0,7.8,0.6,77.2,3.7,True,True,False,False,False,veg
+"Rice, raw, milled",Chawal,Cereals and Millets,356.0,7.9,0.5,78.2,2.8,True,True,False,False,False,veg
+Samai,Shavan,Cereals and Millets,346.0,10.1,3.9,65.5,7.7,True,True,False,False,False,veg
+Varagu,,Cereals and Millets,332.0,8.9,2.5,66.2,6.4,True,True,False,False,False,veg
+"Wheat flour, refined",Maida,Cereals and Millets,352.0,10.4,0.8,74.3,2.8,True,True,False,False,False,veg
+"Wheat flour, atta",Atta,Cereals and Millets,320.0,10.6,1.5,64.2,11.4,True,True,False,False,False,veg
+"Wheat, whole",Gehun,Cereals and Millets,322.0,10.6,1.5,64.7,11.2,True,True,False,False,False,veg
+"Wheat, bulgur",Dalia,Cereals and Millets,342.0,10.8,1.4,69.1,8.8,True,True,False,False,False,veg
+"Wheat, semolina",Gehun suji,Cereals and Millets,334.0,11.4,0.7,68.4,9.7,True,True,False,False,False,veg
+"Wheat, vermicelli",Siwain,Cereals and Millets,333.0,9.7,0.5,70.4,9.3,True,True,False,False,False,veg
+"Wheat, vermicelli, roasted",Siwain,Cereals and Millets,340.0,10.4,0.5,71.4,9.6,True,True,False,False,False,veg
+Italian Millet (Kangni),कंगनी,Cereals and Millets,331.0,12.3,4.3,60.9,8.0,True,True,False,False,False,veg
+Rice Parboiled Hand-pounded,उसना चावल,Cereals and Millets,349.0,8.5,0.6,77.4,0.6,True,True,False,False,False,veg
+Rice Raw Hand-pounded,कच्चा चावल (हाथ कूटा),Cereals and Millets,346.0,7.5,1.0,76.7,0.6,True,True,False,False,False,veg
+Rice Bran,चावल की भूसी,Cereals and Millets,393.0,13.5,16.2,48.4,4.3,True,True,False,False,False,veg
+Sanwa Millet (Barnyard),सांवा,Cereals and Millets,307.0,6.2,2.2,65.5,9.8,True,True,False,False,False,veg
+Oats,जई,Cereals and Millets,374.0,13.6,7.6,62.8,3.7,True,True,False,False,False,veg
+"Chillies, green-1",Hara Mirchi,Condiments and Spices,46.0,2.6,0.7,6.3,4.9,True,True,False,False,False,veg
+"Chillies, green-2",Hara Mirchi,Condiments and Spices,40.0,2.3,0.8,5.3,5.1,True,True,False,False,False,veg
+"Chillies, green-3",Hara Mirchi,Condiments and Spices,40.0,2.4,0.8,5.2,5.1,True,True,False,False,False,veg
+"Chillies, green-4",Hara Mirchi,Condiments and Spices,45.0,2.3,0.7,6.6,4.2,True,True,False,False,False,veg
+"Chillies, green-5",Hara Mirchi,Condiments and Spices,43.0,2.0,0.7,6.6,4.0,True,True,False,False,False,veg
+"Chillies, green-6",Hara Mirchi,Condiments and Spices,42.0,3.0,0.6,5.3,5.2,True,True,False,False,False,veg
+"Chillies, green-7",Hara Mirchi,Condiments and Spices,39.0,2.1,0.6,5.6,5.0,True,True,False,False,False,veg
+"Chillies, green - all varieties",Hara Mirchi,Condiments and Spices,42.0,2.4,0.7,5.9,4.8,True,True,False,False,False,veg
+Coriander leaves,Hara dhania,Condiments and Spices,31.0,3.5,0.7,1.9,4.7,True,True,False,False,False,veg
+Curry leaves,Gandhela,Condiments and Spices,64.0,7.4,1.1,4.5,16.8,True,True,False,False,False,veg
+"Garlic, big clove",Lehsan,Condiments and Spices,124.0,6.9,0.2,21.9,5.2,True,True,False,False,False,veg
+"Garlic, small clove",Lehsan,Condiments and Spices,123.0,6.8,0.1,21.8,5.5,True,True,False,False,False,veg
+"Garlic, single clove, Kashmir",Lehsan,Condiments and Spices,125.0,6.1,0.2,23.5,4.0,True,True,False,False,False,veg
+"Ginger, fresh",Adrak,Condiments and Spices,55.0,2.2,0.8,9.0,5.4,True,True,False,False,False,veg
+Mango ginger,Aam adhrak,Condiments and Spices,42.0,1.4,0.7,7.0,4.7,True,True,False,False,False,veg
+Mint leaves,Pudina,Condiments and Spices,37.0,4.7,0.7,2.4,5.9,True,True,False,False,False,veg
+"Onion, big",Pyaz,Condiments and Spices,48.0,1.5,0.2,9.6,2.5,True,True,False,False,False,veg
+"Onion, small",Pyaaz Kali,Condiments and Spices,57.0,1.8,0.2,11.6,1.2,True,True,False,False,False,veg
+Asafoetida,Hing,Condiments and Spices,332.0,6.3,1.3,72.0,5.1,True,True,False,False,False,veg
+"Cardamom, green",Elaychi,Condiments and Spices,255.0,8.1,2.6,47.8,23.1,True,True,False,False,False,veg
+"Cardamom, black",Badi elaychi,Condiments and Spices,271.0,6.7,2.8,52.5,23.5,True,True,False,False,False,veg
+"Chillies, red",Mirchi,Condiments and Spices,237.0,12.7,6.4,29.5,31.1,True,True,False,False,False,veg
+Cloves,Lavang,Condiments and Spices,187.0,5.9,8.4,18.7,34.5,True,True,False,False,False,veg
+Coriander seeds,Dhania,Condiments and Spices,269.0,10.7,17.5,13.0,44.8,True,True,False,False,False,veg
+Cumin seeds,Jira,Condiments and Spices,304.0,13.9,16.6,22.6,30.4,True,True,False,False,False,veg
+Fenugreek seeds,Methi,Condiments and Spices,235.0,25.4,5.7,10.6,47.5,True,True,False,False,False,veg
+Mace,Avithri,Condiments and Spices,356.0,6.2,24.4,26.5,20.3,True,True,False,False,False,veg
+Nutmeg,Jaiphal,Condiments and Spices,464.0,6.3,36.5,27.6,12.0,True,True,False,False,False,veg
+Omum,Ajwan,Condiments and Spices,357.0,15.9,21.1,24.5,20.6,True,True,False,False,False,veg
+Pippali,Pipli,Condiments and Spices,217.0,10.5,2.3,35.7,34.1,True,True,False,False,False,veg
+"Pepper, black",Kalimirchi,Condiments and Spices,217.0,10.1,2.7,36.2,33.2,True,True,False,False,False,veg
+Poppy seeds,Postdana,Condiments and Spices,423.0,20.3,30.4,12.4,26.7,True,True,False,False,False,veg
+Turmeric powder,Haldi,Condiments and Spices,281.0,7.7,5.0,49.2,21.4,True,True,False,False,False,veg
+ARISITHIPPILI,,Condiments and Spices,329.0,13.2,47.0,58.4,5.2,True,True,False,False,False,veg
+Coconut Oil,नारियल तेल,Edible Oils and Fats,900.0,0.0,100.0,0.0,0.0,True,True,False,False,False,veg
+Gingelly Oil (Sesame),तिल तेल,Edible Oils and Fats,900.0,0.0,100.0,0.0,0.0,True,True,False,False,False,veg
+Mustard Oil,सरसों तेल,Edible Oils and Fats,900.0,0.0,100.0,0.0,0.0,True,True,False,False,False,veg
+Sunflower Oil,सूरजमुखी तेल,Edible Oils and Fats,900.0,0.0,100.0,0.0,0.0,True,True,False,False,False,veg
+"Egg, poultry, whole, raw",,Egg and Egg Products,135.0,13.3,9.2,0.0,0.0,False,False,True,False,True,egg
+"Egg, poultry, white, raw",,Egg and Egg Products,45.0,10.8,0.1,0.0,0.0,False,False,True,False,True,egg
+"Egg, poultry, yolk, raw",,Egg and Egg Products,297.0,15.7,26.3,0.0,0.0,False,False,True,False,True,egg
+"Egg, poultry, whole, boiled",,Egg and Egg Products,148.0,13.4,10.5,0.0,0.0,False,False,True,False,True,egg
+"Egg, poultry, white, boiled",,Egg and Egg Products,53.0,12.4,0.3,0.0,0.0,False,False,True,False,True,egg
+"Egg, poultry, yolk, boiled",,Egg and Egg Products,308.0,16.1,27.5,0.0,0.0,False,False,True,False,True,egg
+"Egg, poultry, omlet",,Egg and Egg Products,170.0,16.5,11.6,0.0,0.0,False,False,True,False,True,egg
+"Egg, country hen, whole, raw",,Egg and Egg Products,168.0,13.1,13.0,0.0,0.0,False,False,True,False,True,egg
+"Egg, country hen, whole, boiled",,Egg and Egg Products,183.0,14.4,14.1,0.0,0.0,False,False,True,False,True,egg
+"Egg, country hen, omlet",,Egg and Egg Products,204.0,14.8,16.3,0.0,0.0,False,False,True,False,True,egg
+"Bengal gram, dal",,,0.0,0.0,5.3,0.0,0.0,True,True,False,False,False,veg
+"Bengal gram, whole",,,0.0,0.0,5.1,0.0,0.0,True,True,False,False,False,veg
+"Black gram, dal",,,0.0,0.0,1.7,0.0,0.0,True,True,False,False,False,veg
+"Black gram, whole",,,0.0,0.0,1.6,0.0,0.0,True,True,False,False,False,veg
+"Cowpea, brown",,,0.0,0.0,1.1,0.0,0.0,True,True,False,False,False,veg
+"Cowpea, white",,,0.0,0.0,1.1,0.0,0.0,True,True,False,False,False,veg
+"Field bean, black",,,0.0,0.0,0.9,0.0,0.0,True,True,False,False,False,veg
+"Field bean, brown",,,0.0,0.0,1.0,0.0,0.0,True,True,False,False,False,veg
+"Field bean, white",,,0.0,0.0,0.9,0.0,0.0,True,True,False,False,False,veg
+"Green gram, dal",,,0.0,0.0,1.4,0.0,0.0,True,True,False,False,False,veg
+"Green gram, whole",,,0.0,0.0,1.1,0.0,0.0,True,True,False,False,False,veg
+"Horse gram, whole",,,0.0,0.0,0.6,0.0,0.0,True,True,False,False,False,veg
+Lentil dal,,,0.0,0.0,0.8,0.0,0.0,True,True,False,False,False,veg
+"Lentil whole, brown",,,0.0,0.0,0.6,0.0,0.0,True,True,False,False,False,veg
+"Lentil whole, yellowish",,,0.0,0.0,0.6,0.0,0.0,True,True,False,False,False,veg
+Moth bean,,,0.0,0.0,1.8,0.0,0.0,True,True,False,False,False,veg
+"Peas, dry",,,0.0,0.0,1.9,0.0,0.0,True,True,False,False,False,veg
+"Rajmah, black",,,0.0,0.0,1.6,0.0,0.0,True,True,False,False,False,veg
+"Rajmah, brown",,,0.0,0.0,1.7,0.0,0.0,True,True,False,False,False,veg
+"Rajmah, red",,,0.0,0.0,1.8,0.0,0.0,True,True,False,False,False,veg
+"Red gram, dal",,,0.0,0.0,1.6,0.0,0.0,True,True,False,False,False,veg
+"Red gram, whole",,,0.0,0.0,1.4,0.0,0.0,True,True,False,False,False,veg
+Ricebean,,,0.0,0.0,0.7,0.0,0.0,True,True,False,False,False,veg
+"Soya bean, brown",,,0.0,0.0,19.8,0.0,0.0,True,True,False,False,False,veg
+"Soya bean, white",,,0.0,0.0,19.4,0.0,0.0,True,True,False,False,False,veg
+Agathi leaves,,,0.0,0.0,1.4,0.0,0.0,True,True,False,False,False,veg
+"Amaranth leaves, green",,,0.0,0.0,0.7,0.0,0.0,True,True,False,False,False,veg
+"Amaranth leaves, red mix",,,0.0,0.0,0.6,0.0,0.0,True,True,False,False,False,veg
+"Amaranth leaves, red and green mix",,,0.0,0.0,0.5,0.0,0.0,True,True,False,False,False,veg
+"Amaranth spinosus, leaves, green mix",,,0.0,0.0,0.4,0.0,0.0,True,True,False,False,False,veg
+"Amaranth spinosus, leaves, red and green mix",,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False,veg
+Basella leaves,,,0.0,0.0,0.5,0.0,0.0,True,True,False,False,False,veg
+Bathua leaves,,,0.0,0.0,0.4,0.0,0.0,True,True,False,False,False,veg
+Beet greens,,,0.0,0.0,0.8,0.0,0.0,True,True,False,False,False,veg
+"Betel leaves, big (kolkata)",,,0.0,0.0,0.8,0.0,0.0,True,True,False,False,False,veg
+"Betel leaves, small",,,0.0,0.0,0.8,0.0,0.0,True,True,False,False,False,veg
+Brussels sprouts,,,0.0,0.0,0.5,0.0,0.0,True,True,False,False,False,veg
+"Cabbage, Chinese",,,0.0,0.0,0.1,0.0,0.0,True,True,False,False,False,veg
+"Cabbage, collard greens",,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False,veg
+"Cabbage, green",,,0.0,0.0,0.1,0.0,0.0,True,True,False,False,False,veg
+"Cabbage, violet",,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False,veg
+Cauliflower leaves,,,0.0,0.0,0.4,0.0,0.0,True,True,False,False,False,veg
+"Colocasia leaves, green",,,0.0,0.0,1.4,0.0,0.0,True,True,False,False,False,veg
+Drumstick leaves,,,0.0,0.0,1.6,0.0,0.0,True,True,False,False,False,veg
+Fenugreek leaves,,,0.0,0.0,0.8,0.0,0.0,True,True,False,False,False,veg
+Garden cress,,,0.0,0.0,0.8,0.0,0.0,True,True,False,False,False,veg
+"Gogu leaves, green",,,0.0,0.0,1.1,0.0,0.0,True,True,False,False,False,veg
+"Gogu leaves, red",,,0.0,0.0,1.1,0.0,0.0,True,True,False,False,False,veg
+"Knol-Khol, leaves",,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False,veg
+Lettuce,,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False,veg
+Mustard leaves,,,0.0,0.0,0.5,0.0,0.0,True,True,False,False,False,veg
+Pak Choi leaves,,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False,veg
+Parsley,,,0.0,0.0,1.1,0.0,0.0,True,True,False,False,False,veg
+Ponnaganni,,,0.0,0.0,0.7,0.0,0.0,True,True,False,False,False,veg
+"Pumpkin leaves, tender",,,0.0,0.0,0.7,0.0,0.0,True,True,False,False,False,veg
+Radish leaves,,,0.0,0.0,0.5,0.0,0.0,True,True,False,False,False,veg
+Rumex leaves,,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False,veg
+Spinach,,,0.0,0.0,0.6,0.0,0.0,True,True,False,False,False,veg
+"Tamarind leaves, tender",,,0.0,0.0,0.5,0.0,0.0,True,True,False,False,False,veg
+Ash gourd,,,0.0,0.0,0.1,0.0,0.0,True,True,False,False,False,veg
+"Bamboo shoot, tender",,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False,veg
+"Bean scarlet, tender",,,0.0,0.0,1.0,0.0,0.0,True,True,False,False,False,veg
+"Bitter gourd, jagged, teeth ridges, elongate",,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False,veg
+"Bitter gourd, jagged, teeth ridges, short",,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False,veg
+"Bitter gourd, jagged, smooth ridges, elongate",,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False,veg
+"Bottle gourd, elongate, pale green",,,0.0,0.0,0.1,0.0,0.0,True,True,False,False,False,veg
+"Bottle gourd, round, pale green",,,0.0,0.0,0.1,0.0,0.0,True,True,False,False,False,veg
+"Bottle gourd, elongate, dark green",,,0.0,0.0,0.1,0.0,0.0,True,True,False,False,False,veg
+Brinjal-1,,,0.0,0.0,0.4,0.0,0.0,True,True,False,False,False,veg
+Brinjal-2,,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False,veg
+Brinjal-3,,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False,veg
+Brinjal-4,,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False,veg
+Brinjal-5,,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False,veg
+Brinjal-6,,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False,veg
+Brinjal-7,,,0.0,0.0,0.4,0.0,0.0,True,True,False,False,False,veg
+Brinjal-8,,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False,veg
+Brinjal-9,,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False,veg
+Brinjal-10,,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False,veg
+Brinjal-11,,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False,veg
+Brinjal-12,,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False,veg
+Brinjal-13,,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False,veg
+Brinjal-14,,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False,veg
+Brinjal-15,,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False,veg
+Brinjal-16,,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False,veg
+Brinjal-17,,,0.0,0.0,0.4,0.0,0.0,True,True,False,False,False,veg
+Brinjal-18,,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False,veg
+Brinjal-19,,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False,veg
+Brinjal-20,,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False,veg
+Brinjal-21,,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False,veg
+Brinjal - all varieties,,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False,veg
+Broad beans,,,0.0,0.0,0.1,0.0,0.0,True,True,False,False,False,veg
+"Capsicum, green",,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False,veg
+"Capsicum, red",,,0.0,0.0,0.5,0.0,0.0,True,True,False,False,False,veg
+"Capsicum, yellow",,,0.0,0.0,0.4,0.0,0.0,True,True,False,False,False,veg
+Cauliflower,,,0.0,0.0,0.4,0.0,0.0,True,True,False,False,False,veg
+Celery stalk,,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False,veg
+Cho-cho-marrow,,,0.0,0.0,0.1,0.0,0.0,True,True,False,False,False,veg
+Cluster beans,,,0.0,0.0,0.4,0.0,0.0,True,True,False,False,False,veg
+"Colocasia, stem, black",,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False,veg
+"Colocasia, stem, green",,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False,veg
+"Corn, Baby",,,0.0,0.0,1.3,0.0,0.0,True,True,False,False,False,veg
+"Cucumber, green, elongate",,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False,veg
+"Cucumber, green, short",,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False,veg
+"Cucumber, orange, round",,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False,veg
+Drumstick,,,0.0,0.0,0.1,0.0,0.0,True,True,False,False,False,veg
+"Field beans, tender, broad",,,0.0,0.0,0.6,0.0,0.0,True,True,False,False,False,veg
+"Field beans, tender, lean",,,0.0,0.0,0.6,0.0,0.0,True,True,False,False,False,veg
+"French beans, country",,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False,veg
+"French beans, hybrid",,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False,veg
+"Jack fruit, raw",,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False,veg
+"Jack fruit, seed, mature",,,0.0,0.0,0.4,0.0,0.0,True,True,False,False,False,veg
+Knol - Khol,,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False,veg
+"Kovai, big",,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False,veg
+"Kovai, small",,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False,veg
+Ladies finger,,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False,veg
+"Mango, green, raw",,,0.0,0.0,0.1,0.0,0.0,True,True,False,False,False,veg
+"Onion, stalk",,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False,veg
+"Papaya, raw",,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False,veg
+Parwar,,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False,veg
+"Peas, fresh",,,0.0,0.0,0.1,0.0,0.0,True,True,False,False,False,veg
+"Plantain, flower",,,0.0,0.0,0.6,0.0,0.0,True,True,False,False,False,veg
+"Plantain, green",,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False,veg
+"Plantain, stem",,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False,veg
+"Pumpkin, green, cylindrical",,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False,veg
+"Pumpkin, orange, round",,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False,veg
+"Red gram, tender, fresh",,,0.0,0.0,0.9,0.0,0.0,True,True,False,False,False,veg
+Ridge gourd,,,0.0,0.0,0.1,0.0,0.0,True,True,False,False,False,veg
+"Ridge gourd, smooth skin",,,0.0,0.0,0.1,0.0,0.0,True,True,False,False,False,veg
+"Snake gourd, long, pale green",,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False,veg
+"Snake gourd, long, dark green",,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False,veg
+"Snake gourd, short",,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False,veg
+"Tinda, tender",,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False,veg
+"Tomato, green",,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False,veg
+"Tomato, ripe, hybrid",,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False,veg
+"Tomato, ripe, local",,,0.0,0.0,0.5,0.0,0.0,True,True,False,False,False,veg
+"Zucchini, green",,,0.0,0.0,0.5,0.0,0.0,True,True,False,False,False,veg
+"Zucchini, yellow",,,0.0,0.0,0.4,0.0,0.0,True,True,False,False,False,veg
+"Apple, big",,,0.0,0.0,0.6,0.0,0.0,True,True,False,False,False,veg
+"Apple, green",,,0.0,0.0,0.5,0.0,0.0,True,True,False,False,False,veg
+"Apple, small",,,0.0,0.0,0.5,0.0,0.0,True,True,False,False,False,veg
+"Apple, small, Kashmir",,,0.0,0.0,0.6,0.0,0.0,True,True,False,False,False,veg
+"Apricot, dried",,,0.0,0.0,0.7,0.0,0.0,True,True,False,False,False,veg
+"Apricot, processed",,,0.0,0.0,0.6,0.0,0.0,True,True,False,False,False,veg
+Avocado fruit,,,0.0,0.0,13.9,0.0,0.0,True,True,False,False,False,veg
+Bael fruit,,,0.0,0.0,0.6,0.0,0.0,True,True,False,False,False,veg
+"Banana, ripe, montham",,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False,veg
+"Banana, ripe, poovam",,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False,veg
+"Banana, ripe, red",,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False,veg
+"Banana, ripe, robusta",,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False,veg
+Black berry,,,0.0,0.0,0.6,0.0,0.0,True,True,False,False,False,veg
+"Cherries, red",,,0.0,0.0,0.5,0.0,0.0,True,True,False,False,False,veg
+"Currants, black",,,0.0,0.0,0.5,0.0,0.0,True,True,False,False,False,veg
+Custard apple,,,0.0,0.0,0.7,0.0,0.0,True,True,False,False,False,veg
+"Dates, dry, pale brown",,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False,veg
+"Dates, dry, dark brown",,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False,veg
+"Dates, processed",,,0.0,0.0,0.4,0.0,0.0,True,True,False,False,False,veg
+Fig,,,0.0,0.0,0.4,0.0,0.0,True,True,False,False,False,veg
+Goosberry,,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False,veg
+"Grapes, seeded, round, black",,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False,veg
+"Grapes, seeded, round, green",,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False,veg
+"Grapes, seeded, round, red",,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False,veg
+"Grapes, seedless, oval, black",,,0.0,0.0,0.5,0.0,0.0,True,True,False,False,False,veg
+"Grapes, seedless, round, green",,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False,veg
+"Grapes, seedless, round, black",,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False,veg
+"Guava, white flesh",,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False,veg
+"Guava, pink flesh",,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False,veg
+"Jack fruit, ripe",,,0.0,0.0,0.1,0.0,0.0,True,True,False,False,False,veg
+"Jambu fruit, ripe",,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False,veg
+Karonda fruit,,,0.0,0.0,1.7,0.0,0.0,True,True,False,False,False,veg
+"Lemon, juice",,,0.0,0.0,0.8,0.0,0.0,True,True,False,False,False,veg
+"Lime, sweet, pulp",,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False,veg
+Litchi,,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False,veg
+"Mango, ripe, banganapalli",,,0.0,0.0,0.6,0.0,0.0,True,True,False,False,False,veg
+"Mango, ripe, gulabkhas",,,0.0,0.0,0.5,0.0,0.0,True,True,False,False,False,veg
+"Mango, ripe, himsagar",,,0.0,0.0,0.5,0.0,0.0,True,True,False,False,False,veg
+"Mango, ripe, kesar",,,0.0,0.0,0.6,0.0,0.0,True,True,False,False,False,veg
+"Mango, ripe, neelam",,,0.0,0.0,0.6,0.0,0.0,True,True,False,False,False,veg
+"Mango, ripe, paheri",,,0.0,0.0,0.6,0.0,0.0,True,True,False,False,False,veg
+"Mango, ripe, totapari",,,0.0,0.0,0.5,0.0,0.0,True,True,False,False,False,veg
+Mangosteen,,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False,veg
+Manila tamarind,,,0.0,0.0,1.1,0.0,0.0,True,True,False,False,False,veg
+"Musk melon, orange flesh",,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False,veg
+"Musk melon, yellow flesh",,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False,veg
+"Orange, pulp",,,0.0,0.0,0.1,0.0,0.0,True,True,False,False,False,veg
+"Palm fruit, tender",,,0.0,0.0,0.1,0.0,0.0,True,True,False,False,False,veg
+"Papaya, ripe",,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False,veg
+Peach,,,0.0,0.0,0.4,0.0,0.0,True,True,False,False,False,veg
+Pear,,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False,veg
+Phalsa,,,0.0,0.0,0.1,0.0,0.0,True,True,False,False,False,veg
+Pineapple,,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False,veg
+Plum,,,0.0,0.0,0.4,0.0,0.0,True,True,False,False,False,veg
+"Pomegranate, maroon seeds",,,0.0,0.0,0.1,0.0,0.0,True,True,False,False,False,veg
+Pummelo,,,0.0,0.0,0.4,0.0,0.0,True,True,False,False,False,veg
+"Raisins, dried, black",,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False,veg
+"Raisins, dried, golden",,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False,veg
+Rambutan,,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False,veg
+Sapota,,,0.0,0.0,1.3,0.0,0.0,True,True,False,False,False,veg
+Soursop,,,0.0,0.0,0.9,0.0,0.0,True,True,False,False,False,veg
+Star fruit,,,0.0,0.0,0.4,0.0,0.0,True,True,False,False,False,veg
+Strawberry,,,0.0,0.0,0.6,0.0,0.0,True,True,False,False,False,veg
+"Tamarind, pulp",,,0.0,0.0,0.1,0.0,0.0,True,True,False,False,False,veg
+"Water melon, dark green (sugar baby)",,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False,veg
+"Water melon, pale green",,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False,veg
+Wood Apple,,,0.0,0.0,3.6,0.0,0.0,True,True,False,False,False,veg
+Zizyphus,,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False,veg
+Beet root,,,0.0,0.0,0.1,0.0,0.0,True,True,False,False,False,veg
+"Carrot, orange",,,0.0,0.0,0.5,0.0,0.0,True,True,False,False,False,veg
+"Carrot, red",,,0.0,0.0,0.5,0.0,0.0,True,True,False,False,False,veg
+Colocasia,,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False,veg
+Lotus root,,,0.0,0.0,0.9,0.0,0.0,True,True,False,False,False,veg
+"Potato, brown skin, big",,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False,veg
+"Potato, brown skin, small",,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False,veg
+"Potato, red skin",,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False,veg
+"Radish, elongate, red skin",,,0.0,0.0,0.1,0.0,0.0,True,True,False,False,False,veg
+"Radish, elongate, white skin",,,0.0,0.0,0.1,0.0,0.0,True,True,False,False,False,veg
+"Radish, round, red skin",,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False,veg
+"Radish, round, white skin",,,0.0,0.0,0.1,0.0,0.0,True,True,False,False,False,veg
+"Sweet potato, brown skin",,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False,veg
+"Sweet potato, pink skin",,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False,veg
+Tapioca,,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False,veg
+Water Chestnut,,,0.0,0.0,0.4,0.0,0.0,True,True,False,False,False,veg
+"Yam, elephant",,,0.0,0.0,0.1,0.0,0.0,True,True,False,False,False,veg
+"Yam, ordinary",,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False,veg
+"Yam, wild",,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False,veg
+Almond,,,0.0,0.0,58.5,0.0,0.0,True,True,False,False,False,veg
+"Arecanut, dried, brown",,,0.0,0.0,4.3,0.0,0.0,True,True,False,False,False,veg
+"Arecanut, dried, red color",,,0.0,0.0,4.5,0.0,0.0,True,True,False,False,False,veg
+"Arecanut, fresh",,,0.0,0.0,5.5,0.0,0.0,True,True,False,False,False,veg
+Cashew nut,,,0.0,0.0,45.2,0.0,0.0,True,True,False,False,False,veg
+"Coconut, kernal, dry",,,0.0,0.0,63.3,0.0,0.0,True,True,False,False,False,veg
+"Coconut, kernel, fresh",,,0.0,0.0,41.4,0.0,0.0,True,True,False,False,False,veg
+"Garden cress, seeds",,,0.0,0.0,23.7,0.0,0.0,True,True,False,False,False,veg
+"Gingelly seeds, black",,,0.0,0.0,43.1,0.0,0.0,True,True,False,False,False,veg
+"Gingelly seeds, brown",,,0.0,0.0,43.2,0.0,0.0,True,True,False,False,False,veg
+"Gingelly seeds, white",,,0.0,0.0,43.0,0.0,0.0,True,True,False,False,False,veg
+Ground nut,,,0.0,0.0,39.6,0.0,0.0,True,True,False,False,False,veg
+Mustard seeds,,,0.0,0.0,40.2,0.0,0.0,True,True,False,False,False,veg
+Linseeds,,,0.0,0.0,35.7,0.0,0.0,True,True,False,False,False,veg
+"Niger seeds, black",,,0.0,0.0,38.6,0.0,0.0,True,True,False,False,False,veg
+"Niger seeds, gray",,,0.0,0.0,39.5,0.0,0.0,True,True,False,False,False,veg
+Pine seed,,,0.0,0.0,48.8,0.0,0.0,True,True,False,False,False,veg
+Pistachio nuts,,,0.0,0.0,42.5,0.0,0.0,True,True,False,False,False,veg
+Safflower seeds,,,0.0,0.0,30.9,0.0,0.0,True,True,False,False,False,veg
+Sunflower seeds,,,0.0,0.0,51.9,0.0,0.0,True,True,False,False,False,veg
+Walnut,,,0.0,0.0,64.3,0.0,0.0,True,True,False,False,False,veg
+"Jaggery, cane",,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False,veg
+"Sugarcane, juice",,,0.0,0.0,0.4,0.0,0.0,True,True,False,False,False,veg
+"Button mushroom, fresh",,,0.0,0.0,0.4,0.0,0.0,True,True,False,False,False,veg
+"Chicken mushroom, fresh",,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False,veg
+"Shiitake mushroom, fresh",,,0.0,0.0,0.8,0.0,0.0,True,True,False,False,False,veg
+"Oyster mushroom, dried",,,0.0,0.0,2.9,0.0,0.0,True,True,False,False,False,veg
+Toddy,,,0.0,0.0,0.0,0.0,0.0,True,True,False,False,False,veg
+Coconut Water,,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False,veg
+"Milk, whole, Buffalo",,,0.0,0.0,6.6,0.0,0.0,True,True,False,False,False,dairy
+"Milk, whole, Cow",,,0.0,0.0,4.5,0.0,0.0,True,True,False,False,False,dairy
+Paneer,,,0.0,0.0,14.8,0.0,0.0,True,True,False,False,False,veg
+Khoa,,,0.0,0.0,20.6,0.0,0.0,True,True,False,False,False,veg
+"Chicken, poultry, leg, skinless",,,0.0,0.0,12.6,0.0,0.0,True,True,False,False,False,chicken
+"Chicken, poultry, thigh, skinless",,,0.0,0.0,14.2,0.0,0.0,True,True,False,False,False,chicken
+"Chicken, poultry, breast, skinless",,,0.0,0.0,9.0,0.0,0.0,True,True,False,False,False,chicken
+"Chicken, poultry, wing, skinless",,,0.0,0.0,13.8,0.0,0.0,True,True,False,False,False,chicken
+"Country hen, leg, with skin",,,0.0,0.0,11.7,0.0,0.0,True,True,False,False,False,chicken
+"Country hen, thigh, with skin",,,0.0,0.0,12.8,0.0,0.0,True,True,False,False,False,chicken
+"Country hen, breast, with skin",,,0.0,0.0,10.2,0.0,0.0,True,True,False,False,False,chicken
+"Country hen, wing, with skin",,,0.0,0.0,12.1,0.0,0.0,True,True,False,False,False,chicken
+Allathi,,,0.0,0.0,1.0,0.0,0.0,True,True,False,False,False,veg
+Aluva,,,0.0,0.0,1.8,0.0,0.0,True,True,False,False,False,veg
+Anchovy,,,0.0,0.0,0.8,0.0,0.0,True,True,False,False,False,fish
+Ari fish,,,0.0,0.0,1.1,0.0,0.0,True,True,False,False,False,fish
+Betki,,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False,veg
+Black snapper,,,0.0,0.0,1.2,0.0,0.0,True,True,False,False,False,veg
+Bombay duck,,,0.0,0.0,1.0,0.0,0.0,True,True,False,False,False,fish
+Bommuralu,,,0.0,0.0,2.9,0.0,0.0,True,True,False,False,False,veg
+Cat fish,,,0.0,0.0,2.1,0.0,0.0,True,True,False,False,False,fish
+Chakla,,,0.0,0.0,1.7,0.0,0.0,True,True,False,False,False,veg
+Chappal,,,0.0,0.0,0.7,0.0,0.0,True,True,False,False,False,veg
+Chelu,,,0.0,0.0,0.7,0.0,0.0,True,True,False,False,False,veg
+Chembali,,,0.0,0.0,1.8,0.0,0.0,True,True,False,False,False,veg
+Eri meen,,,0.0,0.0,2.0,0.0,0.0,True,True,False,False,False,veg
+Gobro,,,0.0,0.0,0.9,0.0,0.0,True,True,False,False,False,veg
+Guitar fish,,,0.0,0.0,0.4,0.0,0.0,True,True,False,False,False,fish
+Hilsa,,,0.0,0.0,18.5,0.0,0.0,True,True,False,False,False,fish
+Jallal,,,0.0,0.0,1.5,0.0,0.0,True,True,False,False,False,veg
+Jathi vela meen,,,0.0,0.0,1.9,0.0,0.0,True,True,False,False,False,veg
+Kadal bral,,,0.0,0.0,1.3,0.0,0.0,True,True,False,False,False,veg
+Kadali,,,0.0,0.0,4.2,0.0,0.0,True,True,False,False,False,veg
+Kalamaara,,,0.0,0.0,4.5,0.0,0.0,True,True,False,False,False,veg
+Kalava,,,0.0,0.0,1.2,0.0,0.0,True,True,False,False,False,veg
+Kanamayya,,,0.0,0.0,0.7,0.0,0.0,True,True,False,False,False,veg
+Kannadi paarai,,,0.0,0.0,1.3,0.0,0.0,True,True,False,False,False,veg
+Karimeen,,,0.0,0.0,1.4,0.0,0.0,True,True,False,False,False,veg
+Karnagawala,,,0.0,0.0,0.8,0.0,0.0,True,True,False,False,False,veg
+Kayrai,,,0.0,0.0,3.0,0.0,0.0,True,True,False,False,False,veg
+Kiriyan,,,0.0,0.0,4.7,0.0,0.0,True,True,False,False,False,veg
+Kite fish,,,0.0,0.0,0.6,0.0,0.0,True,True,False,False,False,fish
+Korka,,,0.0,0.0,3.4,0.0,0.0,True,True,False,False,False,veg
+Kulam paarai,,,0.0,0.0,3.6,0.0,0.0,True,True,False,False,False,veg
+Maagaa,,,0.0,0.0,0.7,0.0,0.0,True,True,False,False,False,veg
+Mackerel,,,0.0,0.0,1.5,0.0,0.0,True,True,False,False,False,fish
+Manda clathi,,,0.0,0.0,1.0,0.0,0.0,True,True,False,False,False,veg
+Matha,,,0.0,0.0,0.8,0.0,0.0,True,True,False,False,False,veg
+Milk fish,,,0.0,0.0,1.1,0.0,0.0,True,True,False,False,False,fish
+Moon fish,,,0.0,0.0,4.7,0.0,0.0,True,True,False,False,False,fish
+Mullet,,,0.0,0.0,1.3,0.0,0.0,True,True,False,False,False,veg
+Mural,,,0.0,0.0,0.6,0.0,0.0,True,True,False,False,False,veg
+Myil meen,,,0.0,0.0,0.6,0.0,0.0,True,True,False,False,False,veg
+Nalla bontha,,,0.0,0.0,0.7,0.0,0.0,True,True,False,False,False,veg
+Narba,,,0.0,0.0,1.6,0.0,0.0,True,True,False,False,False,veg
+Paarai,,,0.0,0.0,1.8,0.0,0.0,True,True,False,False,False,veg
+Padayappa,,,0.0,0.0,0.7,0.0,0.0,True,True,False,False,False,veg
+Pali kora,,,0.0,0.0,1.8,0.0,0.0,True,True,False,False,False,veg
+Pambada,,,0.0,0.0,4.4,0.0,0.0,True,True,False,False,False,veg
+Pandukopa,,,0.0,0.0,0.7,0.0,0.0,True,True,False,False,False,veg
+Parava,,,0.0,0.0,2.7,0.0,0.0,True,True,False,False,False,veg
+Parcus,,,0.0,0.0,0.6,0.0,0.0,True,True,False,False,False,veg
+Parrot fish,,,0.0,0.0,0.6,0.0,0.0,True,True,False,False,False,fish
+Perinkilichai,,,0.0,0.0,0.9,0.0,0.0,True,True,False,False,False,veg
+Phopat,,,0.0,0.0,1.3,0.0,0.0,True,True,False,False,False,veg
+Piranha,,,0.0,0.0,5.4,0.0,0.0,True,True,False,False,False,veg
+"Pomfret, black",,,0.0,0.0,4.8,0.0,0.0,True,True,False,False,False,fish
+"Pomfret, snub nose",,,0.0,0.0,0.5,0.0,0.0,True,True,False,False,False,fish
+"Pomfret, white",,,0.0,0.0,5.1,0.0,0.0,True,True,False,False,False,fish
+Pranel,,,0.0,0.0,1.9,0.0,0.0,True,True,False,False,False,veg
+Pulli paarai,,,0.0,0.0,1.6,0.0,0.0,True,True,False,False,False,veg
+Queen fish,,,0.0,0.0,1.2,0.0,0.0,True,True,False,False,False,fish
+Raai fish,,,0.0,0.0,1.7,0.0,0.0,True,True,False,False,False,fish
+Raai vanthu,,,0.0,0.0,2.2,0.0,0.0,True,True,False,False,False,veg
+Rani,,,0.0,0.0,1.5,0.0,0.0,True,True,False,False,False,veg
+"Ray fish, bow head, spotted",,,0.0,0.0,0.7,0.0,0.0,True,True,False,False,False,fish
+Red snapper,,,0.0,0.0,1.3,0.0,0.0,True,True,False,False,False,veg
+"Red snapper, small",,,0.0,0.0,2.3,0.0,0.0,True,True,False,False,False,veg
+Sadaya,,,0.0,0.0,3.0,0.0,0.0,True,True,False,False,False,veg
+Salmon,,,0.0,0.0,9.9,0.0,0.0,True,True,False,False,False,fish
+Sangada,,,0.0,0.0,2.7,0.0,0.0,True,True,False,False,False,veg
+Sankata paarai,,,0.0,0.0,1.7,0.0,0.0,True,True,False,False,False,veg
+Sardine,,,0.0,0.0,9.0,0.0,0.0,True,True,False,False,False,fish
+Shark,,,0.0,0.0,0.8,0.0,0.0,True,True,False,False,False,veg
+"Shark, hammer head",,,0.0,0.0,0.8,0.0,0.0,True,True,False,False,False,veg
+"Shark, spotted",,,0.0,0.0,0.8,0.0,0.0,True,True,False,False,False,veg
+Shelavu,,,0.0,0.0,1.7,0.0,0.0,True,True,False,False,False,veg
+Silan,,,0.0,0.0,6.7,0.0,0.0,True,True,False,False,False,veg
+Silk fish,,,0.0,0.0,1.5,0.0,0.0,True,True,False,False,False,fish
+Silver carp,,,0.0,0.0,5.2,0.0,0.0,True,True,False,False,False,veg
+Sole fish,,,0.0,0.0,1.2,0.0,0.0,True,True,False,False,False,fish
+Stingray,,,0.0,0.0,0.7,0.0,0.0,True,True,False,False,False,veg
+Tarlava,,,0.0,0.0,1.2,0.0,0.0,True,True,False,False,False,veg
+Tholam,,,0.0,0.0,2.1,0.0,0.0,True,True,False,False,False,veg
+Tilapia,,,0.0,0.0,1.1,0.0,0.0,True,True,False,False,False,fish
+Tuna,,,0.0,0.0,1.4,0.0,0.0,True,True,False,False,False,fish
+"Tuna, striped",,,0.0,0.0,1.1,0.0,0.0,True,True,False,False,False,fish
+Valava,,,0.0,0.0,1.1,0.0,0.0,True,True,False,False,False,veg
+Vanjaram,,,0.0,0.0,5.2,0.0,0.0,True,True,False,False,False,veg
+Vela meen,,,0.0,0.0,4.3,0.0,0.0,True,True,False,False,False,veg
+Vora,,,0.0,0.0,2.1,0.0,0.0,True,True,False,False,False,veg
+Whale shark,,,0.0,0.0,0.8,0.0,0.0,True,True,False,False,False,veg
+Xiphinis,,,0.0,0.0,0.9,0.0,0.0,True,True,False,False,False,veg
+"Eggs, Cat fish",,,0.0,0.0,5.3,0.0,0.0,True,True,False,False,False,fish
+Crab,,,0.0,0.0,1.4,0.0,0.0,True,True,False,False,False,seafood
+"Crab, sea",,,0.0,0.0,0.6,0.0,0.0,True,True,False,False,False,seafood
+"Lobster, brown",,,0.0,0.0,0.6,0.0,0.0,True,True,False,False,False,seafood
+"Lobster, king size",,,0.0,0.0,0.8,0.0,0.0,True,True,False,False,False,seafood
+Mud crab,,,0.0,0.0,0.6,0.0,0.0,True,True,False,False,False,seafood
+Oyster,,,0.0,0.0,2.4,0.0,0.0,True,True,False,False,False,seafood
+"Tiger prawns, brown",,,0.0,0.0,0.6,0.0,0.0,True,True,False,False,False,veg
+"Tiger Prawns, orange",,,0.0,0.0,0.7,0.0,0.0,True,True,False,False,False,veg
+"Clam, green shell",,,0.0,0.0,1.0,0.0,0.0,True,True,False,False,False,seafood
+"Clam, white shell, ribbed",,,0.0,0.0,1.3,0.0,0.0,True,True,False,False,False,seafood
+Octopus,,,0.0,0.0,1.1,0.0,0.0,True,True,False,False,False,veg
+"Squid, black",,,0.0,0.0,1.1,0.0,0.0,True,True,False,False,False,seafood
+"Squid, hard shell",,,0.0,0.0,0.9,0.0,0.0,True,True,False,False,False,seafood
+"Squid, red",,,0.0,0.0,1.4,0.0,0.0,True,True,False,False,False,seafood
+"Squid, white, small",,,0.0,0.0,1.1,0.0,0.0,True,True,False,False,False,seafood
+Catla,,,0.0,0.0,2.1,0.0,0.0,True,True,False,False,False,fish
+Freshwater Eel,,,0.0,0.0,2.6,0.0,0.0,True,True,False,False,False,veg
+Gold fish,,,0.0,0.0,2.9,0.0,0.0,True,True,False,False,False,fish
+Pangas,,,0.0,0.0,16.8,0.0,0.0,True,True,False,False,False,veg
+Rohu,,,0.0,0.0,2.4,0.0,0.0,True,True,False,False,False,fish
+"Prawns, big",,,0.0,0.0,0.5,0.0,0.0,True,True,False,False,False,veg
+"Prawns, small",,,0.0,0.0,0.8,0.0,0.0,True,True,False,False,False,veg
+Tiger prawns,,,0.0,0.0,0.7,0.0,0.0,True,True,False,False,False,veg
+Cow Pea (Lobia),,,0.0,0.0,1.0,0.0,0.0,True,True,False,False,False,veg
+Khesari Dal,,,0.0,0.0,0.6,0.0,0.0,True,True,False,False,False,veg
+Soybean,,,0.0,0.0,19.5,0.0,0.0,True,True,False,False,False,veg
+Ambat Chuka,,,0.0,0.0,0.7,0.0,0.0,True,True,False,False,False,veg
+Bottle Gourd Leaves,,,0.0,0.0,0.5,0.0,0.0,True,True,False,False,False,veg
+Broad Bean Leaves,,,0.0,0.0,0.7,0.0,0.0,True,True,False,False,False,veg
+Celery Leaves,,,0.0,0.0,0.6,0.0,0.0,True,True,False,False,False,veg
+Turnip Greens,,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False,veg
+Arrow Root Flour,,,0.0,0.0,0.1,0.0,0.0,True,True,False,False,False,veg
+Khamalu,,,0.0,0.0,0.1,0.0,0.0,True,True,False,False,False,veg
+Parsnip,,,0.0,0.0,0.5,0.0,0.0,True,True,False,False,False,veg
+Radish Pink,,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False,veg
+Beans Scarlet Runner,,,0.0,0.0,1.0,0.0,0.0,True,True,False,False,False,veg
+Double Beans,,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False,veg
+Leeks,,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False,veg
+Lotus Stem Dry,,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False,veg
+Pumpkin Flowers,,,0.0,0.0,0.8,0.0,0.0,True,True,False,False,False,veg
+Sword Beans,,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False,veg
+Vegetable Marrow,,,0.0,0.0,0.1,0.0,0.0,True,True,False,False,False,veg
+Cashewnut (Kaju),,,0.0,0.0,46.9,0.0,0.0,True,True,False,False,False,veg
+Chilgoza,,,0.0,0.0,50.7,0.0,0.0,True,True,False,False,False,veg
+Coconut Milk,,,0.0,0.0,41.0,0.0,0.0,True,True,False,False,False,dairy
+Groundnut (Mungfali),,,0.0,0.0,40.1,0.0,0.0,True,True,False,False,False,veg
+Watermelon Seeds,,,0.0,0.0,28.6,0.0,0.0,True,True,False,False,False,veg
+Amla (Indian Gooseberry),,,0.0,0.0,0.1,0.0,0.0,True,True,False,False,False,veg
+Bread Fruit,,,0.0,0.0,0.4,0.0,0.0,True,True,False,False,False,veg
+Cashew Fruit,,,0.0,0.0,0.5,0.0,0.0,True,True,False,False,False,veg
+Grapes Blue,,,0.0,0.0,0.4,0.0,0.0,True,True,False,False,False,veg
+Grapes Pale Green,,,0.0,0.0,0.5,0.0,0.0,True,True,False,False,False,veg
+Grapefruit,,,0.0,0.0,0.1,0.0,0.0,True,True,False,False,False,veg
+Jackfruit Ripe (Kathal),,,0.0,0.0,0.1,0.0,0.0,True,True,False,False,False,veg
+Jamun (Java Plum),,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False,veg
+Lichi (Litchi),,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False,veg
+Loquat,,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False,veg
+Melon Musk (Kharbuja),,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False,veg
+Melon Water (Tarbuj),,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False,veg
+Passion Fruit,,,0.0,0.0,0.7,0.0,0.0,True,True,False,False,False,veg
+Persimmon,,,0.0,0.0,0.1,0.0,0.0,True,True,False,False,False,veg
+Catfish (Magur),,,0.0,0.0,1.0,0.0,0.0,True,True,False,False,False,veg
+Herring Indian,,,0.0,0.0,2.6,0.0,0.0,True,True,False,False,False,veg
+Jew Fish (Kora),,,0.0,0.0,0.8,0.0,0.0,True,True,False,False,False,fish
+Katla,,,0.0,0.0,2.4,0.0,0.0,True,True,False,False,False,fish
+Mrigal (Rohu Family),,,0.0,0.0,0.8,0.0,0.0,True,True,False,False,False,fish
+Seer Fish (Surmai),,,0.0,0.0,3.6,0.0,0.0,True,True,False,False,False,fish
+Shrimp Dried,,,0.0,0.0,4.0,0.0,0.0,True,True,False,False,False,seafood
+Silver Belly,,,0.0,0.0,0.8,0.0,0.0,True,True,False,False,False,veg
+White Bait,,,0.0,0.0,1.7,0.0,0.0,True,True,False,False,False,veg
+Milk Goat,,,0.0,0.0,4.5,0.0,0.0,True,True,False,False,False,dairy
+Curd (Dahi),,,0.0,0.0,4.0,0.0,0.0,True,True,False,False,False,veg
+Buttermilk (Chaas),,,0.0,0.0,1.1,0.0,0.0,True,True,False,False,False,dairy
+Cheese,,,0.0,0.0,25.1,0.0,0.0,True,True,False,False,False,veg
+Channa Cow Milk (Paneer),,,0.0,0.0,20.8,0.0,0.0,True,True,False,False,False,dairy
+Skimmed Milk Powder,,,0.0,0.0,0.1,0.0,0.0,True,True,False,False,False,dairy
+Ghee Cow,,,0.0,0.0,100.0,0.0,0.0,True,True,False,False,False,dairy
+Ghee Buffalo,,,0.0,0.0,100.0,0.0,0.0,True,True,False,False,False,dairy
+Sugar Cane,,,0.0,0.0,0.0,0.0,0.0,True,True,False,False,False,veg
+Honey (Shahad),,,0.0,0.0,0.0,0.0,0.0,True,True,False,False,False,veg
+Jaggery Date Palm,,,0.0,0.0,0.3,0.0,0.0,True,True,False,False,False,veg
+Jaggery Coconut Palm,,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False,veg
+Sago (Sabudana),,,0.0,0.0,0.2,0.0,0.0,True,True,False,False,False,veg
+"KHESARI, dhal",,,0.0,0.0,0.6,0.0,0.0,True,True,False,False,False,veg
+SOYABEAN,,,0.0,0.0,19.5,0.0,0.0,True,True,False,False,False,veg
+AMARANTH viridis,,,0.0,0.0,3.0,0.0,0.0,True,True,False,False,False,veg
+CHEKKUR MANIS,,,0.0,0.0,3.2,0.0,0.0,True,True,False,False,False,veg
+FETID CASSIA (fresh),,,0.0,0.0,8.0,0.0,0.0,True,True,False,False,False,veg
+IPOMOEA LEAVES,,,0.0,0.0,4.0,0.0,0.0,True,True,False,False,False,veg
+PUMPKIN fruit,,,0.0,0.0,0.1,0.0,0.0,True,True,False,False,False,veg
+COCONUT meal,,,0.0,0.0,28.0,0.0,0.0,True,True,False,False,False,veg
+LINSEED SEEDS,,,0.0,0.0,37.1,0.0,0.0,True,True,False,False,False,veg
+TOMATILLO,,,0.0,0.0,6.0,0.0,0.0,True,True,False,False,False,veg
+BHEKTI dried G,,,0.0,0.0,2.0,0.0,0.0,True,True,False,False,False,veg

@@ -86,11 +86,65 @@ exports.updateProfile = asyncHandler(async (req, res) => {
   const member = await User.findById(req.user._id);
 
   if (member.profileSubmitted) {
-    const attemptedHealthUpdates = HEALTH_FIELDS.filter(k => req.body[k] !== undefined && req.body[k] !== member[k]);
+    const attemptedHealthUpdates = HEALTH_FIELDS.filter(k => req.body[k] !== undefined && String(req.body[k] ?? "") !== String(member[k] ?? ""));
     if (attemptedHealthUpdates.length > 0) {
       throw httpError(403, "Health information is locked after profile submission. To change your health information, send a request to the Owner.");
     }
-    member.set(pick(req.body, PERSONAL_FIELDS));
+
+    // P2: Lock personal information unless member has an Owner-approved, unconsumed, unexpired 'personal' ChangeRequest
+    const attemptedPersonalUpdates = PERSONAL_FIELDS.filter((k) => {
+      if (req.body[k] === undefined) return false;
+      const incoming = k === "dob" && req.body[k] ? new Date(req.body[k]).toISOString().slice(0, 10) : String(req.body[k] ?? "");
+      const current = k === "dob" && member[k] ? new Date(member[k]).toISOString().slice(0, 10) : String(member[k] ?? "");
+      return incoming !== current;
+    });
+    if (attemptedPersonalUpdates.length > 0) {
+      const unlockReq = await ChangeRequest.findOne({
+        member: member._id,
+        type: "personal",
+        status: { $in: ["Approved", "approved"] },
+        editUnlocked: true,
+        consumedAt: null,
+        unlockExpiresAt: { $gt: new Date() },
+      });
+      if (!unlockReq) {
+        const err = httpError(403, "Personal information is locked. Ask the Owner for permission.");
+        err.code = "PERSONAL_INFO_LOCKED";
+        throw err;
+      }
+
+      const PersonalInfoVersion = require("../models/PersonalInfoVersion");
+      const lastVer = await PersonalInfoVersion.findOne({ member: member._id }).sort({ version: -1 });
+      const prevData = pick(member.toObject(), PERSONAL_FIELDS);
+      member.set(pick(req.body, PERSONAL_FIELDS));
+      await PersonalInfoVersion.create({
+        member: member._id,
+        version: (lastVer?.version || 0) + 1,
+        data: { previous: prevData, updated: pick(member.toObject(), PERSONAL_FIELDS) },
+        changedBy: member._id,
+        requestId: unlockReq._id,
+        effectiveFrom: new Date(),
+      });
+      unlockReq.status = "Completed";
+      unlockReq.editUnlocked = false;
+      unlockReq.consumedAt = new Date();
+      await unlockReq.save();
+    } else if (req.body.consumePersonalUnlock === true) {
+      const unlockReq = await ChangeRequest.findOne({
+        member: member._id,
+        type: "personal",
+        status: { $in: ["Approved", "approved"] },
+        editUnlocked: true,
+        consumedAt: null,
+        unlockExpiresAt: { $gt: new Date() },
+      });
+      if (unlockReq) {
+        unlockReq.status = "Completed";
+        unlockReq.editUnlocked = false;
+        unlockReq.consumedAt = new Date();
+        await unlockReq.save();
+      }
+    }
   } else {
     member.set(pick(req.body, MEMBER_PROFILE_FIELDS));
   }
@@ -401,6 +455,23 @@ exports.selectTrainer = asyncHandler(async (req, res) => {
     }
     member.assignedDietitian = dietitian._id;
     member.assignmentStatus = "active";
+    try {
+      const DietPlan = require("../models/DietPlan");
+      const DietRequest = require("../models/DietRequest");
+      const hasPlan = await DietPlan.exists({ member: member._id, status: { $in: ["approved", "archived"] } });
+      const hasOpen = await DietRequest.exists({ member: member._id, status: "Open" });
+      if (!hasPlan && !hasOpen) {
+        await DietRequest.create({
+          member: member._id,
+          dietitian: dietitian._id,
+          kind: "initial",
+          note: "Initial diet plan request created on dietitian assignment",
+          status: "Open",
+        });
+      }
+    } catch (_e) {
+      // Non-fatal
+    }
   } else {
     member.assignmentStatus = "active";
   }
@@ -445,30 +516,46 @@ exports.listChangeRequests = asyncHandler(async (req, res) => {
   res.json({ count: requests.length, requests });
 });
 
-// POST /api/member/change-requests — submit a change request
+// POST /api/member/change-requests — submit a change request (O1: validated & idempotent)
 exports.createChangeRequest = asyncHandler(async (req, res) => {
-  const { type, reason } = req.body;
-  if (!type || !reason) throw httpError(400, "type and reason are required");
-  if (!["trainer", "dietitian"].includes(type))
-    throw httpError(400, "type must be trainer or dietitian");
+  const { validateReason } = require("../helper/requestGuards");
+  const { type, reason, clientRequestId } = req.body;
+  if (!type) throw httpError(400, "type is required");
+  if (!["trainer", "dietitian", "personal"].includes(type))
+    throw httpError(400, "type must be trainer, dietitian, or personal");
 
+  const cleanReason = validateReason(reason);
   const member = await User.findById(req.user._id);
+
+  if (clientRequestId) {
+    const byClient = await ChangeRequest.findOne({ member: member._id, type, clientRequestId });
+    if (byClient) return res.status(200).json({ changeRequest: byClient, duplicate: true });
+  }
 
   const existing = await ChangeRequest.findOne({
     member: member._id,
     type,
-    status: "pending",
+    $or: [
+      { status: { $in: ["pending", "Pending"] } },
+      { editUnlocked: true, consumedAt: null, unlockExpiresAt: { $gt: new Date() } },
+    ],
   });
-  if (existing)
-    throw httpError(409, `A pending ${type} change request already exists`);
+  if (existing) {
+    return res.status(409).json({
+      message: `You already have an open ${type} request.`,
+      request: existing,
+    });
+  }
 
   const oldAssignee =
-    type === "trainer" ? member.assignedTrainer : member.assignedDietitian;
+    type === "trainer" ? member.assignedTrainer : type === "dietitian" ? member.assignedDietitian : null;
 
   const cr = await ChangeRequest.create({
     member: member._id,
     type,
-    reason,
+    reason: cleanReason,
+    clientRequestId: clientRequestId || null,
+    status: "Pending",
     oldAssignee: oldAssignee || null,
   });
 
@@ -639,13 +726,18 @@ exports.updateHealthRecord = asyncHandler(async (req, res) => {
   });
 });
 
-// POST /api/member/health-requests — submit a health update request to Owner
+// POST /api/member/health-requests — submit a health update request to Owner (O1)
 exports.createHealthRequest = asyncHandler(async (req, res) => {
-  const { proposedValues, reason, areas } = req.body;
-  if (!reason || !reason.trim())
-    throw httpError(400, "Reason is required for a health update request");
+  const { validateReason } = require("../helper/requestGuards");
+  const { proposedValues, reason, areas, clientRequestId } = req.body;
+  const cleanReason = validateReason(reason);
 
-  // Only ONE open request per member (§F1)
+  if (clientRequestId) {
+    const byClient = await ChangeRequest.findOne({ member: req.user._id, type: "health", clientRequestId });
+    if (byClient) return res.status(200).json({ message: "Request already received", request: byClient, duplicate: true });
+  }
+
+  // Only ONE open request per member (§F1, O1)
   const openRequest = await ChangeRequest.findOne({
     member: req.user._id,
     type: "health",
@@ -659,14 +751,18 @@ exports.createHealthRequest = asyncHandler(async (req, res) => {
     ],
   });
   if (openRequest) {
-    throw httpError(409, "You already have an open health request");
+    return res.status(409).json({
+      message: "You already have an open health request.",
+      request: openRequest,
+    });
   }
 
   const cr = await ChangeRequest.create({
     member: req.user._id,
     type: "health",
-    reason: reason.trim(),
+    reason: cleanReason,
     areas: areas || null,
+    clientRequestId: clientRequestId || null,
     proposedValues: proposedValues || null,
     status: "Pending",
     editUnlocked: false,

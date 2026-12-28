@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { api, uploadFile, viewFileBlob } from "../api";
+import DietitianPanel from "../components/DietitianPanel";
 
 const FIELDS = [
   ["name", "Name"],
@@ -148,6 +149,12 @@ export default function StaffDashboard({ user, onUserChange, onLogout }) {
 
   // Workout Plan Change Requests (from members)
   const [planChangeRequests, setPlanChangeRequests] = useState([]);
+  // Q3: My Plans & Former Members (read-only)
+  const [myPlans, setMyPlans] = useState([]);
+  const [mySupplements, setMySupplements] = useState([]);
+  const [formerMembers, setFormerMembers] = useState([]);
+  const [myPlanSubTab, setMyPlanSubTab] = useState("plans");
+  const [viewItem, setViewItem] = useState(null);
 
   const loadPlanChangeRequests = useCallback(async () => {
     if (!isTrainer) return;
@@ -214,6 +221,22 @@ export default function StaffDashboard({ user, onUserChange, onLogout }) {
     }
     if (tab === "section" && isTrainer) {
       loadPlanChangeRequests();
+    }
+    if (tab === "my_plans") {
+      if (isTrainer) {
+        api("/workout-plans").then((r) => setMyPlans(r.plans || [])).catch((e) => setError(e.message));
+      } else {
+        Promise.all([api("/diet-plans"), api("/diet-plans/supplements/all")])
+          .then(([dRes, sRes]) => {
+            setMyPlans(dRes.plans || []);
+            setMySupplements(sRes.supplements || []);
+          })
+          .catch((e) => setError(e.message));
+      }
+    } else if (tab === "former") {
+      api("/handovers/former-members")
+        .then((r) => setFormerMembers(r.formerMembers || []))
+        .catch((e) => setError(e.message));
     }
   }, [tab, loadMembers, loadDocuments, loadPlanChangeRequests, isTrainer]);
 
@@ -528,6 +551,8 @@ export default function StaffDashboard({ user, onUserChange, onLogout }) {
           ["documents", "My Documents (GridFS)"],
           ["members", "Assigned Members"],
           ["section", sectionName],
+          ["my_plans", "My plans"],
+          ["former", "Former members"],
         ].map(([k, l]) => (
           <button
             key={k}
@@ -897,8 +922,152 @@ export default function StaffDashboard({ user, onUserChange, onLogout }) {
         </>
       )}
 
+      {/* ── MY PLANS TAB (Q3: Read-only plans I approved) ── */}
+      {tab === "my_plans" && (
+        <div className="card">
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+            <h3>My plans ({isTrainer ? "Workout plans I approved" : "Diet plans & supplements I approved"})</h3>
+            {!isTrainer && (
+              <div className="subnav">
+                <button className={myPlanSubTab === "plans" ? "active" : ""} onClick={() => setMyPlanSubTab("plans")}>
+                  Diet plans ({myPlans.length})
+                </button>
+                <button className={myPlanSubTab === "supplements" ? "active" : ""} onClick={() => setMyPlanSubTab("supplements")}>
+                  Supplement lists ({mySupplements.length})
+                </button>
+              </div>
+            )}
+          </div>
+
+          {(isTrainer || myPlanSubTab === "plans") && (
+            <table>
+              <thead>
+                <tr>
+                  <th>Member</th>
+                  <th>Version</th>
+                  <th>Status</th>
+                  <th>Approved On</th>
+                  {!isTrainer && <th>Calories Target</th>}
+                  <th>Source</th>
+                  <th>Health Record</th>
+                  <th>View</th>
+                </tr>
+              </thead>
+              <tbody>
+                {myPlans.map((p) => (
+                  <tr key={p._id}>
+                    <td>{p.member?.name} {p.member?.surname} ({p.member?.userId || "-"})</td>
+                    <td>v{p.version || 1}</td>
+                    <td><span className={`badge ${p.status}`}>{p.isActive ? "Active" : p.status}</span></td>
+                    <td>{p.approvedAt || p.finalizedAt ? new Date(p.approvedAt || p.finalizedAt).toLocaleDateString() : "-"}</td>
+                    {!isTrainer && <td>{p.targets?.dailyCalories ? `${p.targets.dailyCalories} kcal` : "-"}</td>}
+                    <td>{p.source || "-"}</td>
+                    <td>v{p.healthRecordVersion || 1}</td>
+                    <td><button onClick={() => setViewItem(viewItem?._id === p._id ? null : p)}>{viewItem?._id === p._id ? "Hide" : "View"}</button></td>
+                  </tr>
+                ))}
+                {myPlans.length === 0 && (
+                  <tr><td colSpan={isTrainer ? 7 : 8} style={{ textAlign: "center", padding: 16 }}>No records yet</td></tr>
+                )}
+              </tbody>
+            </table>
+          )}
+
+          {!isTrainer && myPlanSubTab === "supplements" && (
+            <table>
+              <thead>
+                <tr>
+                  <th>Member</th>
+                  <th>Status</th>
+                  <th>Approved On</th>
+                  <th>Items</th>
+                </tr>
+              </thead>
+              <tbody>
+                {mySupplements.map((s) => (
+                  <tr key={s._id}>
+                    <td>{s.member?.name} {s.member?.surname} ({s.member?.userId || "-"})</td>
+                    <td>{s.status}</td>
+                    <td>{s.approvedAt ? new Date(s.approvedAt).toLocaleDateString() : "-"}</td>
+                    <td>{s.consultDoctor ? "Consult doctor" : `${(s.items || []).length} items`}</td>
+                  </tr>
+                ))}
+                {mySupplements.length === 0 && (
+                  <tr><td colSpan="4" style={{ textAlign: "center", padding: 16 }}>No records yet</td></tr>
+                )}
+              </tbody>
+            </table>
+          )}
+
+          {viewItem && (
+            <div style={{ marginTop: 12, padding: 10, background: "#f8f9fa", border: "1px solid #ccc", fontSize: 13 }}>
+              <div style={{ display: "flex", justifyContent: "space-between" }}>
+                <b>{viewItem.member?.name} {viewItem.member?.surname} — v{viewItem.version || 1} ({viewItem.status})</b>
+                <button onClick={() => setViewItem(null)}>Close</button>
+              </div>
+              {!isTrainer ? (
+                (viewItem.days || []).map((d) => (
+                  <div key={d.day} style={{ marginTop: 6 }}>
+                    <b>{d.day} — {d.totalCalories} kcal (P {d.totalProteinG}g / C {d.totalCarbsG}g / F {d.totalFatG}g)</b>
+                    {(d.meals || []).map((m) => (
+                      <div key={m.mealName} style={{ marginLeft: 10 }}>
+                        <em>{m.mealName}:</em> {(m.items || []).map((it) => `${it.food} (${it.quantityGrams}g)`).join("; ")}
+                      </div>
+                    ))}
+                  </div>
+                ))
+              ) : (
+                (viewItem.weeklyPlan || []).map((d) => (
+                  <div key={d.day} style={{ marginTop: 6 }}>
+                    <b>{d.day}: {d.focus}</b> ({(d.exercises || []).length} exercises)
+                  </div>
+                ))
+              )}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* ── FORMER MEMBERS TAB (Q3/Q4: Frozen read-only handover copies) ── */}
+      {tab === "former" && (
+        <div className="card">
+          <h3>Former members (Read-only copies)</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Handover Date</th>
+                <th>Member</th>
+                <th>Transferred To</th>
+                <th>Reason</th>
+                <th>View</th>
+              </tr>
+            </thead>
+            <tbody>
+              {formerMembers.map((fm) => (
+                <tr key={fm._id}>
+                  <td>{fm.asOfDate ? new Date(fm.asOfDate).toLocaleDateString() : "-"}</td>
+                  <td>{fm.memberId?.name} {fm.memberId?.surname} ({fm.memberId?.userId || "-"})</td>
+                  <td>{fm.toStaffId?.name} {fm.toStaffId?.surname}</td>
+                  <td>{fm.reason || "-"}</td>
+                  <td><button onClick={() => setViewItem(fm)}>View copy</button></td>
+                </tr>
+              ))}
+              {formerMembers.length === 0 && (
+                <tr><td colSpan="5" style={{ textAlign: "center", padding: 16 }}>No former members yet</td></tr>
+              )}
+            </tbody>
+          </table>
+          {viewItem && viewItem.content && (
+            <pre style={{ marginTop: 10, maxHeight: 300, overflow: "auto", background: "#f5f5f5", padding: 10, fontSize: 12 }}>
+              {JSON.stringify(viewItem.content, null, 2)}
+            </pre>
+          )}
+        </div>
+      )}
+
       {/* ── SECTION TAB: WORKOUT / DIET PLANS ── */}
-      {tab === "section" && (
+      {tab === "section" && !isTrainer && <DietitianPanel role="dietitian" />}
+      {tab === "section" && isTrainer && (
         <>
           <h3>{sectionName} Management</h3>
 

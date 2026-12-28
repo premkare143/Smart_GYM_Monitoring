@@ -21,6 +21,11 @@
 }
 
 /* Base resets & typography */
+html, body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
 body {
   background-color: var(--sky);
   color: var(--text-main);
@@ -113,9 +118,11 @@ header button:hover {
 
 /* Page Container */
 .page {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 24px 20px 48px;
+  width: 100% !important;
+  max-width: 1360px !important;
+  margin: 0 auto !important;
+  padding: 18px 20px 48px !important;
+  box-sizing: border-box !important;
 }
 
 /* Navigation & Subnav */
@@ -328,100 +335,248 @@ button[style*="#d32f2f"]:hover:not(:disabled), button.danger:hover:not(:disabled
   color: var(--white) !important;
 }
 
-/* Actions Bar inside tables */
-.actions {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-
-.actions button {
-  padding: 4px 10px;
-  font-size: 12px;
-  border-radius: 16px;
-}
-
-/* ── Tables ── */
+/* ── Tables & Table Polish ── */
 table {
-  width: 100%;
-  border-collapse: separate;
-  border-spacing: 0;
-  background: var(--white);
-  border-radius: 12px;
-  overflow: hidden;
-  border: 1px solid var(--border-color);
-  box-shadow: var(--shadow-soft);
-  margin: 12px 0 24px;
+  width: 100% !important;
+  max-width: 100% !important;
+  table-layout: auto !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  background: var(--white) !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+  border: 1px solid var(--border-color) !important;
+  box-shadow: var(--shadow-soft) !important;
+  margin: 14px 0 24px !important;
+  box-sizing: border-box !important;
 }
 
-th {
-  background: linear-gradient(180deg, #102A45 0%, #0B2545 100%);
-  color: var(--white);
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.8px;
-  padding: 12px 16px;
-  border: none;
-  border-bottom: 2px solid var(--teal);
+table thead tr {
+  background: linear-gradient(90deg, #0B2545 0%, #134074 50%, #0F6E7B 80%, #13A89E 100%) !important;
 }
 
-td {
-  padding: 12px 16px;
-  border: none;
-  border-bottom: 1px solid #EDF2F7;
-  font-size: 13.5px;
-  color: var(--text-main);
+table thead th,
+table th {
+  background: transparent !important;
+  color: #FFFFFF !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  padding: 10px 10px !important;
+  border: none !important;
+  border-bottom: 2px solid var(--teal) !important;
+  vertical-align: middle !important;
+  text-align: left !important;
+  line-height: 1.3 !important;
 }
 
-tbody tr:nth-child(even) {
-  background: #FAFCFE;
+table thead tr:first-child th:first-child {
+  border-top-left-radius: 11px !important;
 }
 
-tbody tr:hover {
-  background: var(--mint);
-  transition: background 120ms ease;
+table thead tr:first-child th:last-child {
+  border-top-right-radius: 11px !important;
 }
 
-tbody tr:last-child td {
-  border-bottom: none;
+table td,
+table tbody td {
+  padding: 9px 10px !important;
+  border: none !important;
+  border-bottom: 1px solid #EDF2F7 !important;
+  font-size: 12.5px !important;
+  color: var(--text-main) !important;
+  vertical-align: middle !important;
+  word-break: break-word !important;
+}
+
+table tbody tr:nth-child(even) td {
+  background: #F8FAFD !important;
+}
+
+table tbody tr:nth-child(odd) td {
+  background: #FFFFFF !important;
+}
+
+table tbody tr:hover td {
+  background: var(--mint) !important;
+  transition: background 150ms ease !important;
+}
+
+table tbody tr:last-child td {
+  border-bottom: none !important;
+}
+
+table td b {
+  color: var(--navy) !important;
+  font-weight: 700 !important;
+}
+
+table td:first-child b {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+  font-size: 12px !important;
+  letter-spacing: 0.03em !important;
+}
+
+table td:nth-child(3) {
+  font-variant-numeric: tabular-nums !important;
+  letter-spacing: 0.01em !important;
+}
+
+/* Actions cell: organized multi-button cluster without overflowing */
+table td.actions,
+table tbody tr td.actions {
+  display: table-cell !important;
+  vertical-align: middle !important;
+  border: none !important;
+  border-bottom: 1px solid #EDF2F7 !important;
+  white-space: normal !important;
+  min-width: 190px !important;
+  max-width: 250px !important;
+  padding: 6px 8px !important;
+}
+
+table td.actions button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 3px 8px !important;
+  margin: 2px 2px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+  border-radius: 999px !important;
+  white-space: nowrap !important;
+  border: 1.2px solid var(--deep-blue) !important;
+  color: var(--deep-blue) !important;
+  background: #FFFFFF !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+  transition: all 0.12s ease !important;
+}
+
+table td.actions button:hover {
+  background: var(--deep-blue) !important;
+  color: #FFFFFF !important;
+}
+
+/* Generic table action buttons outside .actions */
+table button,
+table td button {
+  background: #FFFFFF !important;
+  color: var(--deep-blue) !important;
+  border: 1.2px solid var(--deep-blue) !important;
+  border-radius: 999px !important;
+  padding: 3px 9px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+  cursor: pointer !important;
+  transition: all 0.12s ease !important;
+  box-shadow: none !important;
+}
+
+table button:hover,
+table td button:hover {
+  background: var(--deep-blue) !important;
+  color: #FFFFFF !important;
+}
+
+/* Deactivate & Destructive buttons in tables and forms */
+table button[style*="#c62828"],
+table button[style*="rgb(198, 40, 40)"],
+table button[style*="#d32f2f"],
+table button[style*="rgb(211, 47, 47)"],
+table button.danger,
+button[style*="#c62828"],
+button[style*="rgb(198, 40, 40)"] {
+  background: #FFF5F5 !important;
+  color: var(--error) !important;
+  border: 1.2px solid #FFA39E !important;
+  border-radius: 999px !important;
+}
+
+table button[style*="#c62828"]:hover,
+table button[style*="rgb(198, 40, 40)"]:hover,
+table button[style*="#d32f2f"]:hover,
+table button[style*="rgb(211, 47, 47)"]:hover,
+table button.danger:hover,
+button[style*="#c62828"]:hover,
+button[style*="rgb(198, 40, 40)"]:hover {
+  background: var(--error) !important;
+  color: #FFFFFF !important;
+  border-color: var(--error) !important;
 }
 
 /* ── Badges & Status Pills ── */
-.badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 4px 12px;
-  border-radius: 16px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-  border: 1px solid transparent;
+.badge,
+table .badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 2.5px 9px !important;
+  border-radius: 999px !important;
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase !important;
+  border: 1px solid #CAD5E2 !important;
+  background: #EDF2F7 !important;
+  color: #2D3748 !important;
+  line-height: 1.35 !important;
 }
 
-.badge.active, .badge.approved {
-  background: #E8F8EE;
-  color: var(--success);
-  border-color: #B7EB8F;
+/* Shift & unclassified badges (e.g. MORNING, EVENING, doc types) */
+.badge:not(.active):not(.inactive):not(.pending):not(.approved):not(.rejected):not(.reassignment_pending):not(.under_review),
+table .badge:not(.active):not(.inactive):not(.pending):not(.approved):not(.rejected):not(.reassignment_pending):not(.under_review),
+table td:nth-child(4) .badge {
+  background: #EEF2FF !important;
+  color: #3730A3 !important;
+  border: 1px solid #C7D2FE !important;
 }
 
-.badge.inactive, .badge.rejected {
-  background: #FFF1F0;
-  color: var(--error);
-  border-color: #FFA39E;
+.badge.active,
+.badge.approved,
+table .badge.active,
+table .badge.approved {
+  background: #ECFDF5 !important;
+  color: #065F46 !important;
+  border: 1px solid #A7F3D0 !important;
 }
 
-.badge.pending, .badge.reassignment_pending {
-  background: #FFFBE6;
-  color: #D48806;
-  border-color: #FFE58F;
+.badge.inactive,
+.badge.rejected,
+table .badge.inactive,
+table .badge.rejected {
+  background: #FEF2F2 !important;
+  color: #991B1B !important;
+  border: 1px solid #FECACA !important;
 }
 
-.badge.under_review {
-  background: #E6F7FF;
-  color: var(--info);
-  border-color: #91D5FF;
+.badge.pending,
+.badge.reassignment_pending,
+table .badge.pending,
+table .badge.reassignment_pending {
+  background: #FFFBEB !important;
+  color: #92400E !important;
+  border: 1px solid #FDE68A !important;
+}
+
+.badge.under_review,
+table .badge.under_review {
+  background: #EFF6FF !important;
+  color: #1E40AF !important;
+  border: 1px solid #BFDBFE !important;
+}
+
+/* Filter Card / Form above tables */
+form.card.grid,
+.card form.grid {
+  border-radius: 14px !important;
+  padding: 18px 20px !important;
+  box-shadow: var(--shadow-soft) !important;
+  border: 1px solid var(--border-color) !important;
+  margin-bottom: 20px !important;
 }
 
 /* ── Modals & Overlays ── */

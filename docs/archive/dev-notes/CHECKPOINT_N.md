@@ -1,0 +1,3 @@
+Done: Completed N1 (DietitianPanel supplement draft/edit/approve), N2 (Payments tab in OwnerDashboard, Membership button on Flutter DashboardScreen, auto-create Membership on member creation, scripts/fix_memberships.js), N3 (409 idempotent responses & dedupe), N4 (scripts/fix_stuck_requests.js & clear unfinished-request 409 messages).
+Next: Wait for React build (task-5436) & run scripts/fix_memberships.js / dedupe_requests.js / fix_stuck_requests.js once MongoDB responds, then test on emulator-5554.
+Restart: MongoDB, backend (cd backend; npm start), ML (C:\Users\PREM\AppData\Local\Python\bin\python.exe -m uvicorn ml.api.app:app --port 8000), React (cd frontend; npm start).

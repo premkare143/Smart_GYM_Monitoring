@@ -1,4 +1,4 @@
-﻿# scripts/apply_design.ps1
+# scripts/apply_design.ps1
 # Enables the new presentation design layer for both Flutter Member App and React Web App.
 
 $ErrorActionPreference = "Stop"

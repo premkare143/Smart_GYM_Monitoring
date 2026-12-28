@@ -143,6 +143,34 @@ exports.createUser = asyncHandler(async (req, res) => {
 
   const password = generatePassword();
   const user = await saveUnique(() => User.create({ ...data, password }));
+
+  // N2: Auto-create Membership for every new member
+  if (user.role === "member") {
+    try {
+      const MembershipPlan = require("../models/MembershipPlan");
+      const Membership = require("../models/Membership");
+      const { DEFAULT_PLANS } = require("../config/membership");
+      let monthly = await MembershipPlan.findOne({ name: "Monthly" });
+      if (!monthly) {
+        await MembershipPlan.insertMany(DEFAULT_PLANS);
+        monthly = await MembershipPlan.findOne({ name: "Monthly" });
+      }
+      if (monthly) {
+        const now = new Date();
+        await Membership.create({
+          memberId: user._id,
+          planId: monthly._id,
+          startDate: now,
+          endDate: new Date(now.getTime() + monthly.durationDays * 24 * 60 * 60 * 1000),
+          status: "Active",
+          lastPaymentId: null,
+        });
+      }
+    } catch (_e) {
+      // Non-fatal
+    }
+  }
+
   res.status(201).json({ user, password });
 });
 

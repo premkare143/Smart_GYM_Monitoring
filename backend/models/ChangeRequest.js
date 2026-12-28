@@ -8,13 +8,14 @@ const changeRequestSchema = new mongoose.Schema(
       required: true,
       index: true,
     },
-    // "trainer", "dietitian", or "health"
+    // "trainer", "dietitian", "health", or "personal"
     type: {
       type: String,
-      enum: ["trainer", "dietitian", "health"],
+      enum: ["trainer", "dietitian", "health", "personal"],
       required: true,
       index: true,
     },
+    clientRequestId: { type: String, default: null, index: true },
     reason: { type: String, required: true },
     areas: { type: mongoose.Schema.Types.Mixed, default: null }, // optional areas for health updates
     status: {

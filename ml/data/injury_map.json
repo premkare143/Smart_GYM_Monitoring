@@ -1,0 +1,69 @@
+{
+  "RECOVERED_INJURY_CAUTION_WEEKS": 12,
+  "areas": {
+    "leg": {
+      "excludedMuscleGroups": ["quadriceps", "quads", "hamstrings", "glutes", "calves", "adductors", "abductors", "legs"],
+      "excludedKeywords": ["squat", "lunge", "jump", "leg press", "leg extension", "leg curl", "deadlift", "calf raise", "run", "sprint", "step up", "step-up", "plyometric", "burpee", "box jump", "split squat", "thruster", "clean", "snatch"]
+    },
+    "thigh": {
+      "excludedMuscleGroups": ["quadriceps", "quads", "hamstrings", "adductors", "abductors"],
+      "excludedKeywords": ["squat", "lunge", "jump", "leg press", "leg extension", "leg curl", "deadlift", "run", "sprint", "step up", "step-up", "split squat"]
+    },
+    "hamstring": {
+      "excludedMuscleGroups": ["hamstrings"],
+      "excludedKeywords": ["deadlift", "rdl", "leg curl", "good morning", "hamstring", "lunge", "sprint", "run", "hip hinge", "kettlebell swing"]
+    },
+    "calf": {
+      "excludedMuscleGroups": ["calves"],
+      "excludedKeywords": ["calf raise", "jump", "sprint", "run", "skip", "rope", "plyometric", "box jump"]
+    },
+    "foot": {
+      "excludedMuscleGroups": ["calves"],
+      "excludedKeywords": ["run", "sprint", "jump", "skip", "calf raise", "lunge", "squat", "plyometric", "box jump", "burpee"]
+    },
+    "knee": {
+      "excludedMuscleGroups": ["quadriceps", "quads", "hamstrings", "glutes", "calves"],
+      "excludedKeywords": ["squat", "lunge", "jump", "leg press", "leg extension", "leg curl", "deadlift", "run", "sprint", "step up", "step-up", "plyometric", "burpee", "box jump", "split squat"]
+    },
+    "ankle": {
+      "excludedMuscleGroups": ["calves"],
+      "excludedKeywords": ["run", "sprint", "jump", "calf raise", "skip", "plyometric", "box jump", "lunge", "squat"]
+    },
+    "hip": {
+      "excludedMuscleGroups": ["glutes", "adductors", "abductors", "hip flexors"],
+      "excludedKeywords": ["squat", "deadlift", "lunge", "hip thrust", "leg press", "swing", "sprint", "run"]
+    },
+    "lower back": {
+      "excludedMuscleGroups": ["lower back"],
+      "excludedKeywords": ["deadlift", "good morning", "back squat", "barbell row", "bent over row", "bent-over row", "hyperextension", "clean", "snatch", "overhead press", "t-bar row", "romanian deadlift", "rdl"]
+    },
+    "upper back": {
+      "excludedMuscleGroups": ["middle back", "lats", "traps", "upper back"],
+      "excludedKeywords": ["row", "pull-up", "pullup", "pulldown", "shrug", "face pull", "deadlift"]
+    },
+    "neck": {
+      "excludedMuscleGroups": ["neck", "traps"],
+      "excludedKeywords": ["shrug", "neck", "overhead press", "behind the neck", "upright row", "crunch"]
+    },
+    "shoulder": {
+      "excludedMuscleGroups": ["shoulders", "deltoids", "delts"],
+      "excludedKeywords": ["overhead press", "shoulder press", "military press", "lateral raise", "front raise", "upright row", "dip", "incline press", "bench press", "push-up", "pushup", "arnold press", "fly", "pull-up"]
+    },
+    "elbow": {
+      "excludedMuscleGroups": ["triceps", "biceps", "forearms"],
+      "excludedKeywords": ["curl", "extension", "skullcrusher", "dip", "pushdown", "press", "pull-up"]
+    },
+    "wrist": {
+      "excludedMuscleGroups": ["forearms"],
+      "excludedKeywords": ["curl", "wrist", "push-up", "pushup", "bench press", "barbell", "clean", "front squat", "plank"]
+    },
+    "chest": {
+      "excludedMuscleGroups": ["chest", "pectorals"],
+      "excludedKeywords": ["bench press", "push-up", "pushup", "chest press", "fly", "dip", "incline press", "decline press", "cable crossover"]
+    },
+    "other": {
+      "excludedMuscleGroups": [],
+      "excludedKeywords": []
+    }
+  }
+}

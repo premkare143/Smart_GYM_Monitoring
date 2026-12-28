@@ -10,6 +10,7 @@ from pydantic import BaseModel, Field
 from typing import Optional, List, Dict, Any
 
 from ml.src.generate import PlanGenerator
+from ml.src.diet_generate import DietPlanGenerator
 
 app = FastAPI(
     title="Smart Gym ML Workout Recommendation Engine",
@@ -27,16 +28,23 @@ app.add_middleware(
 
 # Initialize model engine
 generator: Optional[PlanGenerator] = None
+diet_generator: Optional[DietPlanGenerator] = None
 
 @app.on_event("startup")
 def startup_event():
-    global generator
+    global generator, diet_generator
     try:
         generator = PlanGenerator()
-        print("✓ Smart Gym PlanGenerator initialized successfully.")
+        print("OK: Smart Gym PlanGenerator initialized successfully.")
     except Exception as e:
         print(f"Error initializing PlanGenerator: {e}")
         generator = None
+    try:
+        diet_generator = DietPlanGenerator()
+        print("OK: Smart Gym DietPlanGenerator initialized successfully.")
+    except Exception as e:
+        print(f"Error initializing DietPlanGenerator: {e}")
+        diet_generator = None
 
 class WorkoutGenerateRequest(BaseModel):
     memberSnapshot: Dict[str, Any] = Field(..., description="Full member health record snapshot")
@@ -71,6 +79,27 @@ def generate_workout(req: WorkoutGenerateRequest):
         return plan
     except Exception as err:
         raise HTTPException(status_code=500, detail=f"Generation failed: {str(err)}")
+
+class DietGenerateRequest(BaseModel):
+    memberSnapshot: Dict[str, Any] = Field(..., description="Full member health record snapshot for diet")
+    previousFingerprints: Optional[List[List[str]]] = Field(default=[], description="Food ID lists from approved plans + last 5 fingerprints")
+    seed: Optional[int] = Field(default=None, description="Optional randomization seed")
+
+@app.post("/generate-diet")
+def generate_diet(req: DietGenerateRequest):
+    if diet_generator is None:
+        raise HTTPException(status_code=503, detail="Diet recommendation model is not loaded.")
+    try:
+        plan = diet_generator.generate(
+            member_snapshot=req.memberSnapshot,
+            previous_fingerprints=req.previousFingerprints,
+            seed=req.seed
+        )
+        return plan
+    except ValueError as err:
+        raise HTTPException(status_code=400, detail=str(err))
+    except Exception as err:
+        raise HTTPException(status_code=500, detail=f"Diet generation failed: {str(err)}")
 
 # Backward-compatibility routes for existing tests
 @app.get("/api/v1/recommend/catalog")

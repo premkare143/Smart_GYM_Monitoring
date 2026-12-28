@@ -1,0 +1,27 @@
+{
+  "model_version": "1.0.0",
+  "training_date": "2026-12-27T14:15:32.735148+00:00",
+  "data_files": [
+    "ml/data/processed/clean_indian_foods.csv"
+  ],
+  "rows_total": 538,
+  "rows_classifier": 534,
+  "categories_classifier": 5,
+  "features_numeric": [
+    "energy_kcal",
+    "protein_g",
+    "fat_g",
+    "carbs_g",
+    "fiber_g"
+  ],
+  "seed": 42,
+  "split": "80/20 stratified",
+  "sklearn_version": "1.9.1",
+  "numpy_version": "2.4.4",
+  "pandas_version": "3.0.3",
+  "metrics": {
+    "category_classifier_accuracy": 0.9907,
+    "category_classifier_macro_f1": 0.9685
+  },
+  "notes": "Calorie/macro targets use the Mifflin-St Jeor formula (not ML). Allergen and diet-preference filtering are hard server-side rules."
+}

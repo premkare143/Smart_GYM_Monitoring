@@ -1,0 +1,15 @@
+{
+  "milk": ["milk", "paneer", "curd", "dahi", "yogurt", "yoghurt", "ghee", "butter", "cheese", "cream", "khoa", "khoya", "mawa", "lassi", "buttermilk", "chaas", "malai", "whey", "casein", "chhena", "chenna", "condensed milk", "milk powder"],
+  "dairy": ["milk", "paneer", "curd", "dahi", "yogurt", "yoghurt", "ghee", "butter", "cheese", "cream", "khoa", "khoya", "mawa", "lassi", "buttermilk", "chaas", "malai", "whey", "casein", "chhena", "chenna"],
+  "egg": ["egg", "anda", "omelette", "omelet", "egg white", "egg yolk", "mayonnaise"],
+  "peanut": ["peanut", "groundnut", "moongphali", "moongfali", "mungfali", "singdana", "peanut butter"],
+  "tree nuts": ["almond", "badam", "cashew", "kaju", "walnut", "akhrot", "pistachio", "pista", "hazelnut", "pecan", "macadamia", "pine nut", "chilgoza", "brazil nut", "nut"],
+  "nuts": ["almond", "badam", "cashew", "kaju", "walnut", "akhrot", "pistachio", "pista", "hazelnut", "pecan", "peanut", "groundnut"],
+  "soy": ["soy", "soya", "soybean", "soyabean", "tofu", "edamame", "tempeh", "miso", "soy milk", "soya chunk"],
+  "wheat": ["wheat", "atta", "maida", "suji", "sooji", "rava", "semolina", "roti", "chapati", "paratha", "naan", "bread", "pasta", "noodle", "daliya", "bulgur", "seitan", "biscuit", "rusk"],
+  "gluten": ["wheat", "atta", "maida", "suji", "sooji", "rava", "semolina", "barley", "jau", "rye", "roti", "chapati", "paratha", "naan", "bread", "pasta", "noodle", "daliya", "seitan"],
+  "fish": ["fish", "machli", "salmon", "tuna", "mackerel", "bangda", "sardine", "rohu", "katla", "hilsa", "pomfret", "surmai", "cod", "trout", "tilapia", "anchovy"],
+  "shellfish": ["shrimp", "prawn", "jhinga", "crab", "lobster", "oyster", "mussel", "clam", "scallop", "squid", "calamari", "shellfish"],
+  "sesame": ["sesame", "til", "tahini", "gingelly"],
+  "mustard": ["mustard", "sarson", "rai", "kasundi"]
+}

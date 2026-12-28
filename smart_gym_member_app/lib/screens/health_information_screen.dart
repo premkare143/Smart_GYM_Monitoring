@@ -482,9 +482,11 @@ class _HealthInformationScreenState extends State<HealthInformationScreen> {
           ElevatedButton(
             onPressed: () async {
               final reason = reasonCtrl.text.trim();
-              if (reason.isEmpty) {
+              if (reason.length < 10 || !RegExp(r'[a-zA-Z]').hasMatch(reason)) {
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Please enter a reason')),
+                  const SnackBar(
+                    content: Text('Please write a short reason (at least 10 characters).'),
+                  ),
                 );
                 return;
               }
@@ -499,10 +501,10 @@ class _HealthInformationScreenState extends State<HealthInformationScreen> {
                 nav.pop();
                 scaffold.showSnackBar(
                   const SnackBar(
-                    content: Text('Health update request sent to Owner!'),
+                    content: Text('Request sent'),
                   ),
                 );
-                _loadHealthRecord();
+                await _loadHealthRecord();
               } catch (e) {
                 scaffold.showSnackBar(SnackBar(content: Text(e.toString())));
               }

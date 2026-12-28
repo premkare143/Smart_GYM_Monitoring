@@ -1,0 +1,3 @@
+Done: Completed P1 (Health dialog 10-char validation + single submit lock + clientRequestId), P2 (PERSONAL_INFO_LOCKED 403 in memberController.js + PersonalInfoVersion), P3 (Owner read-only 403 on all workout/diet/supplement write routes), P4 (HandoverRecord model, handover helper/controller/routes mounted at /api/handovers, backfill_handovers.js).
+Next: P5 - Run final syntax checks, React build, and update docs/PROJECT_FINAL_STATUS.md.
+Restart: MongoDB, backend (cd backend; npm start), ML (C:\Users\PREM\AppData\Local\Python\bin\python.exe -m uvicorn ml.api.app:app --port 8000), React (cd frontend; npm start).

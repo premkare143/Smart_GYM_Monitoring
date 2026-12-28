@@ -1,0 +1,3 @@
+Done: Completed Q1 (root causes identified), Q2 (Owner 3-tab read-only Workout/Diet/Supplements + fixed days modal + removed Actions/Approve), Q3 (Trainer/Dietitian My plans + Former members + fix_plan_approvers.js), Q4/Q5 (hooked createHandoverSnapshot in assignmentController.js + Owner Handovers tab).
+Next: Confirm task-5605 (DB scripts) & task-5606 (React build), restart backend/ML/React cleanly, and test live on emulator-5554.
+Restart: MongoDB, backend (cd backend; npm start), ML (C:\Users\PREM\AppData\Local\Python\bin\python.exe -m uvicorn ml.api.app:app --port 8000), React (cd frontend; npm start).

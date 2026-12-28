@@ -5,6 +5,26 @@ import 'storage_service.dart';
 
 /// Central HTTP helper. On 401, clears token (caller decides navigation).
 class ApiService {
+  // ── Generic helpers ────────────────────────────────────────────────────────
+
+  static Future<Map<String, dynamic>> get(String path) async {
+    final res = await http.get(
+      Uri.parse('$kBaseUrl$path'),
+      headers: await _authHeaders(),
+    );
+    return _parse(res);
+  }
+
+  static Future<Map<String, dynamic>> post(
+      String path, Map<String, dynamic> body) async {
+    final res = await http.post(
+      Uri.parse('$kBaseUrl$path'),
+      headers: await _authHeaders(),
+      body: jsonEncode(body),
+    );
+    return _parse(res);
+  }
+
   // ── Auth ───────────────────────────────────────────────────────────────────
 
   static Future<Map<String, dynamic>> login(

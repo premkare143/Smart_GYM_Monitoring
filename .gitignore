@@ -9,4 +9,6 @@ __pycache__/
 *.pyc
 .gradle/
 .idea/
-
+android/local.properties
+docs/private/
+_archive_review/
