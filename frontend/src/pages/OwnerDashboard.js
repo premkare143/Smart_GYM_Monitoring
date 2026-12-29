@@ -1,6 +1,20 @@
 import { useCallback, useEffect, useState } from "react";
 import { api, viewFileBlob } from "../api";
 import PaymentsPanel from "../components/PaymentsPanel";
+import Icon from "../design/Icon";
+
+const OWNER_TAB_ICONS = {
+  dashboard: "dashboard",
+  trainer: "dumbbell",
+  dietitian: "nutrition",
+  member: "users",
+  change_requests: "clipboardList",
+  reassignments: "repeat",
+  plans: "fileText",
+  handovers: "history",
+  time_slots: "clock",
+  payments: "creditCard",
+};
 
 const QUESTIONS = [
   "What is your mother's maiden name?",
@@ -512,7 +526,7 @@ export default function OwnerDashboard({ user, onLogout }) {
       try {
         const slotsRes = await api(`/owner/time-slots?trainerId=${activeStaff[0]._id}`);
         defaultSlots = (slotsRes.slots || []).filter((s) => !s.isBooked);
-      } catch (_) {}
+      } catch (_) { }
     }
 
     setReassignForm({
@@ -536,7 +550,7 @@ export default function OwnerDashboard({ user, onLogout }) {
         availableSlots: freeSlots,
         timeSlotId: freeSlots[0]?._id || "",
       }));
-    } catch (_) {}
+    } catch (_) { }
   };
 
   const confirmReassignment = () => {
@@ -590,37 +604,63 @@ export default function OwnerDashboard({ user, onLogout }) {
   const label = TABS.find((t) => t[0] === tab)?.[1] || "Dashboard";
 
   return (
-    <div className="page">
-      <header>
-        <b>Smart Gym — Owner Management Portal</b>
-        <span>
-          Logged in as: <strong>{user.name}</strong> ({user.role}){" "}
-          <button onClick={onLogout}>Logout</button>
-        </span>
-      </header>
+    <div className="sg-shell">
+      <aside className="sg-sidebar">
+        <div className="sg-sidebar-brand">
+          <span className="sg-brand-badge sg-brand-badge--sm" aria-hidden="true">
+            <Icon name="dumbbell" size={18} />
+          </span>
+          <div className="sg-sidebar-brand-text">
+            <strong>Smart Gym</strong>
+            <span>Owner Portal</span>
+          </div>
+        </div>
 
-      <nav>
-        {TABS.map(([k, l]) => (
-          <button
-            key={k}
-            className={tab === k ? "active" : ""}
-            onClick={() => switchTab(k)}
-          >
-            {l}
-            {k === "change_requests" && counts?.pendingChangeRequests > 0 && (
-              <span style={{ marginLeft: 6, background: "#f44336", color: "#fff", padding: "1px 6px", borderRadius: 10, fontSize: 11 }}>
-                {counts.pendingChangeRequests}
-              </span>
-            )}
-            {k === "reassignments" && counts?.pendingReassignments > 0 && (
-              <span style={{ marginLeft: 6, background: "#ff9800", color: "#fff", padding: "1px 6px", borderRadius: 10, fontSize: 11 }}>
-                {counts.pendingReassignments}
-              </span>
-            )}
+        <nav className="sg-sidebar-nav" aria-label="Owner Navigation">
+          {TABS.map(([k, l]) => (
+            <button
+              key={k}
+              className={`sg-nav-item${tab === k ? " active" : ""}`}
+              onClick={() => switchTab(k)}
+            >
+              <Icon name={OWNER_TAB_ICONS[k] || "dashboard"} size={18} />
+              <span className="sg-nav-label">{l}</span>
+              {k === "change_requests" && counts?.pendingChangeRequests > 0 && (
+                <span className="sg-nav-count">
+                  {counts.pendingChangeRequests}
+                </span>
+              )}
+              {k === "reassignments" && counts?.pendingReassignments > 0 && (
+                <span className="sg-nav-count">
+                  {counts.pendingReassignments}
+                </span>
+              )}
+            </button>
+          ))}
+        </nav>
+
+        <div className="sg-sidebar-footer">
+          <div className="sg-sidebar-user">
+            <strong>{user.name}</strong>
+            <span>{user.role}</span>
+          </div>
+          <button className="sg-logout-btn" onClick={onLogout}>
+            <Icon name="logOut" size={16} />
+            <span>Logout</span>
           </button>
-        ))}
-      </nav>
+        </div>
+      </aside>
 
+      <div className="sg-main">
+        <header className="sg-topbar">
+          <h1 className="sg-topbar-title">{label}</h1>
+          <div className="sg-topbar-meta">
+            <span>{user.name}</span>
+            <span className="badge active">{user.role}</span>
+          </div>
+        </header>
+
+        <main className="sg-content">
       {error && <p className="error">{error}</p>}
       {msg && <p className="ok">{msg}</p>}
 
@@ -628,11 +668,11 @@ export default function OwnerDashboard({ user, onLogout }) {
 
       {/* Generated credentials modal/card */}
       {creds && (
-        <div className="card" style={{ borderLeft: "4px solid #1976d2" }}>
+        <div className="card sg-alert-info">
           <b>New Credentials for {creds.name}</b>
-          <p>Login ID (mobile): <b>{creds.loginId}</b></p>
-          <p>Auto-generated Password: <b>{creds.password}</b></p>
-          <p style={{ color: "#666", fontSize: 12 }}>
+          <p>Login ID (mobile): <b className="sg-mono">{creds.loginId}</b></p>
+          <p>Auto-generated Password: <b className="sg-mono">{creds.password}</b></p>
+          <p className="sg-small sg-muted">
             Note down this password now. It will not be shown again.
           </p>
           <button onClick={() => setCreds(null)}>Done / Dismiss</button>
@@ -643,42 +683,96 @@ export default function OwnerDashboard({ user, onLogout }) {
       {tab === "dashboard" && counts && (
         <>
           <div className="stats">
-            <div className="card">
-              Trainers
-              <h2>{counts.trainers}</h2>
+            <div className="card sg-stat-card">
+              <div>
+                <div className="sg-stat-label">Trainers</div>
+                <div className="sg-stat-value">{counts.trainers}</div>
+              </div>
+              <span className="sg-stat-icon sg-stat-icon--accent" aria-hidden="true">
+                <Icon name="dumbbell" size={20} />
+              </span>
             </div>
-            <div className="card">
-              Dietitians
-              <h2>{counts.dietitians}</h2>
+            <div className="card sg-stat-card">
+              <div>
+                <div className="sg-stat-label">Dietitians</div>
+                <div className="sg-stat-value">{counts.dietitians}</div>
+              </div>
+              <span className="sg-stat-icon sg-stat-icon--accent" aria-hidden="true">
+                <Icon name="nutrition" size={20} />
+              </span>
             </div>
-            <div className="card">
-              Members
-              <h2>{counts.members}</h2>
+            <div className="card sg-stat-card">
+              <div>
+                <div className="sg-stat-label">Members</div>
+                <div className="sg-stat-value">{counts.members}</div>
+              </div>
+              <span className="sg-stat-icon" aria-hidden="true">
+                <Icon name="users" size={20} />
+              </span>
             </div>
-            <div className="card">
-              Inactive Accounts
-              <h2>{counts.inactive}</h2>
+            <div className="card sg-stat-card">
+              <div>
+                <div className="sg-stat-label">Inactive Accounts</div>
+                <div className="sg-stat-value">{counts.inactive}</div>
+              </div>
+              <span className="sg-stat-icon" aria-hidden="true">
+                <Icon name="lock" size={20} />
+              </span>
             </div>
-            <div className="card" style={{ borderLeft: "4px solid #f44336" }}>
-              Pending Change Requests
-              <h2>{counts.pendingChangeRequests || 0}</h2>
+            <div className="card sg-stat-card">
+              <div>
+                <div className="sg-stat-label">Pending Change Requests</div>
+                <div className="sg-stat-value">{counts.pendingChangeRequests || 0}</div>
+              </div>
+              <span className="sg-stat-icon sg-stat-icon--error" aria-hidden="true">
+                <Icon name="clipboardList" size={20} />
+              </span>
             </div>
-            <div className="card" style={{ borderLeft: "4px solid #ff9800" }}>
-              Pending Reassignments
-              <h2>{counts.pendingReassignments || 0}</h2>
+            <div className="card sg-stat-card">
+              <div>
+                <div className="sg-stat-label">Pending Reassignments</div>
+                <div className="sg-stat-value">{counts.pendingReassignments || 0}</div>
+              </div>
+              <span className="sg-stat-icon sg-stat-icon--warn" aria-hidden="true">
+                <Icon name="repeat" size={20} />
+              </span>
             </div>
           </div>
 
-          <div className="card" style={{ marginTop: 20 }}>
+          <div className="card">
             <h3>System Quick Actions</h3>
-            <p style={{ fontSize: 13, color: "#555" }}>
-              Review pending change requests from members, reassign inactive staff, manage workout and diet plans, or upload professional documents for trainers and dietitians.
+            <p className="sg-section-subtitle">
+              Review pending change requests from members, reassign inactive staff, inspect workout and diet plans, or manage time slots.
             </p>
-            <div style={{ display: "flex", gap: 10, marginTop: 10 }}>
-              <button onClick={() => switchTab("change_requests")}>Review Change Requests</button>
-              <button onClick={() => switchTab("reassignments")}>Check Reassignments</button>
-              <button onClick={() => switchTab("plans")}>Review Plans</button>
-              <button onClick={() => switchTab("time_slots")}>Manage Time Slots</button>
+            <div className="sg-quick-grid">
+              <button className="sg-quick-btn" onClick={() => switchTab("change_requests")}>
+                <span className="sg-quick-btn-left">
+                  <Icon name="clipboardList" size={18} />
+                  <span>Review Change Requests</span>
+                </span>
+                <Icon name="arrowRight" size={16} />
+              </button>
+              <button className="sg-quick-btn" onClick={() => switchTab("reassignments")}>
+                <span className="sg-quick-btn-left">
+                  <Icon name="repeat" size={18} />
+                  <span>Check Reassignments</span>
+                </span>
+                <Icon name="arrowRight" size={16} />
+              </button>
+              <button className="sg-quick-btn" onClick={() => switchTab("plans")}>
+                <span className="sg-quick-btn-left">
+                  <Icon name="fileText" size={18} />
+                  <span>Review Plans</span>
+                </span>
+                <Icon name="arrowRight" size={16} />
+              </button>
+              <button className="sg-quick-btn" onClick={() => switchTab("time_slots")}>
+                <span className="sg-quick-btn-left">
+                  <Icon name="clock" size={18} />
+                  <span>Manage Time Slots</span>
+                </span>
+                <Icon name="arrowRight" size={16} />
+              </button>
             </div>
           </div>
         </>
@@ -860,7 +954,7 @@ export default function OwnerDashboard({ user, onLogout }) {
 
           {/* Member Direct Assignment Dialog */}
           {assign && (
-            <div className="card" style={{ borderLeft: "4px solid #1976d2" }}>
+            <div className="card sg-alert-info">
               <b>Assign Staff for {assign.name}</b>
               <div style={{ display: "flex", gap: 12, marginTop: 10, alignItems: "center" }}>
                 <label>
@@ -1062,62 +1156,62 @@ export default function OwnerDashboard({ user, onLogout }) {
                     ? cr.consumedAt
                       ? "Used"
                       : cr.editUnlocked
-                      ? `Unlocked until ${cr.unlockExpiresAt ? new Date(cr.unlockExpiresAt).toLocaleDateString() : "-"}`
-                      : cr.status?.toLowerCase() === "expired"
-                      ? "Expired"
-                      : "Waiting"
+                        ? `Unlocked until ${cr.unlockExpiresAt ? new Date(cr.unlockExpiresAt).toLocaleDateString() : "-"}`
+                        : cr.status?.toLowerCase() === "expired"
+                          ? "Expired"
+                          : "Waiting"
                     : null;
                 return (
-                <tr key={cr._id}>
-                  <td>{cr.createdAt ? new Date(cr.createdAt).toLocaleDateString() : "-"}</td>
-                  <td>{fullName(cr.member)} ({cr.member?.userId})</td>
-                  <td><b>{cr.type?.toUpperCase()}</b></td>
-                  <td>{cr.reason}</td>
-                  <td>
-                    {cr.type === "health" || cr.type === "personal" ? (
-                      <div style={{ fontSize: 12 }}>
-                        <div>{cr.type === "health" ? `Health Record v${cr.member?.healthRecordVersion || 1}` : "Personal info"}</div>
-                        {cr.areas && <div>Areas: {Array.isArray(cr.areas) ? cr.areas.join(", ") : String(cr.areas)}</div>}
-                        <div>Permission: {unlockStatus}</div>
-                      </div>
-                    ) : (
-                      <div style={{ fontSize: 12 }}>
-                        <div>Current: {fullName(cr.oldAssignee)}</div>
-                        <div>New: {cr.newAssignee ? fullName(cr.newAssignee) : "-"}</div>
-                      </div>
-                    )}
-                  </td>
-                  <td>
-                    <span className={`badge ${cr.status}`}>
-                      {cr.status}
-                    </span>
-                    {(cr.ownerNote || cr.decisionNote) && (
-                      <div style={{ fontSize: 11, color: "#666", marginTop: 2 }}>
-                        Note: {cr.ownerNote || cr.decisionNote}
-                      </div>
-                    )}
-                  </td>
-                  <td className="actions">
-                    {cr.status?.toLowerCase() === "pending" ? (
-                      <>
-                        <button
-                          onClick={() => approveChangeRequest(cr)}
-                          style={{ background: "#2e7d32", color: "#fff", borderColor: "#2e7d32" }}
-                        >
-                          Approve
-                        </button>
-                        <button
-                          onClick={() => rejectChangeRequest(cr)}
-                          style={{ background: "#c62828", color: "#fff", borderColor: "#c62828" }}
-                        >
-                          Reject
-                        </button>
-                      </>
-                    ) : (
-                      <span style={{ fontSize: 12, color: "#777" }}>Decided ({cr.status})</span>
-                    )}
-                  </td>
-                </tr>
+                  <tr key={cr._id}>
+                    <td>{cr.createdAt ? new Date(cr.createdAt).toLocaleDateString() : "-"}</td>
+                    <td>{fullName(cr.member)} ({cr.member?.userId})</td>
+                    <td><b>{cr.type?.toUpperCase()}</b></td>
+                    <td>{cr.reason}</td>
+                    <td>
+                      {cr.type === "health" || cr.type === "personal" ? (
+                        <div style={{ fontSize: 12 }}>
+                          <div>{cr.type === "health" ? `Health Record v${cr.member?.healthRecordVersion || 1}` : "Personal info"}</div>
+                          {cr.areas && <div>Areas: {Array.isArray(cr.areas) ? cr.areas.join(", ") : String(cr.areas)}</div>}
+                          <div>Permission: {unlockStatus}</div>
+                        </div>
+                      ) : (
+                        <div style={{ fontSize: 12 }}>
+                          <div>Current: {fullName(cr.oldAssignee)}</div>
+                          <div>New: {cr.newAssignee ? fullName(cr.newAssignee) : "-"}</div>
+                        </div>
+                      )}
+                    </td>
+                    <td>
+                      <span className={`badge ${cr.status}`}>
+                        {cr.status}
+                      </span>
+                      {(cr.ownerNote || cr.decisionNote) && (
+                        <div style={{ fontSize: 11, color: "#666", marginTop: 2 }}>
+                          Note: {cr.ownerNote || cr.decisionNote}
+                        </div>
+                      )}
+                    </td>
+                    <td className="actions">
+                      {cr.status?.toLowerCase() === "pending" ? (
+                        <>
+                          <button
+                            onClick={() => approveChangeRequest(cr)}
+                            style={{ background: "#2e7d32", color: "#fff", borderColor: "#2e7d32" }}
+                          >
+                            Approve
+                          </button>
+                          <button
+                            onClick={() => rejectChangeRequest(cr)}
+                            style={{ background: "#c62828", color: "#fff", borderColor: "#c62828" }}
+                          >
+                            Reject
+                          </button>
+                        </>
+                      ) : (
+                        <span style={{ fontSize: 12, color: "#777" }}>Decided ({cr.status})</span>
+                      )}
+                    </td>
+                  </tr>
                 );
               })}
               {changeRequests.length === 0 && (
@@ -1863,7 +1957,7 @@ export default function OwnerDashboard({ user, onLogout }) {
             <p>
               Member: <b>{fullName(activeModal.data.member)}</b> ({activeModal.data.member?.userId})
             </p>
-            <p style={{ background: "#fff3e0", padding: 10, borderRadius: 4, fontSize: 13, borderLeft: "4px solid #ff9800" }}>
+            <p className="sg-alert-warning">
               <b>Member's Reason:</b> <em>"{activeModal.data.reason}"</em>
             </p>
 
@@ -2153,6 +2247,8 @@ export default function OwnerDashboard({ user, onLogout }) {
           </div>
         </div>
       )}
+        </main>
+      </div>
     </div>
   );
 }

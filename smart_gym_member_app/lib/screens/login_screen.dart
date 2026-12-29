@@ -3,6 +3,8 @@ import 'package:provider/provider.dart';
 
 import '../providers/auth_provider.dart';
 import '../providers/member_provider.dart';
+import '../theme/app_icons.dart';
+import '../theme/app_tokens.dart';
 import '../utils/constants.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -77,46 +79,141 @@ class _LoginScreenState extends State<LoginScreen> {
   Widget build(BuildContext context) {
     final loading = context.watch<AuthProvider>().loading;
     return Scaffold(
-      appBar: AppBar(title: const Text('Smart Gym – Member Login')),
-      body: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Form(
-          key: _formKey,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              TextFormField(
-                controller: _userIdCtrl,
-                decoration: const InputDecoration(labelText: 'Member ID'),
-                validator: (v) => (v == null || v.trim().isEmpty)
-                    ? 'Enter your member ID'
-                    : null,
-              ),
-              const SizedBox(height: 16),
-              TextFormField(
-                controller: _passwordCtrl,
-                decoration: InputDecoration(
-                  labelText: 'Password',
-                  suffixIcon: IconButton(
-                    icon: Icon(
-                      _obscure ? Icons.visibility : Icons.visibility_off,
+      backgroundColor: AppTokens.charcoal,
+      body: SafeArea(
+        bottom: false,
+        child: Column(
+          children: [
+            // Native dark brand header
+            Padding(
+              padding: const EdgeInsets.fromLTRB(24, 36, 24, 28),
+              child: SizedBox(
+                width: double.infinity,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const BrandMarkIcon(size: 48),
+                    const SizedBox(height: 20),
+                    const Text(
+                      'Smart Gym',
+                      style: TextStyle(
+                        fontFamily: AppTokens.fontFamily,
+                        fontSize: 28,
+                        fontWeight: FontWeight.w600,
+                        color: AppTokens.textOnDark,
+                        letterSpacing: -0.5,
+                      ),
                     ),
-                    onPressed: () => setState(() => _obscure = !_obscure),
+                    const SizedBox(height: 6),
+                    Text(
+                      'Sign in to view your workout, diet plan, and membership.',
+                      style: TextStyle(
+                        fontFamily: AppTokens.fontFamily,
+                        fontSize: 15,
+                        height: 1.45,
+                        color: AppTokens.textMutedOnDark,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            // Clean white native form sheet
+            Expanded(
+              child: Container(
+                width: double.infinity,
+                decoration: const BoxDecoration(
+                  color: AppTokens.offWhite,
+                  borderRadius: BorderRadius.vertical(
+                    top: Radius.circular(24),
                   ),
                 ),
-                obscureText: _obscure,
-                validator: (v) =>
-                    (v == null || v.isEmpty) ? 'Enter your password' : null,
-              ),
-              const SizedBox(height: 24),
-              loading
-                  ? const CircularProgressIndicator()
-                  : ElevatedButton(
-                      onPressed: _submit,
-                      child: const Text('Login'),
+                child: SingleChildScrollView(
+                  physics: const BouncingScrollPhysics(),
+                  padding: const EdgeInsets.fromLTRB(24, 32, 24, 24),
+                  child: Form(
+                    key: _formKey,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        const Text(
+                          'Member Login',
+                          style: TextStyle(
+                            fontFamily: AppTokens.fontFamily,
+                            fontSize: 20,
+                            fontWeight: FontWeight.w600,
+                            color: AppTokens.textPrimary,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        const Text(
+                          'Enter the credentials provided by your gym.',
+                          style: TextStyle(
+                            fontFamily: AppTokens.fontFamily,
+                            fontSize: 14,
+                            color: AppTokens.textMuted,
+                          ),
+                        ),
+                        const SizedBox(height: 24),
+                        TextFormField(
+                          controller: _userIdCtrl,
+                          keyboardType: TextInputType.phone,
+                          textInputAction: TextInputAction.next,
+                          decoration: const InputDecoration(
+                            labelText: 'Member ID',
+                            prefixIcon: Icon(AppIcons.profile),
+                          ),
+                          validator: (v) => (v == null || v.trim().isEmpty)
+                              ? 'Enter your member ID'
+                              : null,
+                        ),
+                        const SizedBox(height: 16),
+                        TextFormField(
+                          controller: _passwordCtrl,
+                          textInputAction: TextInputAction.done,
+                          onFieldSubmitted: (_) => loading ? null : _submit(),
+                          decoration: InputDecoration(
+                            labelText: 'Password',
+                            prefixIcon: const Icon(AppIcons.lock),
+                            suffixIcon: Semantics(
+                              label: _obscure ? 'Show password' : 'Hide password',
+                              button: true,
+                              child: IconButton(
+                                icon: Icon(
+                                  _obscure
+                                      ? AppIcons.visibility
+                                      : AppIcons.visibilityOff,
+                                ),
+                                onPressed: () =>
+                                    setState(() => _obscure = !_obscure),
+                              ),
+                            ),
+                          ),
+                          obscureText: _obscure,
+                          validator: (v) => (v == null || v.isEmpty)
+                              ? 'Enter your password'
+                              : null,
+                        ),
+                        const SizedBox(height: 28),
+                        SizedBox(
+                          height: 52,
+                          child: loading
+                              ? const Center(child: CircularProgressIndicator())
+                              : ElevatedButton(
+                                  onPressed: _submit,
+                                  child: const Text(
+                                    'Login',
+                                    style: TextStyle(fontSize: 16),
+                                  ),
+                                ),
+                        ),
+                      ],
                     ),
-            ],
-          ),
+                  ),
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );

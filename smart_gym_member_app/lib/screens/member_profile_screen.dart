@@ -3,6 +3,8 @@ import 'package:provider/provider.dart';
 import '../providers/auth_provider.dart';
 import '../providers/member_provider.dart';
 import '../services/api_service.dart';
+import '../theme/app_icons.dart';
+import '../theme/app_tokens.dart';
 import '../utils/validators.dart';
 import '../utils/constants.dart';
 
@@ -285,24 +287,25 @@ class _MemberProfileScreenState extends State<MemberProfileScreen> {
               children: [
                 if (isSubmitted && _editUnlocked)
                   Container(
-                    padding: const EdgeInsets.all(12),
-                    margin: const EdgeInsets.only(bottom: 12),
+                    padding: const EdgeInsets.all(14),
+                    margin: const EdgeInsets.only(bottom: 16),
                     decoration: BoxDecoration(
-                      color: Colors.green.shade50,
-                      border: Border.all(color: Colors.green.shade300),
-                      borderRadius: BorderRadius.circular(8),
+                      color: AppTokens.successBg,
+                      border: Border.all(color: AppTokens.successBorder),
+                      borderRadius: BorderRadius.circular(AppTokens.radiusInput),
                     ),
-                    child: Row(
+                    child: const Row(
                       children: [
-                        const Icon(Icons.lock_open, color: Colors.green),
-                        const SizedBox(width: 8),
+                        Icon(AppIcons.unlock, color: AppTokens.successText),
+                        SizedBox(width: 10),
                         Expanded(
                           child: Text(
                             'Approved. You can update your personal information once.',
                             style: TextStyle(
-                              fontSize: 13,
+                              fontFamily: AppTokens.fontFamily,
+                              fontSize: 14,
                               fontWeight: FontWeight.w600,
-                              color: Colors.green.shade900,
+                              color: AppTokens.successText,
                             ),
                           ),
                         ),
@@ -311,29 +314,34 @@ class _MemberProfileScreenState extends State<MemberProfileScreen> {
                   ),
                 if (isLocked)
                   Container(
-                    padding: const EdgeInsets.all(12),
-                    margin: const EdgeInsets.only(bottom: 12),
+                    padding: const EdgeInsets.all(14),
+                    margin: const EdgeInsets.only(bottom: 16),
                     decoration: BoxDecoration(
-                      color: Colors.amber.shade50,
-                      border: Border.all(color: Colors.amber.shade300),
-                      borderRadius: BorderRadius.circular(8),
+                      color: AppTokens.warningBg,
+                      border: Border.all(color: AppTokens.warningBorder),
+                      borderRadius: BorderRadius.circular(AppTokens.radiusInput),
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         const Row(
                           children: [
-                            Icon(Icons.lock, color: Colors.amber),
-                            SizedBox(width: 8),
+                            Icon(AppIcons.lock, color: AppTokens.warningText),
+                            SizedBox(width: 10),
                             Expanded(
                               child: Text(
                                 'To change your personal information, send a request to the Owner.',
-                                style: TextStyle(fontSize: 13, fontWeight: FontWeight.w500),
+                                style: TextStyle(
+                                  fontFamily: AppTokens.fontFamily,
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w500,
+                                  color: AppTokens.warningText,
+                                ),
                               ),
                             ),
                           ],
                         ),
-                        const SizedBox(height: 8),
+                        const SizedBox(height: 10),
                         OutlinedButton(
                           onPressed: _requestPersonalEdit,
                           child: const Text('Request to edit personal information'),

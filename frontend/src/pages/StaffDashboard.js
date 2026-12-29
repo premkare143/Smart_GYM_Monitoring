@@ -538,33 +538,69 @@ export default function StaffDashboard({ user, onUserChange, onLogout }) {
   };
 
   return (
-    <div className="page">
-      <header>
-        <b>Smart Gym — {isTrainer ? "Trainer" : "Dietitian"} Portal</b>
-        <span>
-          {user.name} ({user.role}) <button onClick={onLogout}>Logout</button>
-        </span>
-      </header>
+    <div className="sg-shell">
+      <aside className="sg-sidebar">
+        <div className="sg-sidebar-brand">
+          <span className="sg-brand-badge sg-brand-badge--sm" aria-hidden="true">
+            <Icon name={isTrainer ? "dumbbell" : "nutrition"} size={18} />
+          </span>
+          <div className="sg-sidebar-brand-text">
+            <strong>Smart Gym</strong>
+            <span>{isTrainer ? "Trainer Portal" : "Dietitian Portal"}</span>
+          </div>
+        </div>
 
-      <nav>
-        {[
-          ["profile", "My Profile"],
-          ["documents", "My Documents (GridFS)"],
-          ["members", "Assigned Members"],
-          ["section", sectionName],
-          ["my_plans", "My plans"],
-          ["former", "Former members"],
-        ].map(([k, l]) => (
-          <button
-            key={k}
-            className={tab === k ? "active" : ""}
-            onClick={() => switchTab(k)}
-          >
-            {l}
+        <nav className="sg-sidebar-nav" aria-label="Staff Navigation">
+          {[
+            ["profile", "My Profile", "user"],
+            ["documents", "My Documents (GridFS)", "folder"],
+            ["members", "Assigned Members", "users"],
+            ["section", sectionName, isTrainer ? "dumbbell" : "nutrition"],
+            ["my_plans", "My plans", "fileText"],
+            ["former", "Former members", "history"],
+          ].map(([k, l, iconName]) => (
+            <button
+              key={k}
+              className={`sg-nav-item${tab === k ? " active" : ""}`}
+              onClick={() => switchTab(k)}
+            >
+              <Icon name={iconName} size={18} />
+              <span className="sg-nav-label">{l}</span>
+            </button>
+          ))}
+        </nav>
+
+        <div className="sg-sidebar-footer">
+          <div className="sg-sidebar-user">
+            <strong>{user.name}</strong>
+            <span>{user.role}</span>
+          </div>
+          <button className="sg-logout-btn" onClick={onLogout}>
+            <Icon name="logOut" size={16} />
+            <span>Logout</span>
           </button>
-        ))}
-      </nav>
+        </div>
+      </aside>
 
+      <div className="sg-main">
+        <header className="sg-topbar">
+          <h1 className="sg-topbar-title">
+            {{
+              profile: "My Profile",
+              documents: "My Documents",
+              members: "Assigned Members",
+              section: sectionName,
+              my_plans: "My plans",
+              former: "Former members",
+            }[tab] || "Dashboard"}
+          </h1>
+          <div className="sg-topbar-meta">
+            <span>{user.name}</span>
+            <span className="badge active">{user.role}</span>
+          </div>
+        </header>
+
+        <main className="sg-content">
       {error && <p className="error">{error}</p>}
       {msg && <p className="ok">{msg}</p>}
 
@@ -578,29 +614,11 @@ export default function StaffDashboard({ user, onUserChange, onLogout }) {
           </p>
 
           {user.profileLocked ? (
-            <div
-              style={{
-                background: "#ffebee",
-                border: "1px solid #ef5350",
-                padding: "10px 14px",
-                borderRadius: 6,
-                marginBottom: 15,
-                color: "#c62828",
-              }}
-            >
+            <div className="error sg-mb-3">
               <b>Profile Finalized & Locked:</b> Your profile has been finalized. If you need to modify your qualifications, experience, or availability, contact the Gym Owner to unlock your profile.
             </div>
           ) : (
-            <div
-              style={{
-                background: "#e8f5e9",
-                border: "1px solid #81c784",
-                padding: "10px 14px",
-                borderRadius: 6,
-                marginBottom: 15,
-                color: "#2e7d32",
-              }}
-            >
+            <div className="ok sg-mb-3">
               <b>Profile Open:</b> You can update your qualifications and availability once. After clicking Save, your profile locks automatically to preserve credentials.
             </div>
           )}
@@ -818,7 +836,7 @@ export default function StaffDashboard({ user, onUserChange, onLogout }) {
 
           {/* Member Details & Health Modal */}
           {viewingMember && (
-            <div className="card" style={{ borderLeft: "4px solid #1976d2", marginBottom: 20 }}>
+            <div className="card">
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                 <h4 style={{ margin: 0, color: "#1976d2" }}>
                   Member Profile & Health: {fullName(viewingMember)} ({viewingMember.userId})
@@ -1074,7 +1092,7 @@ export default function StaffDashboard({ user, onUserChange, onLogout }) {
 
           {/* Member Workout Plan Change Requests (Trainer Queue) */}
           {isTrainer && planChangeRequests.length > 0 && (
-            <div className="card" style={{ borderLeft: "4px solid #ff9800", marginBottom: 20, background: "#fffdf9" }}>
+            <div className="card sg-alert-warning">
               <h4 style={{ margin: "0 0 10px 0", color: "#e65100" }}>
                 Member Workout Plan Change Requests ({planChangeRequests.filter((r) => r.status === "pending").length} Pending)
               </h4>
@@ -1193,7 +1211,7 @@ export default function StaffDashboard({ user, onUserChange, onLogout }) {
 
           {/* ML Workout Plan Inspector & Interactive Editor — Single Current Draft Panel (§F3) */}
           {isTrainer && editingPlan && (
-            <div className="card" style={{ borderLeft: "4px solid #2e7d32", marginBottom: 20 }}>
+            <div className="card">
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                 <h4 style={{ margin: 0, color: "#2e7d32" }}>
                   {editingPlan.status === "Draft" ? "Current Draft" : "Workout Plan Inspector"} — v{editingPlan.version || 1} ({editingPlan.status?.toUpperCase()})
@@ -1241,162 +1259,162 @@ export default function StaffDashboard({ user, onUserChange, onLogout }) {
                         Rest day — Rest and recovery
                       </div>
                     ) : (
-                    <table style={{ width: "100%", fontSize: 12, borderCollapse: "collapse" }}>
-                      <thead>
-                        <tr style={{ background: "#f5f5f5", textAlign: "left" }}>
-                          <th>Exercise Name</th>
-                          <th>Equipment</th>
-                          <th style={{ width: 60 }}>Sets</th>
-                          <th style={{ width: 60 }}>Reps</th>
-                          <th style={{ width: 70 }}>Rest (s)</th>
-                          <th>Coaching Guidance</th>
-                          {editingPlan.status === "Draft" && <th style={{ width: 40 }}>Action</th>}
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {day.exercises?.map((ex, exIdx) => (
-                          <tr key={exIdx} style={{ borderBottom: "1px solid #f0f0f0" }}>
-                            <td>
-                              {editingPlan.status === "Draft" ? (
-                                <select
-                                  value={ex.name}
-                                  onChange={(e) => handleUpdateExercise(dayIdx, exIdx, "name", e.target.value)}
-                                  style={{ width: "98%", padding: 3, fontSize: 12 }}
-                                >
-                                  {availableExercises.map((ename) => (
-                                    <option key={ename} value={ename}>
-                                      {ename}
-                                    </option>
-                                  ))}
-                                  {!availableExercises.includes(ex.name) && (
-                                    <option value={ex.name}>{ex.name}</option>
-                                  )}
-                                </select>
-                              ) : (
-                                <b>{ex.name}</b>
-                              )}
-                            </td>
-                            <td>
-                              {editingPlan.status === "Draft" ? (
-                                <select
-                                  value={ex.equipment || "No equipment"}
-                                  onChange={(e) => handleUpdateExercise(dayIdx, exIdx, "equipment", e.target.value)}
-                                  style={{ width: "98%", padding: 3, fontSize: 11 }}
-                                >
-                                  {CONTROLLED_EQUIPMENT.map((eq) => (
-                                    <option key={eq} value={eq}>
-                                      {eq}
-                                    </option>
-                                  ))}
-                                  {!CONTROLLED_EQUIPMENT.includes(ex.equipment) && ex.equipment && (
-                                    <option value={ex.equipment}>{ex.equipment}</option>
-                                  )}
-                                </select>
-                              ) : (
-                                <span className="badge" style={{ background: "#e3f2fd", color: "#1565c0", fontSize: 11 }}>
-                                  {ex.equipment || "No equipment"}
-                                </span>
-                              )}
-                            </td>
-                            <td>
-                              {editingPlan.status === "Draft" ? (
-                                <input
-                                  type="number"
-                                  min="1"
-                                  value={ex.sets}
-                                  onChange={(e) => handleUpdateExercise(dayIdx, exIdx, "sets", e.target.value)}
-                                  style={{ width: 45, padding: 3, fontSize: 12 }}
-                                />
-                              ) : (
-                                ex.sets
-                              )}
-                            </td>
-                            <td>
-                              {editingPlan.status === "Draft" ? (
-                                <input
-                                  type="number"
-                                  min="1"
-                                  value={ex.reps}
-                                  onChange={(e) => handleUpdateExercise(dayIdx, exIdx, "reps", e.target.value)}
-                                  style={{ width: 45, padding: 3, fontSize: 12 }}
-                                />
-                              ) : (
-                                ex.reps
-                              )}
-                            </td>
-                            <td>
-                              {editingPlan.status === "Draft" ? (
-                                <input
-                                  type="number"
-                                  min="0"
-                                  step="5"
-                                  value={ex.restSeconds}
-                                  onChange={(e) => handleUpdateExercise(dayIdx, exIdx, "restSeconds", e.target.value)}
-                                  style={{ width: 55, padding: 3, fontSize: 12 }}
-                                />
-                              ) : (
-                                `${ex.restSeconds || 60}s`
-                              )}
-                            </td>
-                            <td>
-                              {editingPlan.status === "Draft" ? (
-                                <select
-                                  value={
-                                    (coachingCues && coachingCues[ex.name] === ex.notes) || STANDARD_COACHING_CUES.includes(ex.notes)
-                                      ? ex.notes
-                                      : ex.notes ? "__custom__" : (coachingCues?.[ex.name] || "")
-                                  }
-                                  onChange={(e) => {
-                                    const val = e.target.value;
-                                    if (val === "__custom__") {
-                                      handleUpdateExercise(dayIdx, exIdx, "notes", "Custom cue");
-                                    } else {
-                                      handleUpdateExercise(dayIdx, exIdx, "notes", val);
-                                    }
-                                  }}
-                                  style={{ width: "98%", padding: 3, fontSize: 11 }}
-                                >
-                                  {coachingCues?.[ex.name] && (
-                                    <option value={coachingCues[ex.name]}>
-                                      ML Cue: {coachingCues[ex.name]}
-                                    </option>
-                                  )}
-                                  {STANDARD_COACHING_CUES.map((cue) => (
-                                    <option key={cue} value={cue}>
-                                      {cue}
-                                    </option>
-                                  ))}
-                                  <option value="__custom__">Custom Manual Cue...</option>
-                                </select>
-                              ) : (
-                                <span style={{ fontSize: 11, color: "#555" }}>{ex.notes || "-"}</span>
-                              )}
-                              {editingPlan.status === "Draft" && ex.notes && !STANDARD_COACHING_CUES.includes(ex.notes) && coachingCues?.[ex.name] !== ex.notes && (
-                                <input
-                                  value={ex.notes}
-                                  placeholder="Type custom advice"
-                                  onChange={(e) => handleUpdateExercise(dayIdx, exIdx, "notes", e.target.value)}
-                                  style={{ width: "95%", padding: 2, fontSize: 11, marginTop: 4 }}
-                                />
-                              )}
-                            </td>
-                            {editingPlan.status === "Draft" && (
-                              <td>
-                                <button
-                                  type="button"
-                                  onClick={() => handleRemoveExercise(dayIdx, exIdx)}
-                                  className="sg-btn-danger sg-btn-icon"
-                                  title="Remove exercise"
-                                  aria-label="Remove exercise"
-                                >
-                                  <Icon name="x" size={16} />
-                                </button>
-                              </td>
-                            )}
+                      <table style={{ width: "100%", fontSize: 12, borderCollapse: "collapse" }}>
+                        <thead>
+                          <tr style={{ background: "#f5f5f5", textAlign: "left" }}>
+                            <th>Exercise Name</th>
+                            <th>Equipment</th>
+                            <th style={{ width: 60 }}>Sets</th>
+                            <th style={{ width: 60 }}>Reps</th>
+                            <th style={{ width: 70 }}>Rest (s)</th>
+                            <th>Coaching Guidance</th>
+                            {editingPlan.status === "Draft" && <th style={{ width: 40 }}>Action</th>}
                           </tr>
-                        ))}
-                      </tbody>
-                    </table>
+                        </thead>
+                        <tbody>
+                          {day.exercises?.map((ex, exIdx) => (
+                            <tr key={exIdx} style={{ borderBottom: "1px solid #f0f0f0" }}>
+                              <td>
+                                {editingPlan.status === "Draft" ? (
+                                  <select
+                                    value={ex.name}
+                                    onChange={(e) => handleUpdateExercise(dayIdx, exIdx, "name", e.target.value)}
+                                    style={{ width: "98%", padding: 3, fontSize: 12 }}
+                                  >
+                                    {availableExercises.map((ename) => (
+                                      <option key={ename} value={ename}>
+                                        {ename}
+                                      </option>
+                                    ))}
+                                    {!availableExercises.includes(ex.name) && (
+                                      <option value={ex.name}>{ex.name}</option>
+                                    )}
+                                  </select>
+                                ) : (
+                                  <b>{ex.name}</b>
+                                )}
+                              </td>
+                              <td>
+                                {editingPlan.status === "Draft" ? (
+                                  <select
+                                    value={ex.equipment || "No equipment"}
+                                    onChange={(e) => handleUpdateExercise(dayIdx, exIdx, "equipment", e.target.value)}
+                                    style={{ width: "98%", padding: 3, fontSize: 11 }}
+                                  >
+                                    {CONTROLLED_EQUIPMENT.map((eq) => (
+                                      <option key={eq} value={eq}>
+                                        {eq}
+                                      </option>
+                                    ))}
+                                    {!CONTROLLED_EQUIPMENT.includes(ex.equipment) && ex.equipment && (
+                                      <option value={ex.equipment}>{ex.equipment}</option>
+                                    )}
+                                  </select>
+                                ) : (
+                                  <span className="badge" style={{ background: "#e3f2fd", color: "#1565c0", fontSize: 11 }}>
+                                    {ex.equipment || "No equipment"}
+                                  </span>
+                                )}
+                              </td>
+                              <td>
+                                {editingPlan.status === "Draft" ? (
+                                  <input
+                                    type="number"
+                                    min="1"
+                                    value={ex.sets}
+                                    onChange={(e) => handleUpdateExercise(dayIdx, exIdx, "sets", e.target.value)}
+                                    style={{ width: 45, padding: 3, fontSize: 12 }}
+                                  />
+                                ) : (
+                                  ex.sets
+                                )}
+                              </td>
+                              <td>
+                                {editingPlan.status === "Draft" ? (
+                                  <input
+                                    type="number"
+                                    min="1"
+                                    value={ex.reps}
+                                    onChange={(e) => handleUpdateExercise(dayIdx, exIdx, "reps", e.target.value)}
+                                    style={{ width: 45, padding: 3, fontSize: 12 }}
+                                  />
+                                ) : (
+                                  ex.reps
+                                )}
+                              </td>
+                              <td>
+                                {editingPlan.status === "Draft" ? (
+                                  <input
+                                    type="number"
+                                    min="0"
+                                    step="5"
+                                    value={ex.restSeconds}
+                                    onChange={(e) => handleUpdateExercise(dayIdx, exIdx, "restSeconds", e.target.value)}
+                                    style={{ width: 55, padding: 3, fontSize: 12 }}
+                                  />
+                                ) : (
+                                  `${ex.restSeconds || 60}s`
+                                )}
+                              </td>
+                              <td>
+                                {editingPlan.status === "Draft" ? (
+                                  <select
+                                    value={
+                                      (coachingCues && coachingCues[ex.name] === ex.notes) || STANDARD_COACHING_CUES.includes(ex.notes)
+                                        ? ex.notes
+                                        : ex.notes ? "__custom__" : (coachingCues?.[ex.name] || "")
+                                    }
+                                    onChange={(e) => {
+                                      const val = e.target.value;
+                                      if (val === "__custom__") {
+                                        handleUpdateExercise(dayIdx, exIdx, "notes", "Custom cue");
+                                      } else {
+                                        handleUpdateExercise(dayIdx, exIdx, "notes", val);
+                                      }
+                                    }}
+                                    style={{ width: "98%", padding: 3, fontSize: 11 }}
+                                  >
+                                    {coachingCues?.[ex.name] && (
+                                      <option value={coachingCues[ex.name]}>
+                                        ML Cue: {coachingCues[ex.name]}
+                                      </option>
+                                    )}
+                                    {STANDARD_COACHING_CUES.map((cue) => (
+                                      <option key={cue} value={cue}>
+                                        {cue}
+                                      </option>
+                                    ))}
+                                    <option value="__custom__">Custom Manual Cue...</option>
+                                  </select>
+                                ) : (
+                                  <span style={{ fontSize: 11, color: "#555" }}>{ex.notes || "-"}</span>
+                                )}
+                                {editingPlan.status === "Draft" && ex.notes && !STANDARD_COACHING_CUES.includes(ex.notes) && coachingCues?.[ex.name] !== ex.notes && (
+                                  <input
+                                    value={ex.notes}
+                                    placeholder="Type custom advice"
+                                    onChange={(e) => handleUpdateExercise(dayIdx, exIdx, "notes", e.target.value)}
+                                    style={{ width: "95%", padding: 2, fontSize: 11, marginTop: 4 }}
+                                  />
+                                )}
+                              </td>
+                              {editingPlan.status === "Draft" && (
+                                <td>
+                                  <button
+                                    type="button"
+                                    onClick={() => handleRemoveExercise(dayIdx, exIdx)}
+                                    className="sg-btn-danger sg-btn-icon"
+                                    title="Remove exercise"
+                                    aria-label="Remove exercise"
+                                  >
+                                    <Icon name="x" size={16} />
+                                  </button>
+                                </td>
+                              )}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
                     )}
                   </div>
                 ))}
@@ -1511,14 +1529,14 @@ export default function StaffDashboard({ user, onUserChange, onLogout }) {
                               p.status === "Approved" || p.status === "approved"
                                 ? "#e8f5e9"
                                 : p.status === "Draft"
-                                ? "#fff3e0"
-                                : "#f5f5f5",
+                                  ? "#fff3e0"
+                                  : "#f5f5f5",
                             color:
                               p.status === "Approved" || p.status === "approved"
                                 ? "#2e7d32"
                                 : p.status === "Draft"
-                                ? "#e65100"
-                                : "#757575",
+                                  ? "#e65100"
+                                  : "#757575",
                             fontWeight: "bold",
                           }}
                         >
@@ -1588,7 +1606,7 @@ export default function StaffDashboard({ user, onUserChange, onLogout }) {
                   ))}
                   {plans.length === 0 && (
                     <tr>
-                      <td colSpan="7" style={{ textAlign: "center", padding: 16 }}>
+                      <td colSpan="7" className="sg-empty">
                         No plans created yet for this member. Click "Generate New Plan" above.
                       </td>
                     </tr>
@@ -1599,6 +1617,8 @@ export default function StaffDashboard({ user, onUserChange, onLogout }) {
           )}
         </>
       )}
+        </main>
+      </div>
     </div>
   );
 }
