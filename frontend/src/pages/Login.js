@@ -6,6 +6,7 @@ export default function Login({ onLogin }) {
   const [mode, setMode] = useState("login"); // login | question | reset
   const [userId, setUserId] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [question, setQuestion] = useState("");
   const [answer, setAnswer] = useState("");
   const [newPassword, setNewPassword] = useState("");
@@ -62,7 +63,7 @@ export default function Login({ onLogin }) {
   };
 
   return (
-    <div className="center">
+    <div className="sg-login-shell">
       <aside className="sg-login-aside">
         <div className="sg-login-brand">
           <span className="sg-brand-badge" aria-hidden="true">
@@ -131,12 +132,33 @@ export default function Login({ onLogin }) {
             </label>
             <label>
               Password
-              <input
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-              />
+              <div style={{ position: "relative", display: "flex", alignItems: "center" }}>
+                <input
+                  type={showPassword ? "text" : "password"}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                  style={{ paddingRight: 42 }}
+                />
+                <button
+                  type="button"
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  onClick={() => setShowPassword((v) => !v)}
+                  style={{
+                    position: "absolute",
+                    right: 4,
+                    background: "transparent",
+                    border: "none",
+                    padding: 6,
+                    color: "var(--color-text-muted)",
+                    width: "auto",
+                    minHeight: "auto",
+                    marginTop: 0,
+                  }}
+                >
+                  <Icon name={showPassword ? "eye" : "lock"} size={18} />
+                </button>
+              </div>
             </label>
             <button disabled={busy}>{busy ? "Logging in..." : "Login"}</button>
             <button type="button" onClick={() => go("question")}>

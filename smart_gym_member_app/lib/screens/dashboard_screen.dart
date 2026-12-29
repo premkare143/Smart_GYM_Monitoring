@@ -270,7 +270,11 @@ class _DashboardScreenState extends State<DashboardScreen>
                       color: AppTokens.surfaceAlt,
                       borderRadius: BorderRadius.circular(10),
                     ),
-                    child: const Icon(AppIcons.rest, color: AppTokens.charcoal, size: 22),
+                    child: const Icon(
+                      AppIcons.rest,
+                      color: AppTokens.charcoal,
+                      size: 22,
+                    ),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
@@ -325,12 +329,16 @@ class _DashboardScreenState extends State<DashboardScreen>
                         width: 40,
                         height: 40,
                         decoration: BoxDecoration(
-                          color: isDone ? AppTokens.successBg : AppTokens.charcoal,
+                          color: isDone
+                              ? AppTokens.successBg
+                              : AppTokens.charcoal,
                           borderRadius: BorderRadius.circular(10),
                         ),
                         child: Icon(
                           isDone ? AppIcons.done : AppIcons.workout,
-                          color: isDone ? AppTokens.successText : AppTokens.accent,
+                          color: isDone
+                              ? AppTokens.successText
+                              : AppTokens.accent,
                           size: 22,
                         ),
                       ),
@@ -355,7 +363,9 @@ class _DashboardScreenState extends State<DashboardScreen>
                                 fontFamily: AppTokens.fontFamily,
                                 fontWeight: FontWeight.w500,
                                 fontSize: 13,
-                                color: isDone ? AppTokens.successText : AppTokens.textMuted,
+                                color: isDone
+                                    ? AppTokens.successText
+                                    : AppTokens.textMuted,
                               ),
                             ),
                           ],
@@ -433,7 +443,9 @@ class _DashboardScreenState extends State<DashboardScreen>
                                   ),
                                   decoration: BoxDecoration(
                                     color: AppTokens.surfaceAlt,
-                                    borderRadius: BorderRadius.circular(AppTokens.radiusPill),
+                                    borderRadius: BorderRadius.circular(
+                                      AppTokens.radiusPill,
+                                    ),
                                   ),
                                   child: Text(
                                     _formatEquipment(ex['equipment']),
@@ -762,11 +774,12 @@ class _DashboardScreenState extends State<DashboardScreen>
               tooltip: 'Logout',
               onPressed: () async {
                 final nav = Navigator.of(context);
-              context.read<MemberProvider>().reset();
-              await auth.logout();
-              if (!mounted) return;
-              nav.pushReplacementNamed(AppRoutes.login);
-            },
+                context.read<MemberProvider>().reset();
+                await auth.logout();
+                if (!mounted) return;
+                nav.pushReplacementNamed(AppRoutes.login);
+              },
+            ),
           ),
         ],
       ),
@@ -780,250 +793,464 @@ class _DashboardScreenState extends State<DashboardScreen>
                 await _fetchTodayWorkout();
               },
               child: ListView(
-                padding: const EdgeInsets.all(16),
+                padding: const EdgeInsets.fromLTRB(16, 20, 16, 28),
                 children: [
-                  Text(
-                    'Welcome, ${member?['name'] ?? ''}',
-                    style: Theme.of(context).textTheme.titleLarge,
-                  ),
-                  const SizedBox(height: 16),
-                  _buildTodayWorkoutCard(),
-                  const SizedBox(height: 16),
-                  const Text(
-                    'Assignment Status:',
-                    style: TextStyle(fontWeight: FontWeight.bold),
-                  ),
-                  Text(assignmentStatus),
-                  const Divider(height: 24),
-                  Card(
-                    elevation: 1,
-                    color: Colors.grey.shade50,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8),
-                      side: BorderSide(color: Colors.grey.shade300),
-                    ),
-                    child: Padding(
-                      padding: const EdgeInsets.all(12),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            children: [
-                              const Icon(Icons.person, color: Colors.indigo),
-                              const SizedBox(width: 8),
-                              Text(
-                                'Personal Trainer: ${_name(assignedTrainer)}',
-                                style: const TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 14,
-                                ),
-                              ),
-                            ],
-                          ),
-                          if (assignedTrainer != null) ...[
-                            const SizedBox(height: 6),
+                  // ── 1. Clean Greeting Header ──
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
                             Text(
-                              'Specialization: ${assignedTrainer['specialization'] ?? 'General'}',
+                              'Welcome, ${member?['name'] ?? ''}',
                               style: const TextStyle(
-                                fontSize: 13,
+                                fontFamily: AppTokens.fontFamily,
+                                fontSize: 22,
                                 fontWeight: FontWeight.w600,
-                                color: Colors.indigo,
+                                color: AppTokens.textPrimary,
+                                letterSpacing: -0.3,
                               ),
                             ),
-                            if (assignedTrainer['qualification'] != null &&
-                                assignedTrainer['qualification']
-                                    .toString()
-                                    .isNotEmpty)
-                              Text(
-                                'Certification: ${assignedTrainer['qualification']}',
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  color: Colors.grey.shade800,
-                                ),
+                            const SizedBox(height: 2),
+                            const Text(
+                              'Your daily training overview',
+                              style: TextStyle(
+                                fontFamily: AppTokens.fontFamily,
+                                fontSize: 14,
+                                color: AppTokens.textMuted,
                               ),
-                            if (assignedTrainer['experience'] != null)
-                              Text(
-                                'Experience: ${assignedTrainer['experience']} Years',
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  color: Colors.grey.shade700,
-                                ),
-                              ),
-                            if (assignedTrainer['availability'] != null)
-                              Text(
-                                'Working Hours: ${assignedTrainer['availability']}',
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  color: Colors.blueGrey.shade800,
-                                ),
-                              ),
-                            if (assignedTrainer['mobile'] != null)
-                              Text(
-                                'Contact: ${assignedTrainer['mobile']}',
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  color: Colors.green.shade800,
-                                ),
-                              ),
+                            ),
                           ],
-                        ],
+                        ),
                       ),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 5,
+                        ),
+                        decoration: BoxDecoration(
+                          color: assignmentStatus.toLowerCase() == 'active'
+                              ? AppTokens.successBg
+                              : AppTokens.pendingBg,
+                          borderRadius: BorderRadius.circular(
+                            AppTokens.radiusPill,
+                          ),
+                          border: Border.all(
+                            color: assignmentStatus.toLowerCase() == 'active'
+                                ? AppTokens.successBorder
+                                : AppTokens.pendingBorder,
+                          ),
+                        ),
+                        child: Text(
+                          assignmentStatus,
+                          style: TextStyle(
+                            fontFamily: AppTokens.fontFamily,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                            color: assignmentStatus.toLowerCase() == 'active'
+                                ? AppTokens.successText
+                                : AppTokens.pendingText,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 20),
+
+                  // ── 2. Focal Hero: Today's Workout ──
+                  _buildTodayWorkoutCard(),
+                  const SizedBox(height: 24),
+
+                  // ── 3. Quick Access Grid (2×2 clean tiles) ──
+                  const Text(
+                    'Quick access',
+                    style: TextStyle(
+                      fontFamily: AppTokens.fontFamily,
+                      fontSize: 15,
+                      fontWeight: FontWeight.w600,
+                      color: AppTokens.textPrimary,
                     ),
                   ),
+                  const SizedBox(height: 10),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: _QuickTile(
+                          icon: AppIcons.calendar,
+                          title: 'Weekly routine',
+                          subtitle: 'Mon – Sat plan',
+                          onTap: () async {
+                            await Navigator.pushNamed(
+                              context,
+                              AppRoutes.recommendations,
+                            );
+                            _refreshAll();
+                          },
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: _QuickTile(
+                          icon: AppIcons.diet,
+                          title: 'Diet plan',
+                          subtitle: member?['assignedDietitian'] == null
+                              ? 'Not assigned'
+                              : _planStatus(dietPlan),
+                          onTap: member?['assignedDietitian'] == null
+                              ? null
+                              : () {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (_) => const DietPlanScreen(),
+                                    ),
+                                  ).then((_) => _refreshAll());
+                                },
+                        ),
+                      ),
+                    ],
+                  ),
                   const SizedBox(height: 12),
-                  const Text(
-                    'Workout Plan:',
-                    style: TextStyle(fontWeight: FontWeight.bold),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: _QuickTile(
+                          icon: AppIcons.membership,
+                          title: 'Membership',
+                          subtitle: 'Plan & payments',
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => const MembershipScreen(),
+                              ),
+                            ).then((_) => _refreshAll());
+                          },
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: _QuickTile(
+                          icon: AppIcons.history,
+                          title: 'Past plans',
+                          subtitle: 'View history',
+                          onTap: () => _showPastPlansHistory(context),
+                        ),
+                      ),
+                    ],
                   ),
-                  Text(_planStatus(workoutPlan)),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: 24),
+
+                  // ── 4. Your Team & Plan Status (single clean grouped card) ──
                   const Text(
-                    'Diet Plan:',
-                    style: TextStyle(fontWeight: FontWeight.bold),
+                    'Your team',
+                    style: TextStyle(
+                      fontFamily: AppTokens.fontFamily,
+                      fontSize: 15,
+                      fontWeight: FontWeight.w600,
+                      color: AppTokens.textPrimary,
+                    ),
                   ),
-                  Text(_planStatus(dietPlan)),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: 10),
                   Card(
-                    elevation: 1,
-                    child: Padding(
-                      padding: const EdgeInsets.all(14),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const Text(
-                            'Diet Plan & Requests',
-                            style: TextStyle(
-                              fontWeight: FontWeight.bold,
+                    margin: EdgeInsets.zero,
+                    child: Column(
+                      children: [
+                        ListTile(
+                          leading: Container(
+                            width: 40,
+                            height: 40,
+                            decoration: BoxDecoration(
+                              color: AppTokens.surfaceAlt,
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            child: const Icon(
+                              AppIcons.trainer,
+                              color: AppTokens.charcoal,
+                              size: 20,
+                            ),
+                          ),
+                          title: Text(
+                            _name(assignedTrainer),
+                            style: const TextStyle(
+                              fontWeight: FontWeight.w600,
                               fontSize: 15,
                             ),
                           ),
-                          const SizedBox(height: 6),
-                          if (member?['assignedDietitian'] == null)
-                            const Text('Dietitian not assigned yet.')
-                          else
-                            Wrap(
-                              spacing: 8,
-                              children: [
-                                ElevatedButton(
-                                  onPressed: () {
-                                    Navigator.push(
-                                      context,
-                                      MaterialPageRoute(
-                                        builder: (_) => const DietPlanScreen(),
-                                      ),
-                                    ).then((_) => _refreshAll());
-                                  },
-                                  child: const Text(
-                                    'Request diet plan / View Diet',
-                                  ),
-                                ),
-                                OutlinedButton(
-                                  onPressed: () {
-                                    Navigator.push(
-                                      context,
-                                      MaterialPageRoute(
-                                        builder: (_) =>
-                                            const MembershipScreen(),
-                                      ),
-                                    ).then((_) => _refreshAll());
-                                  },
-                                  child: const Text('Membership & Payments'),
-                                ),
-                              ],
+                          subtitle: Text(
+                            assignedTrainer == null
+                                ? 'No trainer assigned'
+                                : [
+                                    assignedTrainer['specialization'] ??
+                                        'Personal Trainer',
+                                    if (assignedTrainer['experience'] != null)
+                                      '${assignedTrainer['experience']} yrs',
+                                    if (assignedTrainer['availability'] != null)
+                                      '${assignedTrainer['availability']}',
+                                  ].join(' · '),
+                            style: const TextStyle(
+                              fontSize: 13,
+                              color: AppTokens.textMuted,
                             ),
-                        ],
-                      ),
-                    ),
-                  ),
-                  const Divider(height: 24),
-                  Card(
-                    elevation: 1,
-                    color: Colors.blue.shade50,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8),
-                      side: BorderSide(color: Colors.blue.shade200),
-                    ),
-                    child: Padding(
-                      padding: const EdgeInsets.all(14),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
+                          ),
+                        ),
+                        const Divider(height: 1, indent: 68),
+                        ListTile(
+                          leading: Container(
+                            width: 40,
+                            height: 40,
+                            decoration: BoxDecoration(
+                              color: AppTokens.surfaceAlt,
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            child: const Icon(
+                              AppIcons.diet,
+                              color: AppTokens.charcoal,
+                              size: 20,
+                            ),
+                          ),
+                          title: Text(
+                            member?['assignedDietitian'] is Map<String, dynamic>
+                                ? _name(
+                                    member!['assignedDietitian']
+                                        as Map<String, dynamic>,
+                                  )
+                                : 'Not assigned yet',
+                            style: const TextStyle(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 15,
+                            ),
+                          ),
+                          subtitle: const Text(
+                            'Dietitian',
+                            style: TextStyle(
+                              fontSize: 13,
+                              color: AppTokens.textMuted,
+                            ),
+                          ),
+                        ),
+                        const Divider(height: 1),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 12,
+                          ),
+                          child: Row(
                             children: [
-                              const Icon(
-                                Icons.fitness_center,
-                                color: Colors.blue,
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    const Text(
+                                      'Workout plan',
+                                      style: TextStyle(
+                                        fontSize: 12,
+                                        color: AppTokens.textMuted,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 2),
+                                    Text(
+                                      _planStatus(workoutPlan),
+                                      style: const TextStyle(
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w600,
+                                        color: AppTokens.textPrimary,
+                                      ),
+                                    ),
+                                  ],
+                                ),
                               ),
-                              const SizedBox(width: 8),
-                              const Text(
-                                'Trainer Workout Plan (Mon – Sat)',
-                                style: TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 15,
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    const Text(
+                                      'Diet plan',
+                                      style: TextStyle(
+                                        fontSize: 12,
+                                        color: AppTokens.textMuted,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 2),
+                                    Text(
+                                      _planStatus(dietPlan),
+                                      style: const TextStyle(
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w600,
+                                        color: AppTokens.textPrimary,
+                                      ),
+                                    ),
+                                  ],
                                 ),
                               ),
                             ],
                           ),
-                          const SizedBox(height: 8),
-                          Text(
-                            'Trainer: ${_name(member?['assignedTrainer'] as Map<String, dynamic>?)}',
-                          ),
-                          const SizedBox(height: 10),
-                          ElevatedButton.icon(
-                            onPressed: () async {
-                              await Navigator.pushNamed(
-                                context,
-                                AppRoutes.recommendations,
-                              );
-                              _refreshAll();
-                            },
-                            icon: const Icon(Icons.calendar_month, size: 18),
-                            label: const Text(
-                              'View Weekly Routine (Mon – Sat)',
-                            ),
-                          ),
-                          const SizedBox(height: 6),
-                          ElevatedButton.icon(
-                            onPressed: () => _showPastPlansHistory(context),
-                            icon: const Icon(Icons.history, size: 18),
-                            label: const Text('Past Plans History'),
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: Colors.blueGrey.shade700,
-                              foregroundColor: Colors.white,
-                            ),
-                          ),
-                          const SizedBox(height: 6),
-                          OutlinedButton.icon(
-                            onPressed: () =>
-                                _showWorkoutPlanChangeDialog(context),
-                            icon: const Icon(Icons.edit_calendar, size: 18),
-                            label: const Text('Request new workout plan'),
-                          ),
-                          const SizedBox(height: 6),
-                          OutlinedButton.icon(
-                            onPressed: () => _showPlanRequestsSheet(context),
-                            icon: const Icon(Icons.list_alt, size: 18),
-                            label: const Text('My plan requests'),
-                          ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
                   ),
-                  const SizedBox(height: 12),
-                  ElevatedButton(
-                    onPressed: () =>
-                        Navigator.pushNamed(context, AppRoutes.personalInfo),
-                    child: const Text('Edit My Profile & Health Details'),
+                  const SizedBox(height: 24),
+
+                  // ── 5. Requests & Account (native Android grouped menu) ──
+                  const Text(
+                    'Requests & account',
+                    style: TextStyle(
+                      fontFamily: AppTokens.fontFamily,
+                      fontSize: 15,
+                      fontWeight: FontWeight.w600,
+                      color: AppTokens.textPrimary,
+                    ),
                   ),
-                  const SizedBox(height: 8),
-                  ElevatedButton(
-                    onPressed: () =>
-                        Navigator.pushNamed(context, AppRoutes.changeRequest),
-                    child: const Text('Request Trainer Change'),
+                  const SizedBox(height: 10),
+                  Card(
+                    margin: EdgeInsets.zero,
+                    child: Column(
+                      children: [
+                        ListTile(
+                          leading: const Icon(AppIcons.workout, size: 22),
+                          title: const Text(
+                            'Request new workout plan',
+                            style: TextStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                          trailing: const Icon(AppIcons.chevronRight, size: 20),
+                          onTap: () => _showWorkoutPlanChangeDialog(context),
+                        ),
+                        const Divider(height: 1, indent: 56),
+                        ListTile(
+                          leading: const Icon(AppIcons.request, size: 22),
+                          title: const Text(
+                            'My plan requests',
+                            style: TextStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                          trailing: const Icon(AppIcons.chevronRight, size: 20),
+                          onTap: () => _showPlanRequestsSheet(context),
+                        ),
+                        const Divider(height: 1, indent: 56),
+                        ListTile(
+                          leading: const Icon(AppIcons.profile, size: 22),
+                          title: const Text(
+                            'Edit my profile & health details',
+                            style: TextStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                          trailing: const Icon(AppIcons.chevronRight, size: 20),
+                          onTap: () => Navigator.pushNamed(
+                            context,
+                            AppRoutes.personalInfo,
+                          ),
+                        ),
+                        const Divider(height: 1, indent: 56),
+                        ListTile(
+                          leading: const Icon(
+                            Icons.swap_horiz_outlined,
+                            size: 22,
+                          ),
+                          title: const Text(
+                            'Request trainer change',
+                            style: TextStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                          trailing: const Icon(AppIcons.chevronRight, size: 20),
+                          onTap: () => Navigator.pushNamed(
+                            context,
+                            AppRoutes.changeRequest,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ],
               ),
             ),
+    );
+  }
+}
+
+/// Clean compact native Android quick-access tile for the Dashboard 2x2 grid.
+class _QuickTile extends StatelessWidget {
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final VoidCallback? onTap;
+
+  const _QuickTile({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final disabled = onTap == null;
+    return Material(
+      color: AppTokens.white,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppTokens.radiusCard),
+        side: const BorderSide(color: AppTokens.borderSubtle),
+      ),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(AppTokens.radiusCard),
+        child: Padding(
+          padding: const EdgeInsets.all(14),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                width: 38,
+                height: 38,
+                decoration: BoxDecoration(
+                  color: disabled ? AppTokens.surfaceAlt : AppTokens.accentSoft,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Icon(
+                  icon,
+                  size: 20,
+                  color: disabled
+                      ? AppTokens.neutralGrey
+                      : AppTokens.accentTextLight,
+                ),
+              ),
+              const SizedBox(height: 12),
+              Text(
+                title,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontFamily: AppTokens.fontFamily,
+                  fontSize: 15,
+                  fontWeight: FontWeight.w600,
+                  color: disabled ? AppTokens.textMuted : AppTokens.textPrimary,
+                ),
+              ),
+              const SizedBox(height: 2),
+              Text(
+                subtitle,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  fontFamily: AppTokens.fontFamily,
+                  fontSize: 12,
+                  color: AppTokens.textMuted,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

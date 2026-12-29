@@ -11,6 +11,7 @@ const {
   httpError,
   pick,
   generatePassword,
+  getInitialPasswordForRole,
 } = require("../helper/utils");
 
 function parseInjuries(rawInjuries) {
@@ -141,7 +142,7 @@ exports.createUser = asyncHandler(async (req, res) => {
     data.isTemporaryPassword = true;
   }
 
-  const password = generatePassword();
+  const password = getInitialPasswordForRole(role);
   const user = await saveUnique(() => User.create({ ...data, password }));
 
   // N2: Auto-create Membership for every new member

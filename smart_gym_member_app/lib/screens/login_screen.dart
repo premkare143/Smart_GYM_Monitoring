@@ -124,9 +124,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 width: double.infinity,
                 decoration: const BoxDecoration(
                   color: AppTokens.offWhite,
-                  borderRadius: BorderRadius.vertical(
-                    top: Radius.circular(24),
-                  ),
+                  borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
                 ),
                 child: SingleChildScrollView(
                   physics: const BouncingScrollPhysics(),
@@ -176,7 +174,9 @@ class _LoginScreenState extends State<LoginScreen> {
                             labelText: 'Password',
                             prefixIcon: const Icon(AppIcons.lock),
                             suffixIcon: Semantics(
-                              label: _obscure ? 'Show password' : 'Hide password',
+                              label: _obscure
+                                  ? 'Show password'
+                                  : 'Hide password',
                               button: true,
                               child: IconButton(
                                 icon: Icon(

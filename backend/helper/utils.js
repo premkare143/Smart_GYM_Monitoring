@@ -27,3 +27,15 @@ exports.generatePassword = (length = 8) => {
     () => chars[crypto.randomInt(chars.length)],
   ).join("");
 };
+
+// Shared role-wise initial passwords (change to individual passwords before production use)
+const ROLE_INITIAL_PASSWORDS = {
+  trainer: "Trainer@123",
+  dietitian: "Diat@123",
+  member: "Member@123",
+};
+
+exports.ROLE_INITIAL_PASSWORDS = ROLE_INITIAL_PASSWORDS;
+
+exports.getInitialPasswordForRole = (role) =>
+  ROLE_INITIAL_PASSWORDS[role] || exports.generatePassword();

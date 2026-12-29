@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
 import '../providers/auth_provider.dart';
 import '../providers/member_provider.dart';
 import '../services/api_service.dart';
@@ -37,14 +38,17 @@ class _MemberProfileScreenState extends State<MemberProfileScreen> {
   Future<void> _checkUnlockStatus() async {
     try {
       final res = await ApiService.get('/member/change-requests');
-      final list = (res['changeRequests'] ?? res['requests'] ?? []) as List<dynamic>;
+      final list =
+          (res['changeRequests'] ?? res['requests'] ?? []) as List<dynamic>;
       bool unlocked = false;
       for (final item in list) {
         final cr = item as Map<String, dynamic>;
         if (cr['type']?.toString() != 'personal') continue;
         final status = cr['status']?.toString().toLowerCase();
         final consumed = cr['consumedAt'];
-        if (status == 'approved' && cr['editUnlocked'] == true && consumed == null) {
+        if (status == 'approved' &&
+            cr['editUnlocked'] == true &&
+            consumed == null) {
           unlocked = true;
           break;
         }
@@ -84,12 +88,15 @@ class _MemberProfileScreenState extends State<MemberProfileScreen> {
         _editUnlocked = false;
       });
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Personal information updated and locked again.')),
+        const SnackBar(
+          content: Text('Personal information updated and locked again.'),
+        ),
       );
       await _checkUnlockStatus();
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.toString())));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(e.toString())));
       }
     } finally {
       if (mounted) setState(() => _saving = false);
@@ -107,18 +114,55 @@ class _MemberProfileScreenState extends State<MemberProfileScreen> {
       final args =
           ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>?;
 
-      _nameCtrl.text = (args?['name'] ?? draft['name'] ?? profile?['name'] ?? user?['name'] ?? '').toString();
-      _surnameCtrl.text = (args?['surname'] ?? draft['surname'] ?? profile?['surname'] ?? user?['surname'] ?? '').toString();
-      _mobileCtrl.text = (args?['mobile'] ?? draft['mobile'] ?? profile?['mobile'] ?? user?['mobile'] ?? '').toString();
-      _emailCtrl.text = (args?['email'] ?? draft['email'] ?? profile?['email'] ?? user?['email'] ?? '').toString();
-      _addressCtrl.text = (args?['address'] ?? draft['address'] ?? profile?['address'] ?? user?['address'] ?? '').toString();
+      _nameCtrl.text =
+          (args?['name'] ??
+                  draft['name'] ??
+                  profile?['name'] ??
+                  user?['name'] ??
+                  '')
+              .toString();
+      _surnameCtrl.text =
+          (args?['surname'] ??
+                  draft['surname'] ??
+                  profile?['surname'] ??
+                  user?['surname'] ??
+                  '')
+              .toString();
+      _mobileCtrl.text =
+          (args?['mobile'] ??
+                  draft['mobile'] ??
+                  profile?['mobile'] ??
+                  user?['mobile'] ??
+                  '')
+              .toString();
+      _emailCtrl.text =
+          (args?['email'] ??
+                  draft['email'] ??
+                  profile?['email'] ??
+                  user?['email'] ??
+                  '')
+              .toString();
+      _addressCtrl.text =
+          (args?['address'] ??
+                  draft['address'] ??
+                  profile?['address'] ??
+                  user?['address'] ??
+                  '')
+              .toString();
 
-      _gender = (args?['gender'] ?? draft['gender'] ?? profile?['gender'] ?? user?['gender'])?.toString().toLowerCase();
+      _gender =
+          (args?['gender'] ??
+                  draft['gender'] ??
+                  profile?['gender'] ??
+                  user?['gender'])
+              ?.toString()
+              .toLowerCase();
       if (_gender != null && !_genders.contains(_gender)) {
         _gender = null;
       }
 
-      final dobRaw = args?['dob'] ?? draft['dob'] ?? profile?['dob'] ?? user?['dob'];
+      final dobRaw =
+          args?['dob'] ?? draft['dob'] ?? profile?['dob'] ?? user?['dob'];
       if (dobRaw != null) {
         try {
           _dob = DateTime.parse(dobRaw.toString());
@@ -221,10 +265,13 @@ class _MemberProfileScreenState extends State<MemberProfileScreen> {
                   ? null
                   : () async {
                       final reason = reasonCtrl.text.trim();
-                      if (reason.length < 10 || !RegExp(r'[a-zA-Z]').hasMatch(reason)) {
+                      if (reason.length < 10 ||
+                          !RegExp(r'[a-zA-Z]').hasMatch(reason)) {
                         ScaffoldMessenger.of(context).showSnackBar(
                           const SnackBar(
-                            content: Text('Please write a short reason (at least 10 characters).'),
+                            content: Text(
+                              'Please write a short reason (at least 10 characters).',
+                            ),
                           ),
                         );
                         return;
@@ -238,10 +285,14 @@ class _MemberProfileScreenState extends State<MemberProfileScreen> {
                           'reason': reason,
                         });
                         nav.pop();
-                        scaffold.showSnackBar(const SnackBar(content: Text('Request sent')));
+                        scaffold.showSnackBar(
+                          const SnackBar(content: Text('Request sent')),
+                        );
                       } catch (e) {
                         setD(() => submitting = false);
-                        scaffold.showSnackBar(SnackBar(content: Text(e.toString())));
+                        scaffold.showSnackBar(
+                          SnackBar(content: Text(e.toString())),
+                        );
                       }
                     },
               child: submitting
@@ -263,7 +314,8 @@ class _MemberProfileScreenState extends State<MemberProfileScreen> {
     final mp = context.watch<MemberProvider>();
     final user = context.watch<AuthProvider>().user;
     final bool isSubmitted =
-        (mp.profile?['profileSubmitted'] == true) || (user?['profileSubmitted'] == true);
+        (mp.profile?['profileSubmitted'] == true) ||
+        (user?['profileSubmitted'] == true);
     final bool isLocked = isSubmitted && !_editUnlocked;
 
     return Scaffold(
@@ -292,7 +344,9 @@ class _MemberProfileScreenState extends State<MemberProfileScreen> {
                     decoration: BoxDecoration(
                       color: AppTokens.successBg,
                       border: Border.all(color: AppTokens.successBorder),
-                      borderRadius: BorderRadius.circular(AppTokens.radiusInput),
+                      borderRadius: BorderRadius.circular(
+                        AppTokens.radiusInput,
+                      ),
                     ),
                     child: const Row(
                       children: [
@@ -319,7 +373,9 @@ class _MemberProfileScreenState extends State<MemberProfileScreen> {
                     decoration: BoxDecoration(
                       color: AppTokens.warningBg,
                       border: Border.all(color: AppTokens.warningBorder),
-                      borderRadius: BorderRadius.circular(AppTokens.radiusInput),
+                      borderRadius: BorderRadius.circular(
+                        AppTokens.radiusInput,
+                      ),
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -344,7 +400,9 @@ class _MemberProfileScreenState extends State<MemberProfileScreen> {
                         const SizedBox(height: 10),
                         OutlinedButton(
                           onPressed: _requestPersonalEdit,
-                          child: const Text('Request to edit personal information'),
+                          child: const Text(
+                            'Request to edit personal information',
+                          ),
                         ),
                       ],
                     ),
@@ -396,19 +454,24 @@ class _MemberProfileScreenState extends State<MemberProfileScreen> {
                   items: _genders
                       .map((g) => DropdownMenuItem(value: g, child: Text(g)))
                       .toList(),
-                  onChanged: isLocked ? null : (v) => setState(() => _gender = v),
+                  onChanged: isLocked
+                      ? null
+                      : (v) => setState(() => _gender = v),
                 ),
                 const SizedBox(height: 12),
                 Row(
                   children: [
                     Expanded(
-                      child: Text(_dob == null
-                          ? 'Date of Birth: Not selected *'
-                          : 'Date of Birth: ${_dob!.toLocal().toString().split(' ')[0]}'),
+                      child: Text(
+                        _dob == null
+                            ? 'Date of Birth: Not selected *'
+                            : 'Date of Birth: ${_dob!.toLocal().toString().split(' ')[0]}',
+                      ),
                     ),
                     TextButton(
-                        onPressed: isLocked ? null : _pickDob,
-                        child: const Text('Pick Date')),
+                      onPressed: isLocked ? null : _pickDob,
+                      child: const Text('Pick Date'),
+                    ),
                   ],
                 ),
                 const SizedBox(height: 24),
@@ -425,13 +488,17 @@ class _MemberProfileScreenState extends State<MemberProfileScreen> {
                   ),
                   const SizedBox(height: 12),
                   OutlinedButton(
-                    onPressed: () => Navigator.pushNamed(context, AppRoutes.healthInfo),
+                    onPressed: () =>
+                        Navigator.pushNamed(context, AppRoutes.healthInfo),
                     child: const Text('View Health Info'),
                   ),
                 ] else
                   ElevatedButton(
-                      onPressed: _next,
-                      child: Text(isLocked ? 'View Health Info' : 'Next: Health Info')),
+                    onPressed: _next,
+                    child: Text(
+                      isLocked ? 'View Health Info' : 'Next: Health Info',
+                    ),
+                  ),
               ],
             ),
           ),
