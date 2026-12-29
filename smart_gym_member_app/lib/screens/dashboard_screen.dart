@@ -83,7 +83,7 @@ class _DashboardScreenState extends State<DashboardScreen> with WidgetsBindingOb
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('Great job! Today\'s workout marked as completed! 🎉'),
+            content: Text('Great job! Today\'s workout marked as completed!'),
             backgroundColor: Colors.green,
           ),
         );
@@ -293,7 +293,7 @@ class _DashboardScreenState extends State<DashboardScreen> with WidgetsBindingOb
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: const Text(
-                      'Completed ✓',
+                      'Completed',
                       style: TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold),
                     ),
                   ),
@@ -377,7 +377,7 @@ class _DashboardScreenState extends State<DashboardScreen> with WidgetsBindingOb
                         )
                       : const Icon(Icons.check),
                   label: Text(
-                    _markingDone ? 'Logging completion...' : '✓ Mark Today\'s Workout as Done',
+                    _markingDone ? 'Logging completion...' : 'Mark Today\'s Workout as Done',
                     style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
                   ),
                 ),

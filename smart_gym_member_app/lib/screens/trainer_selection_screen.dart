@@ -264,7 +264,7 @@ class _TrainerSelectionScreenState extends State<TrainerSelectionScreen> {
                   children: [
                     Expanded(
                       child: _filterChip(
-                        label: '☀️ Morning',
+                        label: 'Morning',
                         subtitle: '6 AM – 12 PM',
                         shift: 'morning',
                       ),
@@ -272,7 +272,7 @@ class _TrainerSelectionScreenState extends State<TrainerSelectionScreen> {
                     const SizedBox(width: 8),
                     Expanded(
                       child: _filterChip(
-                        label: '🌙 Evening',
+                        label: 'Evening',
                         subtitle: '4 PM – 10 PM',
                         shift: 'evening',
                       ),
@@ -280,7 +280,7 @@ class _TrainerSelectionScreenState extends State<TrainerSelectionScreen> {
                     const SizedBox(width: 8),
                     Expanded(
                       child: _filterChip(
-                        label: '⚡ All Slots',
+                        label: 'All Slots',
                         subtitle: 'Any Shift',
                         shift: 'all',
                       ),

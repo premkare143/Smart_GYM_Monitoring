@@ -1,0 +1,132 @@
+/* ==========================================================================
+   Smart Gym Design System — Single Source of Truth Tokens
+   Palette: Deep Charcoal, Graphite, White, Off-white, Fitness Green, Neutral Grey
+   All text/background pairs verified via scripts/check_contrast.js (WCAG AA)
+   ========================================================================== */
+
+:root {
+  /* Core Brand & Surfaces */
+  --color-charcoal: #171B20;
+  --color-graphite: #242A31;
+  --color-graphite-hover: #2E3640;
+  --color-white: #FFFFFF;
+  --color-off-white: #F5F6F3;
+  --color-surface-alt: #EEF0EC;
+  --color-surface-hover: #F0F2ED;
+
+  /* Accent: Fitness Green */
+  --color-accent: #A3D65C;
+  --color-accent-hover: #92C749;
+  --color-accent-active: #84B83E;
+  --color-accent-text-light: #3F6212;
+  --color-accent-soft: #EDF6DE;
+  --color-accent-border: #C5E199;
+
+  /* Neutrals */
+  --color-neutral-grey: #858D95; /* borders, icons, disabled states only */
+  --color-border: #D6DAE0;
+  --color-border-subtle: #E4E7EC;
+  --color-border-dark: #343C46;
+
+  /* Text */
+  --color-text: #171B20;
+  --color-text-muted: #4A525A;
+  --color-text-disabled: #6B7280;
+  --color-text-on-dark: #FFFFFF;
+  --color-text-muted-on-dark: #B8C0C8;
+  --color-text-on-accent: #171B20;
+
+  /* Semantic Status Colors */
+  --color-success: #237A42;
+  --color-success-bg: #E6F4EA;
+  --color-success-text: #1E6B3A;
+  --color-success-border: #B7E0C4;
+
+  --color-warning: #B46E00;
+  --color-warning-bg: #FEF3D6;
+  --color-warning-text: #8A5300;
+  --color-warning-border: #F5D98E;
+
+  --color-error: #B92D2D;
+  --color-error-bg: #FDE8E8;
+  --color-error-text: #A12626;
+  --color-error-border: #F4B8B8;
+
+  --color-info: #2367B8;
+  --color-info-bg: #E8F1FB;
+  --color-info-text: #1B5599;
+  --color-info-border: #BDD5F2;
+
+  --color-pending: #5E6670;
+  --color-pending-bg: #ECEEF1;
+  --color-pending-text: #4A525A;
+  --color-pending-border: #D6DAE0;
+
+  /* Focus Ring */
+  --color-focus: #1B5599;
+  --focus-ring: 0 0 0 2px var(--color-white), 0 0 0 4px var(--color-focus);
+
+  /* Typography */
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --text-xs: 0.75rem;    /* 12px */
+  --text-sm: 0.875rem;   /* 14px */
+  --text-base: 0.9375rem;/* 15px desktop body */
+  --text-md: 1rem;       /* 16px */
+  --text-lg: 1.25rem;    /* 20px */
+  --text-xl: 1.5rem;     /* 24px */
+  --text-2xl: 2rem;      /* 32px */
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.6;
+
+  /* Spacing (8px base grid with 4px half-step) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* Distinct Radii by Component Purpose */
+  --radius-input: 8px;
+  --radius-button: 10px;
+  --radius-card: 12px;
+  --radius-dialog: 16px;
+  --radius-pill: 9999px;
+
+  /* Elevation — only where separation is needed */
+  --shadow-none: none;
+  --shadow-sticky: 0 2px 8px rgba(23, 27, 32, 0.08);
+  --shadow-menu: 0 6px 20px rgba(23, 27, 32, 0.12);
+  --shadow-dialog: 0 16px 40px rgba(23, 27, 32, 0.22);
+
+  /* Motion (120ms - 200ms subtle transitions) */
+  --duration-fast: 120ms;
+  --duration-normal: 160ms;
+  --duration-slow: 200ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Layout */
+  --sidebar-width: 240px;
+  --topbar-height: 60px;
+  --content-max-width: 1280px;
+  --form-max-width: 720px;
+
+  /* Z-index */
+  --z-base: 1;
+  --z-sticky: 20;
+  --z-header: 30;
+  --z-dropdown: 40;
+  --z-modal: 100;
+  --z-toast: 200;
+}

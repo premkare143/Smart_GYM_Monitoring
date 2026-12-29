@@ -1,246 +1,305 @@
 import 'package:flutter/material.dart';
-import 'app_colors.dart';
+import 'app_tokens.dart';
 
-/// Complete, modern presentation-ready theme for the Member App.
-class AppTheme {
+/// Material 3 theme built exclusively from AppTokens.
+/// Off-white workspace, Deep Charcoal app bar, Fitness Green primary actions
+/// with Charcoal text, distinct radii per component purpose.
+abstract class AppTheme {
   static ThemeData get light {
-    final base = ThemeData.light();
+    const colorScheme = ColorScheme(
+      brightness: Brightness.light,
+      primary: AppTokens.accent,
+      onPrimary: AppTokens.textOnAccent,
+      primaryContainer: AppTokens.accentSoft,
+      onPrimaryContainer: AppTokens.accentTextLight,
+      secondary: AppTokens.charcoal,
+      onSecondary: AppTokens.textOnDark,
+      secondaryContainer: AppTokens.surfaceAlt,
+      onSecondaryContainer: AppTokens.textPrimary,
+      tertiary: AppTokens.info,
+      onTertiary: AppTokens.white,
+      error: AppTokens.error,
+      onError: AppTokens.white,
+      errorContainer: AppTokens.errorBg,
+      onErrorContainer: AppTokens.errorText,
+      surface: AppTokens.white,
+      onSurface: AppTokens.textPrimary,
+      onSurfaceVariant: AppTokens.textMuted,
+      outline: AppTokens.border,
+      outlineVariant: AppTokens.borderSubtle,
+      shadow: Color(0x1F171B20),
+      scrim: Color(0x8F171B20),
+      inverseSurface: AppTokens.charcoal,
+      onInverseSurface: AppTokens.textOnDark,
+      inversePrimary: AppTokens.accent,
+    );
 
-    return base.copyWith(
-      colorScheme: const ColorScheme(
-        brightness: Brightness.light,
-        primary: AppColors.navy,
-        onPrimary: AppColors.white,
-        secondary: AppColors.teal,
-        onSecondary: AppColors.white,
-        surface: AppColors.white,
-        onSurface: AppColors.textMain,
-        error: AppColors.error,
-        onError: AppColors.white,
+    const textTheme = TextTheme(
+      displaySmall: TextStyle(
+        fontFamily: AppTokens.fontFamily,
+        fontSize: AppTokens.text2xl,
+        fontWeight: FontWeight.w600,
+        height: 1.25,
+        letterSpacing: -0.5,
+        color: AppTokens.textPrimary,
       ),
-      scaffoldBackgroundColor: AppColors.skyBackground,
-      primaryColor: AppColors.navy,
-
-      // High-contrast clean typography
-      textTheme: const TextTheme(
-        headlineLarge: TextStyle(
-          fontSize: 28,
-          fontWeight: FontWeight.w800,
-          color: AppColors.navy,
-          letterSpacing: -0.5,
-        ),
-        headlineMedium: TextStyle(
-          fontSize: 24,
-          fontWeight: FontWeight.w700,
-          color: AppColors.navy,
-          letterSpacing: -0.3,
-        ),
-        titleLarge: TextStyle(
-          fontSize: 20,
-          fontWeight: FontWeight.w700,
-          color: AppColors.navy,
-        ),
-        titleMedium: TextStyle(
-          fontSize: 16,
-          fontWeight: FontWeight.w600,
-          color: AppColors.deepBlue,
-        ),
-        titleSmall: TextStyle(
-          fontSize: 14,
-          fontWeight: FontWeight.w600,
-          color: AppColors.deepBlue,
-        ),
-        bodyLarge: TextStyle(
-          fontSize: 15,
-          fontWeight: FontWeight.w400,
-          color: AppColors.textMain,
-        ),
-        bodyMedium: TextStyle(
-          fontSize: 14,
-          fontWeight: FontWeight.w400,
-          color: AppColors.textMain,
-        ),
-        bodySmall: TextStyle(
-          fontSize: 12,
-          fontWeight: FontWeight.w400,
-          color: AppColors.textMuted,
-        ),
+      headlineSmall: TextStyle(
+        fontFamily: AppTokens.fontFamily,
+        fontSize: AppTokens.textXl,
+        fontWeight: FontWeight.w600,
+        height: 1.25,
+        letterSpacing: -0.3,
+        color: AppTokens.textPrimary,
       ),
+      titleLarge: TextStyle(
+        fontFamily: AppTokens.fontFamily,
+        fontSize: AppTokens.textLg,
+        fontWeight: FontWeight.w600,
+        height: 1.3,
+        color: AppTokens.textPrimary,
+      ),
+      titleMedium: TextStyle(
+        fontFamily: AppTokens.fontFamily,
+        fontSize: AppTokens.textBase,
+        fontWeight: FontWeight.w600,
+        height: 1.4,
+        color: AppTokens.textPrimary,
+      ),
+      titleSmall: TextStyle(
+        fontFamily: AppTokens.fontFamily,
+        fontSize: AppTokens.textSm,
+        fontWeight: FontWeight.w600,
+        height: 1.4,
+        color: AppTokens.textPrimary,
+      ),
+      bodyLarge: TextStyle(
+        fontFamily: AppTokens.fontFamily,
+        fontSize: AppTokens.textBase,
+        fontWeight: FontWeight.w400,
+        height: 1.5,
+        color: AppTokens.textPrimary,
+      ),
+      bodyMedium: TextStyle(
+        fontFamily: AppTokens.fontFamily,
+        fontSize: AppTokens.textSm,
+        fontWeight: FontWeight.w400,
+        height: 1.5,
+        color: AppTokens.textPrimary,
+      ),
+      bodySmall: TextStyle(
+        fontFamily: AppTokens.fontFamily,
+        fontSize: AppTokens.textXs,
+        fontWeight: FontWeight.w400,
+        height: 1.4,
+        color: AppTokens.textMuted,
+      ),
+      labelLarge: TextStyle(
+        fontFamily: AppTokens.fontFamily,
+        fontSize: AppTokens.textSm,
+        fontWeight: FontWeight.w600,
+        height: 1.25,
+        color: AppTokens.textPrimary,
+      ),
+      labelMedium: TextStyle(
+        fontFamily: AppTokens.fontFamily,
+        fontSize: AppTokens.textXs,
+        fontWeight: FontWeight.w500,
+        height: 1.25,
+        color: AppTokens.textMuted,
+      ),
+    );
 
-      // Navy App Bar with crisp white text
+    return ThemeData(
+      useMaterial3: true,
+      colorScheme: colorScheme,
+      fontFamily: AppTokens.fontFamily,
+      textTheme: textTheme,
+      scaffoldBackgroundColor: AppTokens.offWhite,
       appBarTheme: const AppBarTheme(
-        backgroundColor: AppColors.navy,
-        foregroundColor: AppColors.white,
+        backgroundColor: AppTokens.charcoal,
+        foregroundColor: AppTokens.textOnDark,
         elevation: 0,
+        scrolledUnderElevation: 2,
         centerTitle: false,
         titleTextStyle: TextStyle(
-          color: AppColors.white,
-          fontSize: 18,
-          fontWeight: FontWeight.w700,
-          letterSpacing: 0.3,
+          fontFamily: AppTokens.fontFamily,
+          fontSize: AppTokens.textLg,
+          fontWeight: FontWeight.w600,
+          color: AppTokens.textOnDark,
         ),
-        iconTheme: IconThemeData(color: AppColors.white),
+        iconTheme: IconThemeData(color: AppTokens.textOnDark),
       ),
-
-      // 16px radius cards with subtle borders & soft elevation
       cardTheme: CardThemeData(
-        color: AppColors.white,
-        elevation: 1.5,
-        margin: const EdgeInsets.symmetric(vertical: 8),
+        color: AppTokens.white,
+        elevation: 0,
+        margin: const EdgeInsets.only(bottom: AppTokens.space3),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-          side: const BorderSide(color: AppColors.border, width: 1),
+          borderRadius: BorderRadius.circular(AppTokens.radiusCard),
+          side: const BorderSide(color: AppTokens.borderSubtle),
         ),
       ),
-
-      // Pill elevated buttons with navy gradient feel
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: AppColors.navy,
-          foregroundColor: AppColors.white,
-          elevation: 2,
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
-          shape: const StadiumBorder(),
+          backgroundColor: AppTokens.accent,
+          foregroundColor: AppTokens.textOnAccent,
+          disabledBackgroundColor: AppTokens.surfaceAlt,
+          disabledForegroundColor: AppTokens.neutralGrey,
+          elevation: 0,
+          minimumSize: const Size(0, AppTokens.minTouchTarget),
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppTokens.space4,
+            vertical: AppTokens.space3,
+          ),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppTokens.radiusButton),
+          ),
           textStyle: const TextStyle(
-            fontSize: 14,
-            fontWeight: FontWeight.w700,
-            letterSpacing: 0.3,
+            fontFamily: AppTokens.fontFamily,
+            fontSize: AppTokens.textSm,
+            fontWeight: FontWeight.w600,
           ),
         ),
       ),
-
-      // Pill outlined buttons with teal accent
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          foregroundColor: AppColors.deepBlue,
-          side: const BorderSide(color: AppColors.teal, width: 1.5),
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-          shape: const StadiumBorder(),
+          foregroundColor: AppTokens.textPrimary,
+          side: const BorderSide(color: AppTokens.border),
+          minimumSize: const Size(0, AppTokens.minTouchTarget),
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppTokens.space4,
+            vertical: AppTokens.space3,
+          ),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppTokens.radiusButton),
+          ),
           textStyle: const TextStyle(
-            fontSize: 13,
-            fontWeight: FontWeight.w700,
+            fontFamily: AppTokens.fontFamily,
+            fontSize: AppTokens.textSm,
+            fontWeight: FontWeight.w600,
           ),
         ),
       ),
-
-      // Text buttons with teal accent
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
-          foregroundColor: AppColors.teal,
+          foregroundColor: AppTokens.accentTextLight,
+          minimumSize: const Size(0, AppTokens.minTouchTarget),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppTokens.radiusButton),
+          ),
           textStyle: const TextStyle(
-            fontWeight: FontWeight.w700,
-            fontSize: 13,
+            fontFamily: AppTokens.fontFamily,
+            fontSize: AppTokens.textSm,
+            fontWeight: FontWeight.w600,
           ),
         ),
       ),
-
-      // Filled rounded input fields with teal focus ring
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: AppColors.white,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        fillColor: AppTokens.white,
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: AppTokens.space3,
+          vertical: 14,
+        ),
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: AppColors.border),
+          borderRadius: BorderRadius.circular(AppTokens.radiusInput),
+          borderSide: const BorderSide(color: AppTokens.border),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: AppColors.border),
+          borderRadius: BorderRadius.circular(AppTokens.radiusInput),
+          borderSide: const BorderSide(color: AppTokens.border),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: AppColors.teal, width: 2),
+          borderRadius: BorderRadius.circular(AppTokens.radiusInput),
+          borderSide: const BorderSide(color: AppTokens.infoText, width: 2),
         ),
         errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: AppColors.error),
+          borderRadius: BorderRadius.circular(AppTokens.radiusInput),
+          borderSide: const BorderSide(color: AppTokens.error),
+        ),
+        focusedErrorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AppTokens.radiusInput),
+          borderSide: const BorderSide(color: AppTokens.error, width: 2),
+        ),
+        disabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AppTokens.radiusInput),
+          borderSide: const BorderSide(color: AppTokens.borderSubtle),
         ),
         labelStyle: const TextStyle(
-          color: AppColors.textMuted,
-          fontSize: 13,
-          fontWeight: FontWeight.w500,
+          fontFamily: AppTokens.fontFamily,
+          fontSize: AppTokens.textSm,
+          color: AppTokens.textMuted,
         ),
       ),
-
-      // Chips as rounded status pills
       chipTheme: ChipThemeData(
-        backgroundColor: AppColors.skyBackground,
-        selectedColor: AppColors.mint,
-        side: const BorderSide(color: AppColors.border),
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-        ),
+        backgroundColor: AppTokens.white,
+        selectedColor: AppTokens.accentSoft,
+        side: const BorderSide(color: AppTokens.border),
         labelStyle: const TextStyle(
-          fontSize: 12,
-          fontWeight: FontWeight.w600,
-          color: AppColors.textMain,
-        ),
-      ),
-
-      // Floating rounded snackbars
-      snackBarTheme: SnackBarThemeData(
-        behavior: SnackBarBehavior.floating,
-        backgroundColor: AppColors.navy,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-        ),
-        contentTextStyle: const TextStyle(
-          color: AppColors.white,
-          fontSize: 13,
+          fontFamily: AppTokens.fontFamily,
+          fontSize: AppTokens.textSm,
           fontWeight: FontWeight.w500,
+          color: AppTokens.textPrimary,
+        ),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppTokens.radiusPill),
         ),
       ),
-
-      // Dialogs with 18px radius
       dialogTheme: DialogThemeData(
-        backgroundColor: AppColors.white,
-        elevation: 8,
+        backgroundColor: AppTokens.white,
+        elevation: 6,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(18),
-        ),
-        titleTextStyle: const TextStyle(
-          fontSize: 18,
-          fontWeight: FontWeight.w700,
-          color: AppColors.navy,
+          borderRadius: BorderRadius.circular(AppTokens.radiusDialog),
         ),
       ),
-
-      // List tiles with rounded corners
-      listTileTheme: ListTileThemeData(
+      bottomSheetTheme: const BottomSheetThemeData(
+        backgroundColor: AppTokens.white,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.vertical(
+            top: Radius.circular(AppTokens.radiusDialog),
+          ),
         ),
-        iconColor: AppColors.teal,
       ),
-
-      // Progress indicators in signature teal
-      progressIndicatorTheme: const ProgressIndicatorThemeData(
-        color: AppColors.teal,
-        linearTrackColor: AppColors.mint,
+      snackBarTheme: SnackBarThemeData(
+        backgroundColor: AppTokens.charcoal,
+        contentTextStyle: const TextStyle(
+          fontFamily: AppTokens.fontFamily,
+          fontSize: AppTokens.textSm,
+          color: AppTokens.textOnDark,
+        ),
+        behavior: SnackBarBehavior.floating,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppTokens.radiusButton),
+        ),
       ),
-
-      // Dividers
+      listTileTheme: const ListTileThemeData(
+        minVerticalPadding: AppTokens.space3,
+        iconColor: AppTokens.textMuted,
+        textColor: AppTokens.textPrimary,
+      ),
       dividerTheme: const DividerThemeData(
-        color: AppColors.border,
+        color: AppTokens.borderSubtle,
         thickness: 1,
-        space: 24,
+        space: 1,
       ),
-
-      // Floating action button
-      floatingActionButtonTheme: const FloatingActionButtonThemeData(
-        backgroundColor: AppColors.teal,
-        foregroundColor: AppColors.white,
-        elevation: 3,
-        shape: StadiumBorder(),
+      progressIndicatorTheme: const ProgressIndicatorThemeData(
+        color: AppTokens.accentTextLight,
       ),
-
-      // Smooth platform transitions
-      pageTransitionsTheme: const PageTransitionsTheme(
-        builders: {
-          TargetPlatform.android: ZoomPageTransitionsBuilder(),
-          TargetPlatform.iOS: ZoomPageTransitionsBuilder(),
-        },
+      checkboxTheme: CheckboxThemeData(
+        fillColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) return AppTokens.charcoal;
+          return AppTokens.white;
+        }),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
+      ),
+      switchTheme: SwitchThemeData(
+        thumbColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) return AppTokens.charcoal;
+          return AppTokens.neutralGrey;
+        }),
+        trackColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) return AppTokens.accent;
+          return AppTokens.surfaceAlt;
+        }),
       ),
     );
   }

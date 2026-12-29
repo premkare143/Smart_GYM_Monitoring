@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import Icon from "../design/Icon";
 import { api, uploadFile, viewFileBlob } from "../api";
 import DietitianPanel from "../components/DietitianPanel";
 
@@ -587,7 +588,7 @@ export default function StaffDashboard({ user, onUserChange, onLogout }) {
                 color: "#c62828",
               }}
             >
-              <b>🔒 Profile Finalized & Locked:</b> Your profile has been finalized. If you need to modify your qualifications, experience, or availability, contact the Gym Owner to unlock your profile.
+              <b>Profile Finalized & Locked:</b> Your profile has been finalized. If you need to modify your qualifications, experience, or availability, contact the Gym Owner to unlock your profile.
             </div>
           ) : (
             <div
@@ -600,7 +601,7 @@ export default function StaffDashboard({ user, onUserChange, onLogout }) {
                 color: "#2e7d32",
               }}
             >
-              <b>🔓 Profile Open:</b> You can update your qualifications and availability once. After clicking Save, your profile locks automatically to preserve credentials.
+              <b>Profile Open:</b> You can update your qualifications and availability once. After clicking Save, your profile locks automatically to preserve credentials.
             </div>
           )}
 
@@ -823,7 +824,7 @@ export default function StaffDashboard({ user, onUserChange, onLogout }) {
                   Member Profile & Health: {fullName(viewingMember)} ({viewingMember.userId})
                 </h4>
                 <button type="button" onClick={() => setViewingMember(null)} style={{ fontSize: 12 }}>
-                  ✕ Close Details
+                  Close Details
                 </button>
               </div>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 12, marginTop: 12 }}>
@@ -855,7 +856,7 @@ export default function StaffDashboard({ user, onUserChange, onLogout }) {
                   }}
                   style={{ background: "#2e7d32", color: "#fff", fontWeight: "bold" }}
                 >
-                  ⚡ Generate New Plan for {viewingMember.name}
+                  Generate New Plan for {viewingMember.name}
                 </button>
               </div>
             </div>
@@ -905,7 +906,7 @@ export default function StaffDashboard({ user, onUserChange, onLogout }) {
                       }}
                       style={{ background: "#2e7d32", color: "#fff", fontWeight: "bold" }}
                     >
-                      ⚡ Generate Plan
+                      Generate Plan
                     </button>
                   </td>
                 </tr>
@@ -1075,7 +1076,7 @@ export default function StaffDashboard({ user, onUserChange, onLogout }) {
           {isTrainer && planChangeRequests.length > 0 && (
             <div className="card" style={{ borderLeft: "4px solid #ff9800", marginBottom: 20, background: "#fffdf9" }}>
               <h4 style={{ margin: "0 0 10px 0", color: "#e65100" }}>
-                🔔 Member Workout Plan Change Requests ({planChangeRequests.filter((r) => r.status === "pending").length} Pending)
+                Member Workout Plan Change Requests ({planChangeRequests.filter((r) => r.status === "pending").length} Pending)
               </h4>
               <table style={{ width: "100%", fontSize: 13, borderCollapse: "collapse" }}>
                 <thead>
@@ -1109,7 +1110,7 @@ export default function StaffDashboard({ user, onUserChange, onLogout }) {
                               }}
                               style={{ background: "#2e7d32", color: "#fff", fontSize: 12, padding: "4px 8px", fontWeight: "bold" }}
                             >
-                              ⚡ Generate New Plan
+                              Generate New Plan
                             </button>
                             <button
                               type="button"
@@ -1164,7 +1165,7 @@ export default function StaffDashboard({ user, onUserChange, onLogout }) {
                   cursor: openPlanRequest ? "pointer" : "not-allowed",
                 }}
               >
-                {aiLoading ? "⏳ Generating New Plan..." : "⚡ Generate New Plan"}
+                {aiLoading ? "Generating New Plan..." : "Generate New Plan"}
               </button>
             )}
           </div>
@@ -1174,12 +1175,12 @@ export default function StaffDashboard({ user, onUserChange, onLogout }) {
             <div style={{ marginBottom: 15 }}>
               {openPlanRequest ? (
                 <div style={{ background: "#e3f2fd", border: "1px solid #90caf9", padding: "10px 14px", borderRadius: 4, fontSize: 13, color: "#0d47a1" }}>
-                  🔔 <b>Plan requested:</b> {openPlanRequest.kind || "New plan"} ({openPlanRequest.requestedAt ? new Date(openPlanRequest.requestedAt).toLocaleDateString() : "Pending"})
+                  <b>Plan requested:</b> {openPlanRequest.kind || "New plan"} ({openPlanRequest.requestedAt ? new Date(openPlanRequest.requestedAt).toLocaleDateString() : "Pending"})
                   {openPlanRequest.note && <span> — <em>"{openPlanRequest.note}"</em></span>}
                 </div>
               ) : (
                 <div style={{ background: "#fff3e0", border: "1px solid #ffe082", padding: "10px 14px", borderRadius: 4, fontSize: 13, color: "#e65100" }}>
-                  🔒 <b>No plan request from this member. The member must send a request first.</b>
+                  <b>No plan request from this member. The member must send a request first.</b>
                   {activePlan && (
                     <div style={{ marginTop: 4, color: "#5d4037" }}>
                       Locked. The member must send a new request to change this plan.
@@ -1198,18 +1199,18 @@ export default function StaffDashboard({ user, onUserChange, onLogout }) {
                   {editingPlan.status === "Draft" ? "Current Draft" : "Workout Plan Inspector"} — v{editingPlan.version || 1} ({editingPlan.status?.toUpperCase()})
                 </h4>
                 <button type="button" onClick={() => setEditingPlan(null)} style={{ fontSize: 12 }}>
-                  ✕ Close Inspector
+                  Close Inspector
                 </button>
               </div>
 
               {/* B4 Explainability Banner */}
               <div style={{ background: "#e8eaf6", border: "1px solid #c5cae9", padding: "10px 14px", borderRadius: 4, margin: "12px 0", fontSize: 13, color: "#1a237e" }}>
-                📊 <b>ML Plan Explanation:</b> Based on health record v{editingPlan.healthRecordVersion || editingPlan.inputSnapshot?.healthRecordVersion || 1} · Goal: {editingPlan.inputSnapshot?.fitnessGoal || "General Fitness"} · Level: {editingPlan.inputSnapshot?.fitnessLevel || "Intermediate"} · Injuries avoided: {editingPlan.inputSnapshot?.injuries?.length > 0 ? (Array.isArray(editingPlan.inputSnapshot.injuries) ? editingPlan.inputSnapshot.injuries.join(", ") : editingPlan.inputSnapshot.injuries) : "None reported"} · Weight trend: {editingPlan.inputSnapshot?.weightTrendSlope !== undefined ? `${editingPlan.inputSnapshot.weightTrendSlope} kg/month` : "0.0 kg/month"} · Split: {editingPlan.splitType || "Routine"} · Similarity to previous: {editingPlan.similarityToPrevious !== undefined && editingPlan.similarityToPrevious > 0 ? `${Math.round(editingPlan.similarityToPrevious * 100)}%` : "Initial plan"}
+                <b>ML Plan Explanation:</b> Based on health record v{editingPlan.healthRecordVersion || editingPlan.inputSnapshot?.healthRecordVersion || 1} · Goal: {editingPlan.inputSnapshot?.fitnessGoal || "General Fitness"} · Level: {editingPlan.inputSnapshot?.fitnessLevel || "Intermediate"} · Injuries avoided: {editingPlan.inputSnapshot?.injuries?.length > 0 ? (Array.isArray(editingPlan.inputSnapshot.injuries) ? editingPlan.inputSnapshot.injuries.join(", ") : editingPlan.inputSnapshot.injuries) : "None reported"} · Weight trend: {editingPlan.inputSnapshot?.weightTrendSlope !== undefined ? `${editingPlan.inputSnapshot.weightTrendSlope} kg/month` : "0.0 kg/month"} · Split: {editingPlan.splitType || "Routine"} · Similarity to previous: {editingPlan.similarityToPrevious !== undefined && editingPlan.similarityToPrevious > 0 ? `${Math.round(editingPlan.similarityToPrevious * 100)}%` : "Initial plan"}
               </div>
 
               {editingPlan.status === "Approved" && (
                 <div style={{ background: "#e8f5e9", border: "1px solid #81c784", padding: "8px 12px", borderRadius: 4, marginBottom: 12, fontSize: 13, color: "#2e7d32" }}>
-                  ✅ <b>This plan is Approved & Active.</b> Member sees this routine in their app.
+                  <b>This plan is Approved & Active.</b> Member sees this routine in their app.
                 </div>
               )}
 
@@ -1357,7 +1358,7 @@ export default function StaffDashboard({ user, onUserChange, onLogout }) {
                                 >
                                   {coachingCues?.[ex.name] && (
                                     <option value={coachingCues[ex.name]}>
-                                      ⚡ ML Cue: {coachingCues[ex.name]}
+                                      ML Cue: {coachingCues[ex.name]}
                                     </option>
                                   )}
                                   {STANDARD_COACHING_CUES.map((cue) => (
@@ -1365,7 +1366,7 @@ export default function StaffDashboard({ user, onUserChange, onLogout }) {
                                       {cue}
                                     </option>
                                   ))}
-                                  <option value="__custom__">✎ Custom Manual Cue...</option>
+                                  <option value="__custom__">Custom Manual Cue...</option>
                                 </select>
                               ) : (
                                 <span style={{ fontSize: 11, color: "#555" }}>{ex.notes || "-"}</span>
@@ -1384,10 +1385,11 @@ export default function StaffDashboard({ user, onUserChange, onLogout }) {
                                 <button
                                   type="button"
                                   onClick={() => handleRemoveExercise(dayIdx, exIdx)}
-                                  style={{ background: "none", border: "none", color: "#d32f2f", cursor: "pointer", fontSize: 14 }}
+                                  className="sg-btn-danger sg-btn-icon"
                                   title="Remove exercise"
+                                  aria-label="Remove exercise"
                                 >
-                                  ✕
+                                  <Icon name="x" size={16} />
                                 </button>
                               </td>
                             )}
@@ -1435,7 +1437,7 @@ export default function StaffDashboard({ user, onUserChange, onLogout }) {
                           padding: "8px 14px",
                         }}
                       >
-                        {aiLoading ? "⏳ Approving..." : "✓ Approve Plan"}
+                        {aiLoading ? "Approving..." : "Approve Plan"}
                       </button>
                     </>
                   )}
@@ -1555,7 +1557,7 @@ export default function StaffDashboard({ user, onUserChange, onLogout }) {
                               onClick={() => handleApprovePlan(p._id)}
                               style={{ fontSize: 12, background: "#2e7d32", color: "#fff", padding: "4px 8px", fontWeight: "bold" }}
                             >
-                              ✓ Approve
+                              Approve
                             </button>
                           </div>
                         ) : (
@@ -1587,7 +1589,7 @@ export default function StaffDashboard({ user, onUserChange, onLogout }) {
                   {plans.length === 0 && (
                     <tr>
                       <td colSpan="7" style={{ textAlign: "center", padding: 16 }}>
-                        No plans created yet for this member. Click "⚡ Generate New Plan" above.
+                        No plans created yet for this member. Click "Generate New Plan" above.
                       </td>
                     </tr>
                   )}

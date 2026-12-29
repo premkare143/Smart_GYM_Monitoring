@@ -936,7 +936,7 @@ export default function OwnerDashboard({ user, onLogout }) {
                       </td>
                       <td>
                         <span className={`badge ${u.profileLocked ? "pending" : "active"}`}>
-                          {u.profileLocked ? "🔒 Locked" : "🔓 Unlocked"}
+                          {u.profileLocked ? "Locked" : "Unlocked"}
                         </span>
                       </td>
                     </>
@@ -973,7 +973,7 @@ export default function OwnerDashboard({ user, onLogout }) {
                             fontWeight: 500,
                           }}
                         >
-                          {u.profileLocked ? "🔓 Unlock Profile" : "🔒 Lock Profile"}
+                          {u.profileLocked ? "Unlock Profile" : "Lock Profile"}
                         </button>
                       </>
                     )}
@@ -1452,7 +1452,7 @@ export default function OwnerDashboard({ user, onLogout }) {
           <div className="modal">
             <div className="modal-header">
               <h3>{fullName(activeModal.data)} — Professional Details & Documents</h3>
-              <button onClick={() => setActiveModal(null)}>✕ Close</button>
+              <button onClick={() => setActiveModal(null)}>Close</button>
             </div>
 
             <div className="details-grid">
@@ -1532,7 +1532,7 @@ export default function OwnerDashboard({ user, onLogout }) {
           <div className="modal" style={{ maxWidth: 750, maxHeight: "90vh", overflowY: "auto" }}>
             <div className="modal-header">
               <h3>{fullName(activeModal.data)} — Health & Medical History</h3>
-              <button onClick={() => setActiveModal(null)}>✕ Close</button>
+              <button onClick={() => setActiveModal(null)}>Close</button>
             </div>
 
             {activeModal.loading ? (
@@ -1633,7 +1633,7 @@ export default function OwnerDashboard({ user, onLogout }) {
 
                 {/* Direct New Version Form */}
                 <div style={{ marginTop: 20, padding: 15, background: "#f5f5f5", borderRadius: 6, border: "1px solid #ddd" }}>
-                  <h4 style={{ margin: "0 0 10px 0" }}>➕ Add New Health Record Version (Owner Override)</h4>
+                  <h4>Add New Health Record Version (Owner Override)</h4>
                   <form
                     onSubmit={(e) => {
                       e.preventDefault();
@@ -1740,7 +1740,7 @@ export default function OwnerDashboard({ user, onLogout }) {
                     </div>
                     <div style={{ marginTop: 12 }}>
                       <button type="submit" style={{ background: "#2e7d32", color: "#fff", fontWeight: "bold" }}>
-                        💾 Save & Create Health Version
+                        Save & Create Health Version
                       </button>
                     </div>
                   </form>
@@ -1757,7 +1757,7 @@ export default function OwnerDashboard({ user, onLogout }) {
           <div className="modal">
             <div className="modal-header">
               <h3>{fullName(activeModal.data)} — Historical Records (Preserved)</h3>
-              <button onClick={() => setActiveModal(null)}>✕ Close</button>
+              <button onClick={() => setActiveModal(null)}>Close</button>
             </div>
 
             <h4>Assignment History</h4>
@@ -1815,7 +1815,7 @@ export default function OwnerDashboard({ user, onLogout }) {
           <div className="modal" style={{ maxWidth: 500 }}>
             <div className="modal-header">
               <h3>Approve {activeModal.data.type?.toUpperCase()} Change Request</h3>
-              <button onClick={() => setActiveModal(null)}>✕ Close</button>
+              <button onClick={() => setActiveModal(null)}>Close</button>
             </div>
             <p>
               Member: <b>{fullName(activeModal.data.member)}</b>
@@ -1858,7 +1858,7 @@ export default function OwnerDashboard({ user, onLogout }) {
           <div className="modal" style={{ maxWidth: 700, maxHeight: "90vh", overflowY: "auto" }}>
             <div className="modal-header">
               <h3>Review Health Update Request</h3>
-              <button onClick={() => setActiveModal(null)}>✕ Close</button>
+              <button onClick={() => setActiveModal(null)}>Close</button>
             </div>
             <p>
               Member: <b>{fullName(activeModal.data.member)}</b> ({activeModal.data.member?.userId})
@@ -1941,7 +1941,7 @@ export default function OwnerDashboard({ user, onLogout }) {
                 }}
                 style={{ background: "#2e7d32", color: "#fff", borderColor: "#2e7d32", fontWeight: "bold", padding: "8px 16px" }}
               >
-                ✓ Approve Request
+                Approve Request
               </button>
               <button
                 type="button"
@@ -1951,7 +1951,7 @@ export default function OwnerDashboard({ user, onLogout }) {
                 }}
                 style={{ background: "#c62828", color: "#fff", borderColor: "#c62828", fontWeight: "bold", padding: "8px 16px" }}
               >
-                ✕ Reject Request
+                Reject Request
               </button>
               <button type="button" onClick={() => setActiveModal(null)} style={{ padding: "8px 16px" }}>
                 Cancel
@@ -1967,7 +1967,7 @@ export default function OwnerDashboard({ user, onLogout }) {
           <div className="modal" style={{ maxWidth: 550 }}>
             <div className="modal-header">
               <h3>Confirm Reassignment for {reassignForm.memberName}</h3>
-              <button onClick={() => setActiveModal(null)}>✕ Close</button>
+              <button onClick={() => setActiveModal(null)}>Close</button>
             </div>
 
             <label style={{ margin: "10px 0" }}>
@@ -2057,7 +2057,7 @@ export default function OwnerDashboard({ user, onLogout }) {
               <h3>
                 {activeModal.planType === "workout" ? "Workout Plan" : "Diet Plan"} Details
               </h3>
-              <button onClick={() => setActiveModal(null)}>✕ Close</button>
+              <button onClick={() => setActiveModal(null)}>Close</button>
             </div>
 
             <p>Member: <b>{fullName(activeModal.plan.member)}</b></p>

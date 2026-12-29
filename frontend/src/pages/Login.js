@@ -62,6 +62,10 @@ export default function Login({ onLogin }) {
 
   return (
     <div className="center">
+      <div className="sg-login-brand">
+        <span className="sg-wordmark-mark" aria-hidden="true" />
+        <span className="sg-wordmark">Smart Gym</span>
+      </div>
       {mode === "login" && (
         <form className="card" onSubmit={login}>
           <h2>Smart Gym - Login</h2>

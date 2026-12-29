@@ -1,19 +1,52 @@
 import 'package:flutter/material.dart';
+import 'app_tokens.dart';
 
-/// Presentation-ready design palette for Smart Gym.
-class AppColors {
-  static const Color navy = Color(0xFF0B2545);
-  static const Color deepBlue = Color(0xFF134074);
-  static const Color teal = Color(0xFF13A89E);
-  static const Color tealDark = Color(0xFF0E7A73);
-  static const Color mint = Color(0xFFE6F7F5);
-  static const Color skyBackground = Color(0xFFF2F7FB);
-  static const Color white = Color(0xFFFFFFFF);
-  static const Color success = Color(0xFF2E9E5B);
-  static const Color warning = Color(0xFFF2A900);
-  static const Color error = Color(0xFFD64545);
-  static const Color info = Color(0xFF2F80ED);
-  static const Color textMain = Color(0xFF1B2733);
-  static const Color textMuted = Color(0xFF6B7A8C);
-  static const Color border = Color(0xFFDCE5EE);
+/// Semantic colour palette backed by AppTokens (single source of truth).
+abstract class AppColors {
+  static const Color charcoal = AppTokens.charcoal;
+  static const Color graphite = AppTokens.graphite;
+  static const Color white = AppTokens.white;
+  static const Color offWhite = AppTokens.offWhite;
+  static const Color surfaceAlt = AppTokens.surfaceAlt;
+
+  static const Color accent = AppTokens.accent;
+  static const Color accentHover = AppTokens.accentHover;
+  static const Color accentTextLight = AppTokens.accentTextLight;
+  static const Color accentSoft = AppTokens.accentSoft;
+  static const Color accentBorder = AppTokens.accentBorder;
+
+  static const Color neutralGrey = AppTokens.neutralGrey;
+  static const Color border = AppTokens.border;
+  static const Color borderSubtle = AppTokens.borderSubtle;
+
+  static const Color textPrimary = AppTokens.textPrimary;
+  static const Color textMuted = AppTokens.textMuted;
+  static const Color textOnDark = AppTokens.textOnDark;
+  static const Color textMutedOnDark = AppTokens.textMutedOnDark;
+  static const Color textOnAccent = AppTokens.textOnAccent;
+
+  static const Color success = AppTokens.success;
+  static const Color successBg = AppTokens.successBg;
+  static const Color successText = AppTokens.successText;
+  static const Color successBorder = AppTokens.successBorder;
+
+  static const Color warning = AppTokens.warning;
+  static const Color warningBg = AppTokens.warningBg;
+  static const Color warningText = AppTokens.warningText;
+  static const Color warningBorder = AppTokens.warningBorder;
+
+  static const Color error = AppTokens.error;
+  static const Color errorBg = AppTokens.errorBg;
+  static const Color errorText = AppTokens.errorText;
+  static const Color errorBorder = AppTokens.errorBorder;
+
+  static const Color info = AppTokens.info;
+  static const Color infoBg = AppTokens.infoBg;
+  static const Color infoText = AppTokens.infoText;
+  static const Color infoBorder = AppTokens.infoBorder;
+
+  static const Color pending = AppTokens.pending;
+  static const Color pendingBg = AppTokens.pendingBg;
+  static const Color pendingText = AppTokens.pendingText;
+  static const Color pendingBorder = AppTokens.pendingBorder;
 }

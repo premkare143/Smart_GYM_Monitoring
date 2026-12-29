@@ -30,6 +30,7 @@ class SmartGymApp extends StatelessWidget {
       title: 'Smart Gym Member',
       debugShowCheckedModeBanner: false,
       theme: kUseNewDesign ? AppTheme.light : null,
+      darkTheme: null,
       builder: kUseNewDesign
           ? (context, child) => DesignWrapper(child: child)
           : null,
