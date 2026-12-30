@@ -290,7 +290,13 @@ async function generateWeeklyReportForMember(member, weekStart) {
 // ── Member Endpoints ──────────────────────────────────────────────────────────
 
 exports.logTodayWorkout = asyncHandler(async (req, res) => {
+  if (req.user.isActive === false || req.user.status === "inactive") {
+    throw httpError(403, "Deactivated members cannot log workouts.");
+  }
   const today = getTodayDateStr(req);
+  if (req.body.date && String(req.body.date) !== today) {
+    throw httpError(400, "Only today's workout can be completed.");
+  }
   const { exercisesTotal, exercisesDone, complete, confirmPartial, note } = req.body;
   const total = Number(exercisesTotal || 0);
   const done = Number(exercisesDone || 0);
@@ -319,15 +325,270 @@ exports.logTodayWorkout = asyncHandler(async (req, res) => {
   );
 
   const streak = await recomputeStreakForMember(req.user._id, today);
-  res.json({ log, streak });
+
+  // Trigger automatic progressive overload evaluation after completed workout
+  let progressionResult = null;
+  if (complete) {
+    try {
+      const { evaluateProgression } = require("./progressionController");
+      progressionResult = await evaluateProgression(req.user._id, today);
+    } catch (_e) {
+      // Non-fatal so workout logging never fails
+    }
+  }
+  res.json({ log, streak, progressionResult });
 });
+
+async function buildMonthAttendance(memberId, monthStr, todayStr) {
+  const m = /^\d{4}-\d{2}$/.test(monthStr || "") ? monthStr : todayStr.slice(0, 7);
+  const [yr, mo] = m.split("-").map(Number);
+  const firstDay = `${m}-01`;
+  const daysInMonth = new Date(Date.UTC(yr, mo, 0)).getUTCDate();
+  const lastDay = `${m}-${String(daysInMonth).padStart(2, "0")}`;
+
+  const logs = await WorkoutLog.find({
+    memberId,
+    date: { $gte: firstDay, $lte: lastDay },
+  }).sort({ date: 1 });
+  const byDate = {};
+  for (const l of logs) byDate[l.date] = l;
+
+  const calendar = [];
+  let plannedWorkoutDays = 0;
+  let completedWorkoutDays = 0;
+  let shieldsUsed = 0;
+
+  for (let i = 1; i <= daysInMonth; i++) {
+    const d = `${m}-${String(i).padStart(2, "0")}`;
+    const dn = dayNameFromDate(d);
+    const isRest = dn === "Sunday";
+    const log = byDate[d];
+    let state = "upcoming";
+    if (isRest) state = "rest";
+    else if (log?.completed) state = "done";
+    else if (log?.shieldUsed) state = "shield";
+    else if (d === todayStr) state = "today";
+    else if (d < todayStr) state = "missed";
+
+    if (!isRest && d <= todayStr) plannedWorkoutDays++;
+    if (log?.completed) completedWorkoutDays++;
+    if (log?.shieldUsed) shieldsUsed++;
+
+    calendar.push({
+      date: d,
+      dayName: dn,
+      state,
+      focus: log?.focus || "",
+      exercisesDone: log?.exercisesDone || 0,
+      exercisesTotal: log?.exercisesTotal || 0,
+      completedAt: log?.completedAt || null,
+    });
+  }
+
+  const attendancePct = plannedWorkoutDays > 0
+    ? Math.round((completedWorkoutDays / plannedWorkoutDays) * 100)
+    : 0;
+
+  return {
+    month: m,
+    plannedWorkoutDays,
+    completedWorkoutDays,
+    shieldsUsed,
+    attendancePct,
+    calendar,
+  };
+}
+
+function buildWeekStrip(logs, todayStr) {
+  const weekStart = getMondayOfWeek(todayStr);
+  const byDate = {};
+  for (const l of logs) byDate[l.date] = l;
+  const strip = [];
+  for (let i = 0; i < 7; i++) {
+    const d = addDays(weekStart, i);
+    const dn = dayNameFromDate(d);
+    const log = byDate[d];
+    let state = "upcoming";
+    if (dn === "Sunday") state = "rest";
+    else if (log?.completed) state = "done";
+    else if (log?.shieldUsed) state = "shield";
+    else if (d === todayStr) state = "today";
+    else if (d < todayStr) state = "missed";
+    strip.push({ date: d, day: dn.slice(0, 3), state });
+  }
+  return strip;
+}
 
 exports.getMyStreak = asyncHandler(async (req, res) => {
   const today = getTodayDateStr(req);
   const streak = await recomputeStreakForMember(req.user._id, today);
   const weekStart = getMondayOfWeek(today);
-  const logs = await WorkoutLog.find({ memberId: req.user._id, date: { $gte: addDays(today, -30), $lte: today } }).sort({ date: -1 });
-  res.json({ today, weekStart, streak, logs });
+  const logs = await WorkoutLog.find({
+    memberId: req.user._id,
+    date: { $gte: addDays(today, -35), $lte: today },
+  }).sort({ date: -1 });
+  const weekStrip = buildWeekStrip(logs, today);
+  const todayLog = logs.find((l) => l.date === today) || null;
+  const nextMilestone = STREAK_MILESTONES.find((ms) => ms > (streak.currentStreak || 0)) || null;
+  const monthAttendance = await buildMonthAttendance(req.user._id, req.query.month || today.slice(0, 7), today);
+
+  res.json({
+    today,
+    weekStart,
+    streak,
+    weekStrip,
+    todayDone: Boolean(todayLog?.completed),
+    nextMilestone,
+    milestones: STREAK_MILESTONES,
+    shieldsPerWeek: STREAK_SHIELDS_PER_WEEK,
+    monthAttendance,
+    logs,
+  });
+});
+
+exports.getMyWorkoutLogs = asyncHandler(async (req, res) => {
+  const today = getTodayDateStr(req);
+  const from = req.query.from || addDays(today, -30);
+  const to = req.query.to || today;
+  const logs = await WorkoutLog.find({
+    memberId: req.user._id,
+    date: { $gte: from, $lte: to },
+  }).sort({ date: -1 });
+  res.json({ from, to, logs });
+});
+
+exports.getTrainerAttendanceSummary = asyncHandler(async (req, res) => {
+  const today = getTodayDateStr(req);
+  const month = req.query.month || today.slice(0, 7);
+  const members = await User.find({
+    role: "member",
+    assignedTrainer: req.user._id,
+  }).select("name surname userId status isActive shiftPeriod assignedTrainer assignedDietitian");
+
+  const items = [];
+  for (const m of members) {
+    const streak = await recomputeStreakForMember(m._id, today);
+    const att = await buildMonthAttendance(m._id, month, today);
+    const daysSinceLast = streak.lastCompletedDate
+      ? Math.round((new Date(`${today}T00:00:00Z`) - new Date(`${streak.lastCompletedDate}T00:00:00Z`)) / 86400000)
+      : null;
+    items.push({
+      memberId: m._id,
+      name: `${m.name} ${m.surname || ""}`.trim(),
+      userId: m.userId,
+      shiftPeriod: m.shiftPeriod,
+      currentStreak: streak.currentStreak,
+      longestStreak: streak.longestStreak,
+      totalWorkouts: streak.totalWorkouts,
+      lastWorkoutDate: streak.lastCompletedDate,
+      daysAttendedThisMonth: att.completedWorkoutDays,
+      plannedWorkoutDaysThisMonth: att.plannedWorkoutDays,
+      attendancePctThisMonth: att.attendancePct,
+      notTrained3Days: daysSinceLast === null || daysSinceLast >= 3,
+      daysSinceLast,
+    });
+  }
+  res.json({ today, month, members: items });
+});
+
+exports.getTrainerMemberAttendance = asyncHandler(async (req, res) => {
+  const today = getTodayDateStr(req);
+  const member = await User.findById(req.params.id).select("name surname userId assignedTrainer");
+  if (!member) throw httpError(404, "Member not found");
+  const isOwner = req.user.role === "owner";
+  const isAssigned = String(member.assignedTrainer || "") === String(req.user._id);
+  if (!isOwner && !isAssigned) {
+    throw httpError(403, "You can only view attendance for your own members.");
+  }
+  const streak = await recomputeStreakForMember(member._id, today);
+  const attendance = await buildMonthAttendance(member._id, req.query.month || today.slice(0, 7), today);
+  const last30Logs = await WorkoutLog.find({
+    memberId: member._id,
+    date: { $gte: addDays(today, -30), $lte: today },
+  }).sort({ date: -1 });
+  res.json({ member, today, streak, attendance, last30Logs });
+});
+
+exports.getOwnerAttendanceSummary = asyncHandler(async (req, res) => {
+  const today = getTodayDateStr(req);
+  const month = req.query.month || today.slice(0, 7);
+  const filter = { role: "member" };
+  if (req.query.trainerId) filter.assignedTrainer = req.query.trainerId;
+  if (req.query.dietitianId) filter.assignedDietitian = req.query.dietitianId;
+  if (req.query.period) filter.shiftPeriod = req.query.period;
+
+  const members = await User.find(filter)
+    .populate("assignedTrainer", "name surname userId")
+    .populate("assignedDietitian", "name surname userId")
+    .select("name surname userId status isActive shiftPeriod assignedTrainer assignedDietitian");
+
+  const rows = [];
+  let trainedToday = 0;
+  let activeStreaks = 0;
+  let brokenStreaks = 0;
+  let totalPct = 0;
+
+  for (const m of members) {
+    const streak = await recomputeStreakForMember(m._id, today);
+    const att = await buildMonthAttendance(m._id, month, today);
+    const hasPlan = Boolean(await WorkoutPlan.exists({ member: m._id, status: { $in: ["Approved", "approved"] }, isActive: true }));
+    const risk = riskFromPct(att.attendancePct, hasPlan);
+    if (streak.lastCompletedDate === today) trainedToday++;
+    if (streak.currentStreak > 0) activeStreaks++;
+    if (streak.currentStreak === 0 && streak.longestStreak > 0) brokenStreaks++;
+    totalPct += att.attendancePct;
+
+    rows.push({
+      memberId: m._id,
+      name: `${m.name} ${m.surname || ""}`.trim(),
+      userId: m.userId,
+      trainer: m.assignedTrainer ? `${m.assignedTrainer.name} ${m.assignedTrainer.surname || ""}`.trim() : "-",
+      dietitian: m.assignedDietitian ? `${m.assignedDietitian.name} ${m.assignedDietitian.surname || ""}`.trim() : "-",
+      shiftPeriod: m.shiftPeriod || "-",
+      currentStreak: streak.currentStreak,
+      longestStreak: streak.longestStreak,
+      totalWorkouts: streak.totalWorkouts,
+      daysAttendedThisMonth: att.completedWorkoutDays,
+      plannedWorkoutDaysThisMonth: att.plannedWorkoutDays,
+      attendancePctThisMonth: att.attendancePct,
+      lastWorkoutDate: streak.lastCompletedDate,
+      risk,
+    });
+  }
+
+  let filtered = rows;
+  if (req.query.risk) filtered = filtered.filter((r) => r.risk === req.query.risk);
+  if (req.query.q) {
+    const q = String(req.query.q).toLowerCase();
+    filtered = filtered.filter((r) => r.name.toLowerCase().includes(q) || r.userId.toLowerCase().includes(q));
+  }
+
+  if (req.query.format === "csv") {
+    const header = "Member,UserID,Trainer,Period,CurrentStreak,LongestStreak,DaysAttended,AttendancePct,LastWorkout,Risk\n";
+    const csvRows = filtered.map((r) =>
+      `"${r.name}","${r.userId}","${r.trainer}","${r.shiftPeriod}","${r.currentStreak}","${r.longestStreak}","${r.daysAttendedThisMonth}","${r.attendancePctThisMonth}","${r.lastWorkoutDate || ""}","${r.risk}"`
+    );
+    res.setHeader("Content-Type", "text/csv");
+    res.setHeader("Content-Disposition", `attachment; filename="attendance_${month}.csv"`);
+    return res.send(header + csvRows.join("\n"));
+  }
+
+  const topStreaks = [...rows].sort((a, b) => b.currentStreak - a.currentStreak).slice(0, 5);
+  const brokenList = rows.filter((r) => r.currentStreak === 0 && r.longestStreak > 0);
+
+  res.json({
+    today,
+    month,
+    cards: {
+      trainedToday,
+      avgAttendancePct: rows.length ? Math.round(totalPct / rows.length) : 0,
+      activeStreaks,
+      brokenStreaks,
+    },
+    members: filtered,
+    topStreaks,
+    brokenList,
+  });
 });
 
 exports.logTodayDiet = asyncHandler(async (req, res) => {

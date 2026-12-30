@@ -13,4 +13,24 @@ module.exports = {
   WORKOUT_RISK_AT_RISK_PCT: 40,
   WORKOUT_RISK_NEEDS_ATTENTION_PCT: 70,
   STREAK_MILESTONES: [3, 7, 14, 30, 60, 100],
+
+  // Progressive Overload (Feature 2)
+  OVERLOAD_WINDOW: 3,
+  MIN_DAYS_BETWEEN_CHANGES: 14,
+  MAX_VOLUME_GAIN: 0.5,
+  DAILY_CHANGE_CAP: 2,
+  WEEKLY_CHANGE_CAP: 6,
+  RECOVERED_INJURY_CAUTION_WEEKS: 12,
+  PROGRESSION_RULES: {
+    beginner: { setsMax: 3, repsMax: 12, baseReps: 8 },
+    intermediate: { setsMax: 4, repsMax: 15, baseReps: 10 },
+    advanced: { setsMax: 5, repsMax: 20, baseReps: 10 },
+    compoundStrengthRepsMax: 10,
+    rest: {
+      compound: { min: 60, max: 180, step: 15 },
+      isolation: { min: 30, max: 90, step: 15 },
+      core: { min: 20, max: 60, step: 15 },
+    },
+    weightLossRestStep: -5,
+  },
 };

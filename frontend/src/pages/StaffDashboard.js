@@ -2,6 +2,8 @@ import { useCallback, useEffect, useState } from "react";
 import Icon from "../design/Icon";
 import { api, uploadFile, viewFileBlob } from "../api";
 import DietitianPanel from "../components/DietitianPanel";
+import AttendancePanel from "../components/AttendancePanel";
+import ProgressionPanel from "../components/ProgressionPanel";
 
 const FIELDS = [
   ["name", "Name"],
@@ -555,6 +557,7 @@ export default function StaffDashboard({ user, onUserChange, onLogout }) {
             ["profile", "My Profile", "user"],
             ["documents", "My Documents (GridFS)", "folder"],
             ["members", "Assigned Members", "users"],
+            ...(isTrainer ? [["attendance", "Attendance", "calendar"]] : []),
             ["section", sectionName, isTrainer ? "dumbbell" : "nutrition"],
             ["my_plans", "My plans", "fileText"],
             ["former", "Former members", "history"],
@@ -589,6 +592,7 @@ export default function StaffDashboard({ user, onUserChange, onLogout }) {
               profile: "My Profile",
               documents: "My Documents",
               members: "Assigned Members",
+              attendance: "Attendance",
               section: sectionName,
               my_plans: "My plans",
               former: "Former members",
@@ -603,6 +607,11 @@ export default function StaffDashboard({ user, onUserChange, onLogout }) {
         <main className="sg-content">
           {error && <p className="error">{error}</p>}
           {msg && <p className="ok">{msg}</p>}
+
+          {tab === "attendance" && isTrainer && <AttendancePanel role="trainer" />}
+      {tab === "section" && isTrainer && selectedMember && (
+        <ProgressionPanel role="trainer" memberId={selectedMember} />
+      )}
 
           {/* ── PROFILE TAB ── */}
           {tab === "profile" && (

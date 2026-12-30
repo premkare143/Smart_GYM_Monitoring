@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
 import { api, viewFileBlob } from "../api";
 import PaymentsPanel from "../components/PaymentsPanel";
+import AttendancePanel from "../components/AttendancePanel";
+import ProgressionPanel from "../components/ProgressionPanel";
 import Icon from "../design/Icon";
 
 const OWNER_TAB_ICONS = {
@@ -8,6 +10,8 @@ const OWNER_TAB_ICONS = {
   trainer: "dumbbell",
   dietitian: "nutrition",
   member: "users",
+  attendance: "calendar",
+  progression: "activity",
   change_requests: "clipboardList",
   reassignments: "repeat",
   plans: "fileText",
@@ -29,6 +33,8 @@ const TABS = [
   ["trainer", "Trainers"],
   ["dietitian", "Dietitians"],
   ["member", "Members"],
+  ["attendance", "Attendance"],
+  ["progression", "Progression"],
   ["change_requests", "Change Requests"],
   ["reassignments", "Pending Reassignments"],
   ["plans", "Workout & Diet Plans"],
@@ -665,6 +671,8 @@ export default function OwnerDashboard({ user, onLogout }) {
           {msg && <p className="ok">{msg}</p>}
 
           {tab === "payments" && <PaymentsPanel />}
+      {tab === "attendance" && <AttendancePanel role="owner" />}
+      {tab === "progression" && <ProgressionPanel role="owner" />}
 
           {/* Generated credentials modal/card */}
           {creds && (

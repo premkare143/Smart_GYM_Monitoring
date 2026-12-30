@@ -59,9 +59,28 @@ const workoutPlanSchema = new mongoose.Schema(
     },
     source: {
       type: String,
-      enum: ["manual", "ml"],
+      enum: ["manual", "ml", "progression"],
       default: "ml",
     },
+    basedOnPlanId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "WorkoutPlan",
+      default: null,
+    },
+    autoApproved: {
+      type: Boolean,
+      default: false,
+    },
+    progressionChanges: [
+      {
+        exerciseId: { type: String },
+        exerciseName: { type: String },
+        field: { type: String },
+        oldValue: { type: mongoose.Schema.Types.Mixed },
+        newValue: { type: mongoose.Schema.Types.Mixed },
+        reason: { type: String },
+      },
+    ],
     modelVersion: {
       type: String,
       default: "2.1.0",

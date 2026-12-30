@@ -26,6 +26,7 @@ app.use("/api/recommendations", require("./routes/recommendationRoutes"));
 app.use("/api/memberships", require("./routes/membershipRoutes"));
 app.use("/api/notifications", require("./routes/notificationRoutes"));
 app.use("/api/adherence", require("./routes/adherenceRoutes"));
+app.use("/api/progression", require("./routes/progressionRoutes"));
 app.use("/api/handovers", require("./routes/handoverRoutes"));
 
 app.use(notFound);

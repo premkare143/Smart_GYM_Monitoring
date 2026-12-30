@@ -9,6 +9,7 @@ import '../theme/app_tokens.dart';
 import '../utils/constants.dart';
 import 'diet_plan_screen.dart';
 import 'membership_screen.dart';
+import 'streak_screen.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
@@ -22,6 +23,21 @@ class _DashboardScreenState extends State<DashboardScreen>
   Map<String, dynamic>? _todayWorkout;
   bool _loadingToday = false;
   bool _markingDone = false;
+  final Map<String, String> _exerciseRatings = {};
+
+  Future<void> _rateExercise(Map<String, dynamic> ex, String rating) async {
+    final exId = (ex['exerciseId'] ?? ex['name'] ?? '').toString();
+    if (exId.isEmpty) return;
+    setState(() => _exerciseRatings[exId] = rating);
+    try {
+      await ApiService.post('/progression/members/me/exercise-rating', {
+        'exerciseId': exId,
+        'exerciseName': ex['name'] ?? '',
+        'rating': rating,
+        'planId': _todayWorkout?['planId'],
+      });
+    } catch (_) {}
+  }
 
   String _formatEquipment(dynamic eq) {
     if (eq == null) return 'No equipment';
@@ -468,6 +484,29 @@ class _DashboardScreenState extends State<DashboardScreen>
                                     ),
                                   ),
                               ],
+                            ),
+                            const SizedBox(height: 6),
+                            Wrap(
+                              spacing: 6,
+                              runSpacing: 4,
+                              children: [
+                                ['too_easy', 'Too easy'],
+                                ['just_right', 'Just right'],
+                                ['too_hard', 'Too hard'],
+                              ].map((opt) {
+                                final exId = (ex['exerciseId'] ?? ex['name'] ?? '').toString();
+                                final selected = _exerciseRatings[exId] == opt[0];
+                                return ChoiceChip(
+                                  label: Text(
+                                    opt[1],
+                                    style: const TextStyle(fontSize: 11),
+                                  ),
+                                  selected: selected,
+                                  visualDensity: VisualDensity.compact,
+                                  materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                                  onSelected: (_) => _rateExercise(ex, opt[0]),
+                                );
+                              }).toList(),
                             ),
                           ],
                         ),
@@ -1108,6 +1147,21 @@ class _DashboardScreenState extends State<DashboardScreen>
                     margin: EdgeInsets.zero,
                     child: Column(
                       children: [
+                        ListTile(
+                          leading: const Icon(AppIcons.streak, size: 22),
+                          title: const Text(
+                            'Workout streak & attendance',
+                            style: TextStyle(fontSize: 15, fontWeight: FontWeight.w500),
+                          ),
+                          trailing: const Icon(AppIcons.chevronRight, size: 20),
+                          onTap: () => Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => const StreakScreen(),
+                            ),
+                          ).then((_) => _refreshAll()),
+                        ),
+                        const Divider(height: 1, indent: 56),
                         ListTile(
                           leading: const Icon(AppIcons.workout, size: 22),
                           title: const Text(
