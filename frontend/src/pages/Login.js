@@ -73,41 +73,9 @@ export default function Login({ onLogin }) {
         </div>
 
         <div className="sg-login-hero">
-          <h1>Manage training, nutrition, and members in one workspace.</h1>
-          <p>
-            Portal for gym owners, trainers, and dietitians to oversee daily
-            operations, approve plans, and track memberships.
-          </p>
-
-          <div className="sg-login-points">
-            <div className="sg-login-point">
-              <span className="sg-login-point-icon" aria-hidden="true">
-                <Icon name="dumbbell" size={18} />
-              </span>
-              <div>
-                <strong>Workout Plans</strong>
-                Review drafts, respect injuries, and approve weekly routines.
-              </div>
-            </div>
-            <div className="sg-login-point">
-              <span className="sg-login-point-icon" aria-hidden="true">
-                <Icon name="nutrition" size={18} />
-              </span>
-              <div>
-                <strong>Diet & Supplements</strong>
-                Allergy-safe nutrition plans and dietitian-reviewed guidance.
-              </div>
-            </div>
-            <div className="sg-login-point">
-              <span className="sg-login-point-icon" aria-hidden="true">
-                <Icon name="shield" size={18} />
-              </span>
-              <div>
-                <strong>Role-Based Operations</strong>
-                Change approvals, slot bookings, handovers, and payment records.
-              </div>
-            </div>
-          </div>
+          <span className="sg-login-accent-line" aria-hidden="true" />
+          <h1>Train smarter. Manage better.</h1>
+          <p>Owner, Trainer &amp; Dietitian Portal</p>
         </div>
 
         <div className="sg-login-footer">Smart Gym Management System</div>
@@ -116,10 +84,12 @@ export default function Login({ onLogin }) {
       <main className="sg-login-panel">
         {mode === "login" && (
           <form className="card" onSubmit={login}>
-            <h2>Smart Gym - Login</h2>
-            <p className="sg-login-subtitle">
-              Sign in with your registered mobile number and password.
-            </p>
+            <div className="sg-login-form-head">
+              <h2>Sign in</h2>
+              <p className="sg-login-subtitle">
+                Enter your registered mobile number and password.
+              </p>
+            </div>
             {error && <p className="error">{error}</p>}
             {info && <p className="ok">{info}</p>}
             <label>
@@ -127,41 +97,40 @@ export default function Login({ onLogin }) {
               <input
                 value={userId}
                 onChange={(e) => setUserId(e.target.value)}
+                placeholder="e.g. 9100000001"
+                autoComplete="username"
                 required
               />
             </label>
             <label>
               Password
-              <div style={{ position: "relative", display: "flex", alignItems: "center" }}>
+              <div className="sg-password-field">
                 <input
                   type={showPassword ? "text" : "password"}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Enter your password"
+                  autoComplete="current-password"
                   required
-                  style={{ paddingRight: 42 }}
                 />
                 <button
                   type="button"
+                  className="sg-password-toggle"
                   aria-label={showPassword ? "Hide password" : "Show password"}
                   onClick={() => setShowPassword((v) => !v)}
-                  style={{
-                    position: "absolute",
-                    right: 4,
-                    background: "transparent",
-                    border: "none",
-                    padding: 6,
-                    color: "var(--color-text-muted)",
-                    width: "auto",
-                    minHeight: "auto",
-                    marginTop: 0,
-                  }}
                 >
-                  <Icon name={showPassword ? "eye" : "lock"} size={18} />
+                  <Icon name={showPassword ? "eyeOff" : "eye"} size={18} />
                 </button>
               </div>
             </label>
-            <button disabled={busy}>{busy ? "Logging in..." : "Login"}</button>
-            <button type="button" onClick={() => go("question")}>
+            <button disabled={busy} className="sg-login-submit">
+              {busy ? "Logging in..." : "Login"}
+            </button>
+            <button
+              type="button"
+              className="sg-login-link"
+              onClick={() => go("question")}
+            >
               Forgot password?
             </button>
           </form>

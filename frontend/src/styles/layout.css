@@ -6,14 +6,14 @@
    - Spacious Off-white Workspace (.sg-content)
    ========================================================================== */
 
-/* ── Split-Screen Login (non-scrolling full viewport, isolated from App.css .center) ── */
+/* ── Clean Minimal Split-Screen Login (non-scrolling full viewport) ── */
 .sg-login-shell {
   height: 100vh;
   max-height: 100vh;
   width: 100%;
   overflow: hidden;
   display: grid;
-  grid-template-columns: minmax(380px, 46%) 1fr;
+  grid-template-columns: minmax(340px, 42%) 1fr;
   align-items: stretch;
   background-color: var(--color-off-white);
   margin: 0;
@@ -23,7 +23,7 @@
 .sg-login-aside {
   background-color: var(--color-charcoal);
   color: var(--color-text-on-dark);
-  padding: var(--space-10) var(--space-10);
+  padding: 48px 56px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -64,57 +64,33 @@
 }
 
 .sg-login-hero {
-  max-width: 420px;
-  margin: var(--space-8) 0;
+  max-width: 360px;
+  margin: auto 0;
+}
+
+.sg-login-accent-line {
+  display: block;
+  width: 40px;
+  height: 3px;
+  border-radius: 2px;
+  background-color: var(--color-accent);
+  margin-bottom: 24px;
 }
 
 .sg-login-hero h1 {
-  font-size: 2rem;
-  line-height: 1.2;
+  font-size: 2.25rem;
+  font-weight: var(--weight-semibold);
+  line-height: 1.18;
   color: var(--color-text-on-dark);
-  margin: 0 0 var(--space-4);
-  letter-spacing: -0.025em;
+  margin: 0 0 14px;
+  letter-spacing: -0.03em;
 }
 
 .sg-login-hero p {
   font-size: var(--text-md);
   color: var(--color-text-muted-on-dark);
-  line-height: 1.6;
+  line-height: 1.5;
   margin: 0;
-}
-
-.sg-login-points {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-  margin-top: var(--space-8);
-}
-
-.sg-login-point {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-3);
-  color: var(--color-text-muted-on-dark);
-  font-size: var(--text-sm);
-}
-
-.sg-login-point-icon {
-  width: 34px;
-  height: 34px;
-  border-radius: 8px;
-  background-color: var(--color-graphite);
-  color: var(--color-accent);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.sg-login-point strong {
-  display: block;
-  color: var(--color-text-on-dark);
-  font-weight: var(--weight-semibold);
-  margin-bottom: 2px;
 }
 
 .sg-login-footer {
@@ -134,44 +110,96 @@
 
 .sg-login-panel > form.card {
   width: 100%;
-  max-width: 420px;
+  max-width: 410px;
   background-color: var(--color-white);
   border: 1px solid var(--color-border-subtle);
   border-radius: var(--radius-dialog);
-  padding: var(--space-8);
+  padding: 40px 36px;
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: 18px;
   margin: 0;
-  box-shadow: var(--shadow-sticky);
+  box-shadow: var(--shadow-none);
+}
+
+.sg-login-form-head {
+  margin-bottom: 4px;
 }
 
 .sg-login-panel form.card h2 {
-  font-size: var(--text-xl);
-  margin: 0;
+  font-size: 1.625rem;
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+  margin: 0 0 6px;
 }
 
 .sg-login-subtitle {
   font-size: var(--text-sm);
   color: var(--color-text-muted);
-  margin: 0 0 var(--space-2);
+  margin: 0;
+  line-height: 1.5;
 }
 
-.sg-login-panel form.card button[type="submit"],
+.sg-login-panel form.card input:not([type="checkbox"]):not([type="radio"]) {
+  min-height: 44px;
+  padding: 10px 14px;
+  font-size: 15px;
+}
+
+.sg-password-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.sg-password-field input {
+  padding-right: 44px !important;
+}
+
+.sg-password-toggle {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  padding: 6px;
+  width: 32px;
+  height: 32px;
+  min-height: 32px;
+  color: var(--color-text-muted);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.sg-password-toggle:hover:not(:disabled) {
+  background-color: var(--color-surface-alt);
+  color: var(--color-text);
+  border-color: transparent;
+}
+
+.sg-login-submit,
 .sg-login-panel form.card > button:not([type="button"]) {
   width: 100%;
-  min-height: 44px;
-  margin-top: var(--space-2);
+  min-height: 46px;
+  margin-top: 6px;
+  font-size: 15px;
+  font-weight: var(--weight-semibold);
 }
 
-.sg-login-panel form.card > button[type="button"] {
+.sg-login-link,
+.sg-login-panel form.card > button[type="button"]:not(.sg-password-toggle) {
   width: 100%;
   background: transparent;
   border-color: transparent;
   color: var(--color-text-muted);
+  font-weight: var(--weight-medium);
+  min-height: 38px;
 }
 
-.sg-login-panel form.card > button[type="button"]:hover {
+.sg-login-link:hover:not(:disabled),
+.sg-login-panel form.card > button[type="button"]:not(.sg-password-toggle):hover {
   background: var(--color-surface-alt);
   color: var(--color-text);
 }
@@ -190,11 +218,14 @@
   .sg-login-hero {
     margin: var(--space-5) 0 0;
   }
-  .sg-login-points,
+  .sg-login-hero h1 {
+    font-size: 1.5rem;
+  }
   .sg-login-footer {
     display: none;
   }
   .sg-login-panel {
+    height: auto;
     padding: var(--space-5);
     align-items: flex-start;
   }
