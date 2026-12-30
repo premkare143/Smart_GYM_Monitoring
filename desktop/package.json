@@ -1,0 +1,13 @@
+{
+  "name": "smart-gym-desktop",
+  "version": "1.0.0",
+  "description": "Smart Gym Monitoring System — Standalone Desktop Application",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^35.0.0"
+  }
+}

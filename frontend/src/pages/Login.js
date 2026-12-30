@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { api } from "../api";
 import Icon from "../design/Icon";
+import loginHero from "../assets/login-hero.jpg";
 
 export default function Login({ onLogin }) {
   const [mode, setMode] = useState("login"); // login | question | reset
@@ -64,135 +65,154 @@ export default function Login({ onLogin }) {
 
   return (
     <div className="sg-login-shell">
-      <aside className="sg-login-aside">
-        <div className="sg-login-brand">
-          <span className="sg-brand-badge" aria-hidden="true">
-            <Icon name="dumbbell" size={22} />
-          </span>
-          <span className="sg-wordmark">Smart Gym</span>
-        </div>
-
-        <div className="sg-login-hero">
-          <span className="sg-login-accent-line" aria-hidden="true" />
-          <h1>Train smarter. Manage better.</h1>
-          <p>Owner, Trainer &amp; Dietitian Portal</p>
-        </div>
-
-        <div className="sg-login-footer">Smart Gym Management System</div>
-      </aside>
-
+      {/* Left Section: Clean Login Form */}
       <main className="sg-login-panel">
-        {mode === "login" && (
-          <form className="card" onSubmit={login}>
-            <div className="sg-login-form-head">
-              <h2>Sign in</h2>
-              <p className="sg-login-subtitle">
-                Enter your registered mobile number and password.
-              </p>
-            </div>
-            {error && <p className="error">{error}</p>}
-            {info && <p className="ok">{info}</p>}
-            <label>
-              Mobile Number (User ID)
-              <input
-                value={userId}
-                onChange={(e) => setUserId(e.target.value)}
-                placeholder="e.g. 9100000001"
-                autoComplete="username"
-                required
-              />
-            </label>
-            <label>
-              Password
-              <div className="sg-password-field">
+        <div className="sg-login-left-inner">
+          <div className="sg-login-brand">
+            <span className="sg-brand-badge" aria-hidden="true">
+              <Icon name="dumbbell" size={20} />
+            </span>
+            <span className="sg-wordmark sg-wordmark--light">Smart Gym</span>
+          </div>
+
+          {mode === "login" && (
+            <form className="sg-login-form" onSubmit={login}>
+              <div className="sg-login-form-head">
+                <h2>Welcome back</h2>
+                <p className="sg-login-subtitle">
+                  Sign in to the Owner, Trainer &amp; Dietitian portal.
+                </p>
+              </div>
+              {error && <p className="error">{error}</p>}
+              {info && <p className="ok">{info}</p>}
+              <label>
+                Mobile Number (User ID)
                 <input
-                  type={showPassword ? "text" : "password"}
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Enter your password"
-                  autoComplete="current-password"
+                  value={userId}
+                  onChange={(e) => setUserId(e.target.value)}
+                  placeholder="e.g. 9100000001"
+                  autoComplete="username"
                   required
                 />
-                <button
-                  type="button"
-                  className="sg-password-toggle"
-                  aria-label={showPassword ? "Hide password" : "Show password"}
-                  onClick={() => setShowPassword((v) => !v)}
-                >
-                  <Icon name={showPassword ? "eyeOff" : "eye"} size={18} />
-                </button>
+              </label>
+              <label>
+                Password
+                <div className="sg-password-field">
+                  <input
+                    type={showPassword ? "text" : "password"}
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="Enter your password"
+                    autoComplete="current-password"
+                    required
+                  />
+                  <button
+                    type="button"
+                    className="sg-password-toggle"
+                    aria-label={showPassword ? "Hide password" : "Show password"}
+                    onClick={() => setShowPassword((v) => !v)}
+                  >
+                    <Icon name={showPassword ? "eyeOff" : "eye"} size={18} />
+                  </button>
+                </div>
+              </label>
+              <button disabled={busy} className="sg-login-submit">
+                {busy ? "Logging in..." : "Login"}
+              </button>
+              <button
+                type="button"
+                className="sg-login-link"
+                onClick={() => go("question")}
+              >
+                Forgot password?
+              </button>
+            </form>
+          )}
+
+          {mode === "question" && (
+            <form className="sg-login-form" onSubmit={getQuestion}>
+              <div className="sg-login-form-head">
+                <h2>Forgot password</h2>
+                <p className="sg-login-subtitle">
+                  Enter your registered mobile number to retrieve your security question.
+                </p>
               </div>
-            </label>
-            <button disabled={busy} className="sg-login-submit">
-              {busy ? "Logging in..." : "Login"}
-            </button>
-            <button
-              type="button"
-              className="sg-login-link"
-              onClick={() => go("question")}
-            >
-              Forgot password?
-            </button>
-          </form>
-        )}
+              {error && <p className="error">{error}</p>}
+              <label>
+                Mobile Number
+                <input
+                  value={userId}
+                  onChange={(e) => setUserId(e.target.value)}
+                  placeholder="10-digit mobile number"
+                  required
+                />
+              </label>
+              <button disabled={busy} className="sg-login-submit">Next</button>
+              <button
+                type="button"
+                className="sg-login-link"
+                onClick={() => go("login")}
+              >
+                Back to login
+              </button>
+            </form>
+          )}
 
-        {mode === "question" && (
-          <form className="card" onSubmit={getQuestion}>
-            <h2>Forgot Password</h2>
-            <p className="sg-login-subtitle">
-              Enter your registered mobile number to retrieve your security question.
-            </p>
-            {error && <p className="error">{error}</p>}
-            <label>
-              Mobile Number
-              <input
-                value={userId}
-                onChange={(e) => setUserId(e.target.value)}
-                required
-              />
-            </label>
-            <button disabled={busy}>Next</button>
-            <button type="button" onClick={() => go("login")}>
-              Back to login
-            </button>
-          </form>
-        )}
+          {mode === "reset" && (
+            <form className="sg-login-form" onSubmit={reset}>
+              <div className="sg-login-form-head">
+                <h2>Reset password</h2>
+                <p className="sg-login-subtitle">
+                  Answer your security question to set a new password.
+                </p>
+              </div>
+              {error && <p className="error">{error}</p>}
+              <p className="sg-login-question">
+                <b>{question}</b>
+              </p>
+              <label>
+                Your Answer
+                <input
+                  value={answer}
+                  onChange={(e) => setAnswer(e.target.value)}
+                  required
+                />
+              </label>
+              <label>
+                New Password (min 6 characters)
+                <input
+                  type="password"
+                  minLength={6}
+                  value={newPassword}
+                  onChange={(e) => setNewPassword(e.target.value)}
+                  required
+                />
+              </label>
+              <button disabled={busy} className="sg-login-submit">Change Password</button>
+              <button
+                type="button"
+                className="sg-login-link"
+                onClick={() => go("login")}
+              >
+                Back to login
+              </button>
+            </form>
+          )}
 
-        {mode === "reset" && (
-          <form className="card" onSubmit={reset}>
-            <h2>Forgot Password</h2>
-            <p className="sg-login-subtitle">
-              Answer your security question to set a new password.
-            </p>
-            {error && <p className="error">{error}</p>}
-            <p>
-              <b>{question}</b>
-            </p>
-            <label>
-              Your Answer
-              <input
-                value={answer}
-                onChange={(e) => setAnswer(e.target.value)}
-                required
-              />
-            </label>
-            <label>
-              New Password (min 6 characters)
-              <input
-                type="password"
-                minLength={6}
-                value={newPassword}
-                onChange={(e) => setNewPassword(e.target.value)}
-                required
-              />
-            </label>
-            <button disabled={busy}>Change Password</button>
-            <button type="button" onClick={() => go("login")}>
-              Back to login
-            </button>
-          </form>
-        )}
+          <div className="sg-login-footer">Smart Gym Monitoring System</div>
+        </div>
       </main>
+
+      {/* Right Section: Original Generated Fitness Visual */}
+      <aside className="sg-login-visual" aria-hidden="true">
+        <div className="sg-login-image-frame">
+          <img
+            src={loginHero}
+            alt="Modern commercial gym interior"
+            className="sg-login-image"
+          />
+        </div>
+      </aside>
     </div>
   );
 }
